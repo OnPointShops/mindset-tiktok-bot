@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VXBES Demo-Wohnzimmer</title>
+<style>
+  /* Simulator-Ansicht für Demo-Videos. Zeigt, was die simulierten Geräte gerade tun. */
+  :root { --glow: rgba(232,182,76,.35); }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; background: #07070a; color: #f4f1ea; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  .room { position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 35%, var(--glow), transparent 70%), linear-gradient(#0d0d12, #07070a); transition: background 1s; }
+  .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: linear-gradient(#141018, #0a080c); border-top: 1px solid #241d2a; }
+  .tv { position: absolute; left: 50%; top: 14%; width: 62%; aspect-ratio: 16/9; transform: translateX(-50%); background: #000; border: 10px solid #111; border-radius: 10px; box-shadow: 0 0 60px rgba(0,0,0,.8), 0 0 120px var(--tvglow, transparent); overflow: hidden; transition: box-shadow .6s; }
+  .tv::after { content: 'LG'; position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%); font-size: 8px; color: #555; }
+  .screen { position: absolute; inset: 0; transition: opacity .4s; }
+  .off .screen { opacity: 0; }
+  .fire { background: linear-gradient(135deg, #0f1b2e, #0a1220); padding: 6% 5%; }
+  .fire h3 { margin: 0 0 4%; font-size: 1.6vw; color: #9fc3ff; letter-spacing: .05em; }
+  .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.2%; }
+  .tile { aspect-ratio: 16/10; border-radius: 6px; background: #1a2a44; display: grid; place-items: center; font-weight: 800; font-size: 1.3vw; transition: transform .2s, box-shadow .2s; }
+  .tile.focus { transform: scale(1.12); box-shadow: 0 0 0 3px #fff, 0 0 30px rgba(46,242,255,.6); }
+  .netflix { background: #000; display: grid; place-items: center; }
+  .netflix b { color: #e50914; font-size: 9vw; font-family: Georgia, serif; text-shadow: 0 0 40px rgba(229,9,20,.6); }
+  .live { background: linear-gradient(120deg, #233, #122); display: grid; place-items: center; font-size: 2vw; color: #9ab; }
+  .ps { background: radial-gradient(circle at 50% 40%, #1b3a8a, #050a1c); display: grid; place-items: center; font-size: 2.4vw; letter-spacing: .2em; }
+  .search { position: absolute; left: 5%; right: 5%; bottom: 8%; padding: 1.2% 2%; background: rgba(255,255,255,.1); border-radius: 6px; font-size: 1.3vw; min-height: 3.5vw; }
+  .osd { position: absolute; right: 4%; top: 8%; padding: 1% 2%; background: rgba(0,0,0,.7); border-radius: 8px; font-size: 1.4vw; opacity: 0; transition: opacity .3s; }
+  .osd.show { opacity: 1; }
+  .osd .bar { width: 12vw; height: .6vw; background: #333; border-radius: 9px; margin-top: .5vw; overflow: hidden; }
+  .osd .bar i { display: block; height: 100%; background: #2ef2ff; }
+  .toastTv { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); padding: .8% 2%; background: rgba(20,20,20,.9); border-radius: 8px; font-size: 1.3vw; opacity: 0; transition: opacity .3s; }
+  .toastTv.show { opacity: 1; }
+  .stick { position: absolute; left: calc(50% + 33%); top: 46%; font-size: 12px; color: #889; }
+  .lamp { position: absolute; bottom: 26%; width: 6%; }
+  .lamp .shade { width: 100%; aspect-ratio: 1.4; border-radius: 50% 50% 8px 8px; background: #222; transition: .5s; }
+  .lamp .pole { width: 6%; height: 18vh; margin: 0 auto; background: #333; }
+  .lamp.l1 { left: 8%; } .lamp.l2 { right: 8%; }
+  .strip { position: absolute; left: 50%; top: 14%; width: 62%; aspect-ratio: 16/9; transform: translateX(-50%); border-radius: 14px; pointer-events: none; transition: box-shadow .6s; }
+  .hud { position: absolute; left: 18px; bottom: 16px; font-size: 13px; color: #9a97a6; line-height: 1.6; }
+  .hud b { color: #f4f1ea; } .tag { position: absolute; right: 18px; bottom: 16px; font-size: 12px; color: #6a6776; }
+  .beamer { position: absolute; right: 18px; top: 16px; font-size: 13px; color: #9a97a6; }
+</style></head>
+<body>
+<div class="room" id="room">
+  <div class="strip" id="strip"></div>
+  <div class="tv" id="tv">
+    <div class="screen" id="screen"></div>
+    <div class="osd" id="osd">Lautstärke <b id="volN"></b><div class="bar"><i id="volBar"></i></div></div>
+    <div class="toastTv" id="toastTv"></div>
+  </div>
+  <div class="floor"></div>
+  <div class="lamp l1"><div class="shade" id="lamp1"></div><div class="pole"></div></div>
+  <div class="lamp l2"><div class="shade" id="lamp2"></div><div class="pole"></div></div>
+  <div class="beamer" id="beamer"></div>
+  <div class="hud" id="hud"></div>
+  <div class="tag">Geräte-Simulator · VXBES Demo</div>
+</div>
+<script>
+const APPS = { 'com.netflix.ninja': 'Netflix', 'com.amazon.firebat': 'Prime Video', 'com.amazon.firetv.youtube': 'YouTube', 'com.disney.disneyplus': 'Disney+', 'com.spotify.tv.android': 'Spotify' };
+const TILES = ['Netflix', 'Prime Video', 'YouTube', 'Disney+', 'Spotify', 'ARD', 'ZDF', 'Joyn', 'RTL+', 'Kodi'];
+let focus = 0, lastKeyAt = 0, lastVol = null, volT, lastToast = null, toastT;
+function hueToCss(st) {
+  if (!st.on) return null;
+  const b = (st.bri || 0) / 254;
+  if (st.hue !== undefined && st.sat > 40) return `hsla(${Math.round(st.hue / 65535 * 360)}, ${Math.round(st.sat / 254 * 100)}%, 55%, ${0.25 + b * .6})`;
+  return `rgba(255, 190, 120, ${0.2 + b * .6})`;
+}
+function render(s) {
+  const tv = document.getElementById('tv');
+  const screen = document.getElementById('screen');
+  const on = s.lg.power === 'on';
+  tv.classList.toggle('off', !on);
+  const fireActive = s.lg.input === 'HDMI_2' && s.fire.power === 'on';
+  if (s.fire.keyAt && s.fire.keyAt !== lastKeyAt) {
+    lastKeyAt = s.fire.keyAt;
+    if (s.fire.lastKey === 'right') focus = Math.min(TILES.length - 1, focus + 1);
+    if (s.fire.lastKey === 'left') focus = Math.max(0, focus - 1);
+    if (s.fire.lastKey === 'down') focus = Math.min(TILES.length - 1, focus + 5);
+    if (s.fire.lastKey === 'up') focus = Math.max(0, focus - 5);
+    if (s.fire.lastKey === 'home') focus = 0;
+  }
+  let html = '';
+  if (s.lg.input === 'HDMI_3') html = `<div class="screen ps">PS5 · ${s.ps.power === 'on' ? 'ASTRO BOT' : 'Ruhemodus'}</div>`;
+  else if (fireActive && APPS[s.fire.app] === 'Netflix') html = '<div class="screen netflix"><b>N</b></div>';
+  else if (fireActive && APPS[s.fire.app]) html = `<div class="screen live">${APPS[s.fire.app]}</div>`;
+  else if (fireActive) html = `<div class="screen fire"><h3>fire tv · Startseite</h3><div class="tiles">${TILES.map((t, i) => `<div class="tile ${i === focus ? 'focus' : ''}">${t}</div>`).join('')}</div>${s.fire.text ? `<div class="search">🔍 ${s.fire.text.replace(/</g, '')}</div>` : ''}</div>`;
+  else if (s.lg.app === 'netflix') html = '<div class="screen netflix"><b>N</b></div>';
+  else html = `<div class="screen live">LG · ${s.lg.input.replace('_', ' ')}${s.lg.text ? ` · „${s.lg.text.replace(/</g, '')}“` : ''}</div>`;
+  screen.outerHTML = html.replace('class="screen', 'id="screen" class="screen');
+  // Lautstärke-Einblendung wie am echten TV
+  if (lastVol !== null && s.lg.volume !== lastVol && on) {
+    document.getElementById('volN').textContent = s.lg.volume;
+    document.getElementById('volBar').style.width = s.lg.volume + '%';
+    const o = document.getElementById('osd'); o.classList.add('show'); clearTimeout(volT); volT = setTimeout(() => o.classList.remove('show'), 1600);
+  }
+  lastVol = s.lg.volume;
+  if (s.lg.toast && s.lg.toast !== lastToast) {
+    lastToast = s.lg.toast; const t = document.getElementById('toastTv'); t.textContent = s.lg.toast; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+  // Licht im Raum aus den Hue-Lampen
+  const cols = Object.values(s.hue).map((l) => hueToCss(l.state)).filter(Boolean);
+  document.getElementById('room').style.setProperty('--glow', cols[0] || 'rgba(20,20,30,.2)');
+  document.getElementById('strip').style.boxShadow = s.hue[2].state.on ? `0 0 90px 30px ${hueToCss(s.hue[2].state)}` : 'none';
+  const l1 = hueToCss(s.hue[3].state), wiz = s.wiz.state ? `rgba(${s.wiz.r},${s.wiz.g},${s.wiz.b},${.3 + s.wiz.dimming / 160})` : null;
+  for (const [id, c] of [['lamp1', l1], ['lamp2', wiz]]) { const el = document.getElementById(id); el.style.background = c || '#222'; el.style.boxShadow = c ? `0 0 60px 20px ${c}` : 'none'; }
+  document.getElementById('beamer').innerHTML = `Beamer: <b>${['aus', 'an', 'kühlt ab', 'wärmt auf'][s.beamer.power]}</b>`;
+  document.getElementById('hud').innerHTML = `LG: <b>${on ? 'an' : 'aus'}</b> · Eingang <b>${s.lg.input.replace('_', ' ')}</b> · Lautstärke <b>${s.lg.volume}</b><br>Fire TV: <b>${s.fire.power === 'on' ? 'wach' : 'Ruhemodus'}</b>${s.fire.lastKey ? ` · letzte Taste <b>${s.fire.lastKey}</b>` : ''}`;
+}
+new EventSource('/events').onmessage = (m) => render(JSON.parse(m.data));
+</script>
+</body></html>

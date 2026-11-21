@@ -157,3 +157,10 @@ python3 autopilot.py
 ```
 
 Wenn das durchläuft, bist du fertig. Ab dann macht er es allein.
+
+---
+
+## VXBES Remote (Fernbedienungs-App)
+
+Doppelklick auf `vxbes-remote/start.command`, am Handy die angezeigte Adresse öffnen, PIN eingeben.
+Alles Weitere steht in `vxbes-remote/README.md`.

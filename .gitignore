@@ -26,3 +26,10 @@ content/used_clips.json
 content/posted_slots.json
 public/
 brain/
+# VXBES Remote
+vxbes-remote/node_modules/
+vxbes-remote/.data/
+vxbes-remote/test/e2e/out/
+
+# Rechtliche Vorpruefung mit persoenlichen Angaben (Insolvenzfragen) bleibt lokal
+vxbes-remote/docs/recht/vorpruefung.md

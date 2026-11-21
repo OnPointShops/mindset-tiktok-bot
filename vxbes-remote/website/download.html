@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VXBES Hub installieren – Mac, Windows, Linux, Raspberry Pi, Docker</title>
+<meta name="description" content="So installierst du den VXBES Hub auf Mac, Windows, Linux, Raspberry Pi oder per Docker und verbindest danach dein Handy. Schritt für Schritt, in wenigen Minuten.">
+<meta name="theme-color" content="#07070a">
+<link rel="canonical" href="https://[DOMAIN]/download.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="VXBES Remote">
+<meta property="og:title" content="VXBES Hub installieren – Mac, Windows, Linux, Raspberry Pi, Docker">
+<meta property="og:description" content="So installierst du den VXBES Hub auf Mac, Windows, Linux, Raspberry Pi oder per Docker und verbindest danach dein Handy. Schritt für Schritt, in wenigen Minuten.">
+<meta property="og:url" content="https://[DOMAIN]/download.html">
+<meta property="og:image" content="https://[DOMAIN]/media/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VXBES Hub installieren – Mac, Windows, Linux, Raspberry Pi, Docker">
+<meta name="twitter:description" content="So installierst du den VXBES Hub auf Mac, Windows, Linux, Raspberry Pi oder per Docker und verbindest danach dein Handy. Schritt für Schritt, in wenigen Minuten.">
+<meta name="twitter:image" content="https://[DOMAIN]/media/og-image.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="VXBES Remote, Startseite"><img src="assets/logo.svg" alt="VXBES" width="90" height="25"><span>Remote</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Hauptmenü">
+      <a href="index.html#funktionen">Funktionen</a>
+      <a href="index.html#geraete">Geräte</a>
+      <a href="index.html#preise">Preise</a>
+      <a href="support.html">Hilfe</a>
+      <a class="btn btn-gold" href="download.html">Kostenlos starten</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="wrap wrap-narrow">
+    <span class="eyebrow">Download und Installation</span>
+    <h1>Hub starten. <span class="gold">Handy verbinden.</span></h1>
+    <p class="lead">Der Hub ist das kleine Programm, das in deinem Heimnetz die Befehle an deine Geräte schickt. Installier ihn auf einem Gerät, das oft eingeschaltet ist. Das dauert ein paar Minuten.</p>
+    <div class="btn-row" style="margin-top:24px">
+      <a class="btn btn-gold" href="[DOWNLOAD-LINK]" data-placeholder="DOWNLOAD-LINK" rel="nofollow">VXBES Hub herunterladen (.zip)</a>
+    </div>
+    <p class="fineprint">Version 1.0 · für Mac, Windows und Linux in einem Paket · Docker-Abbild siehe unten</p>
+  </div>
+</section>
+
+<section style="padding-top:24px">
+  <div class="wrap wrap-narrow">
+    <nav aria-label="Plattform wählen">
+      <div class="platforms">
+        <a class="platform" href="#mac"><strong>Mac</strong><span>start.command</span></a>
+        <a class="platform" href="#windows"><strong>Windows</strong><span>start.bat</span></a>
+        <a class="platform" href="#linux"><strong>Linux</strong><span>npm start</span></a>
+        <a class="platform" href="#raspberry"><strong>Raspberry Pi</strong><span>npm start</span></a>
+        <a class="platform" href="#docker"><strong>Docker / NAS</strong><span>docker run</span></a>
+      </div>
+    </nav>
+
+    <div class="callout gold-c" style="margin-top:32px">
+      <p><strong>Was du brauchst:</strong> einen Rechner, Raspberry Pi oder ein NAS im selben WLAN wie deine Geräte, und für Mac, Windows und Linux das kostenlose Programm Node.js (Version 18 oder neuer). Der Hub muss laufen, solange du steuern willst.</p>
+    </div>
+
+    <div class="prose">
+      <article class="os" id="mac">
+        <div class="os-head"><div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></div><h2>Mac</h2></div>
+        <ol>
+          <li><strong>Node.js installieren.</strong> Lade auf <a href="https://nodejs.org/de" rel="noopener">nodejs.org</a> die Version „LTS“ für macOS und installiere sie mit Doppelklick. Das musst du nur einmal machen.</li>
+          <li><strong>Hub herunterladen und entpacken.</strong> Doppelklick auf die ZIP-Datei. Leg den Ordner <span class="menu-path">vxbes-remote</span> dorthin, wo er bleiben soll, zum Beispiel in „Programme“ oder deinen Benutzerordner.</li>
+          <li><strong>Doppelklick auf <span class="menu-path">start.command</span>.</strong> Ein Terminal-Fenster öffnet sich. Beim ersten Start lädt der Hub kurz seine Bausteine nach.</li>
+          <li><strong>Meldet macOS „kann nicht geöffnet werden“?</strong> Rechtsklick auf <span class="menu-path">start.command</span> → <span class="menu-path">Öffnen</span> → nochmal <span class="menu-path">Öffnen</span>. Das ist nur beim ersten Mal nötig. Fragt der Mac, ob der Hub Geräte im lokalen Netzwerk finden darf, wähle <span class="menu-path">Erlauben</span>.</li>
+          <li>Im Fenster stehen jetzt die <strong>Adresse</strong> und die <strong>Haushalts-PIN</strong>. Lass das Fenster offen, solange du steuern willst. Weiter mit <a href="#handy">Handy verbinden</a>.</li>
+        </ol>
+      </article>
+
+      <article class="os" id="windows">
+        <div class="os-head"><div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h2>Windows</h2></div>
+        <ol>
+          <li><strong>Node.js installieren.</strong> Lade auf <a href="https://nodejs.org/de" rel="noopener">nodejs.org</a> die Version „LTS“ für Windows und klick dich durch die Installation. Die Voreinstellungen passen.</li>
+          <li><strong>Hub herunterladen und entpacken.</strong> Rechtsklick auf die ZIP-Datei → <span class="menu-path">Alle extrahieren</span>.</li>
+          <li><strong>Doppelklick auf <span class="menu-path">start.bat</span>.</strong> Zeigt Windows „Der Computer wurde durch Windows geschützt“, klick auf <span class="menu-path">Weitere Informationen</span> → <span class="menu-path">Trotzdem ausführen</span>.</li>
+          <li><strong>Firewall-Frage:</strong> Wenn Windows fragt, ob Node.js im Netzwerk kommunizieren darf, setz den Haken bei <span class="menu-path">Private Netzwerke</span> und klick <span class="menu-path">Zugriff zulassen</span>. Ohne das findet das Handy den Hub nicht.</li>
+          <li>Im Fenster stehen die <strong>Adresse</strong> und die <strong>Haushalts-PIN</strong>. Fenster offen lassen und weiter mit <a href="#handy">Handy verbinden</a>.</li>
+        </ol>
+      </article>
+
+      <article class="os" id="linux">
+        <div class="os-head"><div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-5-6-5M12 19h8"/></svg></div><h2>Linux</h2></div>
+        <ol>
+          <li><strong>Node.js 18 oder neuer</strong> über die Paketverwaltung deiner Distribution installieren. Prüfen mit:
+            <div class="code"><pre>node --version</pre></div></li>
+          <li><strong>Hub entpacken</strong> und im Ordner starten:
+            <div class="code"><pre>cd vxbes-remote
+npm install &amp;&amp; npm start</pre></div></li>
+          <li>Der Hub zeigt Adresse und PIN im Terminal. Weiter mit <a href="#handy">Handy verbinden</a>.</li>
+        </ol>
+      </article>
+
+      <article class="os" id="raspberry">
+        <div class="os-head"><div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg></div><h2>Raspberry Pi</h2></div>
+        <p>Ein Raspberry Pi ab Modell 3 reicht. Er braucht kaum Strom und kann rund um die Uhr laufen. Am besten mit Netzwerkkabel am Router.</p>
+        <ol>
+          <li><strong>Raspberry Pi OS</strong> (ab „Bookworm“) einrichten und per Terminal oder SSH anmelden.</li>
+          <li><strong>Node.js installieren:</strong>
+            <div class="code"><pre>sudo apt update &amp;&amp; sudo apt install -y nodejs npm</pre></div></li>
+          <li><strong>Hub entpacken und starten:</strong>
+            <div class="code"><pre>cd vxbes-remote
+npm install &amp;&amp; npm start</pre></div></li>
+          <li>Lieber mit Docker? Dann geht es auch mit dem Befehl unter <a href="#docker">Docker</a>.</li>
+        </ol>
+      </article>
+
+      <article class="os" id="docker">
+        <div class="os-head"><div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h2>Docker und NAS</h2></div>
+        <p>Für Raspberry Pi, Linux-Server und NAS mit Docker (zum Beispiel Synology oder QNAP mit Container-Unterstützung).</p>
+        <div class="code"><pre>docker run -d --network host -v vxbes:/data vxbes/hub</pre></div>
+        <ul>
+          <li><strong>Warum <code>--network host</code>?</strong> Der Hub muss Geräte im Heimnetz finden und Einschaltsignale senden. Hinter dem normalen Docker-Netz sieht er sie nicht.</li>
+          <li><strong>Warum <code>-v vxbes:/data</code>?</strong> Dort speichert der Hub Geräte, Szenen und Kopplungen. So bleiben sie bei Updates erhalten.</li>
+          <li><strong>Adresse und PIN</strong> stehen im Protokoll: <code>docker logs</code> mit dem Namen oder der ID des Containers.</li>
+        </ul>
+        <div class="callout warn"><p>Docker Desktop auf Mac und Windows gibt das Heimnetz nicht vollständig an Container weiter. Dort findet der Hub deine Geräte oft nicht. Nimm auf Mac und Windows lieber den Doppelklick-Start oben.</p></div>
+      </article>
+
+      <article class="os" id="handy">
+        <div class="os-head"><div class="icon gold-i" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h2>Danach: Handy verbinden</h2></div>
+        <ol>
+          <li><strong>Handy ins selbe WLAN</strong> wie den Hub bringen. Nicht ins Gäste-WLAN.</li>
+          <li><strong>Adresse im Browser öffnen,</strong> die der Hub anzeigt (sie beginnt mit <code>http://</code> und einer Zahlenfolge wie <code>192.168…</code>). Am iPhone in Safari, am Android-Handy in Chrome.</li>
+          <li><strong>Haushalts-PIN eingeben.</strong> Sie steht im Fenster des Hubs. Jeder im Haushalt, der die PIN kennt, kann mitsteuern.</li>
+          <li><strong>Zum Home-Bildschirm legen,</strong> damit VXBES wie eine App startet:
+            <ul>
+              <li>iPhone (Safari): Teilen-Symbol <span class="menu-path">□↑</span> → <span class="menu-path">Zum Home-Bildschirm</span> → <span class="menu-path">Hinzufügen</span></li>
+              <li>Android (Chrome): Menü <span class="menu-path">⋮</span> → <span class="menu-path">Zum Startbildschirm hinzufügen</span> oder <span class="menu-path">App installieren</span></li>
+            </ul></li>
+          <li><strong>Geräte übernehmen.</strong> Der Hub zeigt, was er gefunden hat. Wie du jedes Gerät einrichtest, steht im <a href="support.html#geraete">Hilfe-Center</a>.</li>
+        </ol>
+        <div class="callout"><p>Klappt etwas nicht? Die häufigsten Ursachen und Lösungen stehen unter <a href="support.html#fehler">Fehlerbehebung</a>.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img src="assets/logo.svg" alt="VXBES" width="65" height="18">
+        <p style="margin:0">Ein Tipp. Alles an. Lokal, ohne Cloud, ohne Konto.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="download.html">Download</a></li>
+      </ul>
+    </div>
+    <p class="legal-note">Alle genannten Produkt- und Markennamen gehören ihren jeweiligen Inhabern und werden nur verwendet, um die Kompatibilität zu beschreiben.</p>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

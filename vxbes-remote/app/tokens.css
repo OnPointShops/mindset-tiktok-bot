@@ -1,0 +1,24 @@
+/* VXBES Markenfarben und Maße. Eine Quelle für App, Website und Support,
+   damit alles nach einer Marke aussieht. Ändern hier wirkt überall. */
+:root {
+  --vx-bg: #07070a;          /* fast schwarz: OLED-freundlich, Bühne für das Neon */
+  --vx-surface: #111118;
+  --vx-surface-2: #1a1a24;
+  --vx-line: #2a2a38;
+  --vx-text: #f4f1ea;
+  --vx-muted: #9a97a6;
+  --vx-gold: #e8b64c;        /* Hauptakzent: Wertigkeit */
+  --vx-gold-hi: #f7d98a;
+  --vx-gold-lo: #a8791f;
+  --vx-cyan: #2ef2ff;        /* Neon 1: aktiv, verbunden */
+  --vx-magenta: #ff2e88;     /* Neon 2: Power, Warnung */
+  --vx-ok: #3df5a0;
+  --vx-grad-gold: linear-gradient(135deg, var(--vx-gold-hi), var(--vx-gold) 45%, var(--vx-gold-lo));
+  --vx-grad-neon: linear-gradient(135deg, var(--vx-cyan), var(--vx-magenta));
+  --vx-glow-cyan: 0 0 18px rgba(46, 242, 255, .45);
+  --vx-glow-gold: 0 0 22px rgba(232, 182, 76, .35);
+  --vx-radius: 18px;
+  --vx-radius-lg: 28px;
+  --vx-font: "Inter", "SF Pro Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --vx-font-display: "Space Grotesk", var(--vx-font);
+}

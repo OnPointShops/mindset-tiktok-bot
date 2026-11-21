@@ -1,0 +1,20 @@
+{
+  "name": "vxbes-remote",
+  "version": "1.0.0",
+  "description": "VXBES Remote – eine Fernbedienung für alles im Haus. Lokaler Hub + Web-App.",
+  "private": true,
+  "type": "module",
+  "main": "hub/server.js",
+  "bin": { "vxbes-hub": "hub/server.js" },
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node hub/server.js",
+    "test": "node --test test/*.test.js",
+    "e2e": "node test/e2e/run.js",
+    "demo": "node test/mocks/demo-home.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "license": "UNLICENSED"
+}
