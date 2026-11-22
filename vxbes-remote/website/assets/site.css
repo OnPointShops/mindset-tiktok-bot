@@ -152,6 +152,11 @@ section { padding: 72px 0; }
 .hero .phone { max-width: 320px; }
 @media (min-width: 900px) { .hero .phone { max-width: 360px; } }
 
+/* Querformat-Bühne für die Demo-Videos (App + simuliertes Wohnzimmer) */
+.stage video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--vx-radius-lg); border: 1px solid var(--vx-line);
+  background: var(--vx-surface); box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 60px rgba(232, 182, 76, .10); }
+.scenes-grid .stage { min-width: 0; }
+
 /* ---------- Karten / Raster ---------- */
 .grid { display: grid; gap: 18px; }
 @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: repeat(2, 1fr); } }
@@ -207,7 +212,7 @@ section { padding: 72px 0; }
 
 /* Szenen */
 .scenes-grid { display: grid; gap: 40px; align-items: center; }
-@media (min-width: 900px) { .scenes-grid { grid-template-columns: .8fr 1.2fr; } }
+@media (min-width: 900px) { .scenes-grid { grid-template-columns: 1.3fr .9fr; } }
 .scene-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .scene-list li { background: var(--vx-surface); border: 1px solid var(--vx-line); border-radius: var(--vx-radius); padding: 18px 20px; }
 .scene-list strong { display: block; font-family: var(--vx-font-display); font-size: 1.15rem; margin-bottom: 6px; }

@@ -69,3 +69,10 @@ Favoriten-Apps, Wisch-Modus, Haushalts-PIN, Offline-Lizenz.
 
 Der Hub speichert in `~/.vxbes-hub/` (`state.json` Geräte/Szenen, `secrets.json` Kopplungsschlüssel,
 nur für den Besitzer lesbar). Nichts verlässt das Heimnetz.
+
+## Lizenzschlüssel – wichtig vor dem Verkauf
+
+Der Hub enthält nur den öffentlichen Schlüssel. Der private Schlüssel wurde bewusst nicht gespeichert.
+Bis du `node tools/lizenz.js init` einmal ausführst, sind keine Pro-Lizenzen gültig (sicherer Zustand).
+Der private Schlüssel landet in `~/.vxbes-lizenz/` und nie im Repo. Hinweis: Ein früherer Entwicklungsschlüssel
+steht noch in der Git-Historie; er hat nie eine Lizenz signiert. Vor dem Verkauf `init` ausführen, dann ist er wertlos.

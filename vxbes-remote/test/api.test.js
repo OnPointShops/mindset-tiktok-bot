@@ -11,10 +11,10 @@ import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
 import { createServer } from '../hub/server.js';
-import { signLicense } from '../hub/lib/license.js';
+import { testLicenseKit } from './helpers/license.js';
 import * as M from './mocks/devices.js';
 
-const PRIVATE_KEY = fs.readFileSync(new URL('./fixtures/dev-license-private.pem', import.meta.url), 'utf8');
+const makeLicense = testLicenseKit();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 let dir, server, store, base, port, token, wiz, pj;
@@ -249,7 +249,7 @@ test('Lizenz: ungültig → 400, gültig → pro, danach 4. Gerät erlaubt', asy
   assert.equal(bad.data.error, 'Lizenzschlüssel ungültig');
 
   // Echte Signatur, aber Daten verändert → muss scheitern
-  const good = signLicense(PRIVATE_KEY, { id: 'API-TEST', issued: '2026-11-21' });
+  const good = makeLicense('API-TEST');
   const [head, sig] = good.split('.');
   const forged = `VXBES-${Buffer.from(JSON.stringify({ plan: 'pro', id: 'FAKE' })).toString('base64url')}.${sig}`;
   assert.equal((await call('POST', '/api/license', { body: { key: forged } })).status, 400);

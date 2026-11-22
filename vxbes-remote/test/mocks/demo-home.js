@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createServer } from '../../hub/server.js';
-import { signLicense } from '../../hub/lib/license.js';
+import { testLicenseKit } from '../helpers/license.js';
 import * as M from './devices.js';
 
 export async function startDemo({ hubPort = 8787, viewPort = 8790, auth = false } = {}) {
@@ -31,8 +31,7 @@ export async function startDemo({ hubPort = 8787, viewPort = 8790, auth = false 
 
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vxbes-demo-'));
   const { server, hub } = createServer({ dataDir, auth, log: () => {}, pollInterval: 4000 });
-  const priv = fs.readFileSync(new URL('../fixtures/dev-license-private.pem', import.meta.url), 'utf8');
-  hub.setLicense(signLicense(priv, { id: 'DEMO', issued: '2026-11-21' }));
+  hub.setLicense(testLicenseKit()('DEMO'));
 
   const add = (d) => hub.addDevice(d).id;
   const ids = {

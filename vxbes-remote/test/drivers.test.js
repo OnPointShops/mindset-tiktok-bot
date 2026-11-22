@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { Store } from '../hub/lib/store.js';
 import { Hub } from '../hub/lib/hub.js';
-import { signLicense } from '../hub/lib/license.js';
+import { testLicenseKit } from './helpers/license.js';
 import { escapeInputText } from '../hub/drivers/android.js';
 import { classifySsdp, parseSsdp } from '../hub/lib/discovery.js';
 import { parseDdp } from '../hub/drivers/av.js';
@@ -24,7 +24,7 @@ before(async () => {
   hub = new Hub(store, { log: () => {} });
   hub.on('event', (e) => events.push(e));
   // Pro-Lizenz, damit die Gratis-Grenze die Treibertests nicht bremst
-  hub.setLicense(signLicense(fs.readFileSync(new URL('./fixtures/dev-license-private.pem', import.meta.url), 'utf8'), { id: 'TEST', issued: '2026-11-21' }));
+  hub.setLicense(testLicenseKit()('TEST'));
   mocks = {
     lg: await new M.MockLg().start(),
     adb: await new M.MockAdb().start(),
