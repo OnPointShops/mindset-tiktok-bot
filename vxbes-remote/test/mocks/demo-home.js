@@ -94,8 +94,21 @@ export async function startDemo({ hubPort = 8787, viewPort = 8790, auth = false 
   };
 }
 
+// Direkt gestartet: Demo-Wohnung hochfahren, Adressen und PIN fürs Handy anzeigen.
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) {
-  startDemo({ auth: process.env.VXBES_DEMO_AUTH === '1' }).then(() => {
-    console.log('Demo läuft: App http://localhost:8787 · Wohnzimmer http://localhost:8790');
-  });
+  const { localIPv4 } = await import('../../hub/lib/util.js');
+  const noAuth = process.env.VXBES_DEMO_AUTH === '0';
+  const demo = await startDemo({ auth: !noAuth });
+  const pin = demo.hub.store.pin;
+  const ips = localIPv4().map((i) => i.address);
+  const line = '─'.repeat(52);
+  console.log(`\n  ${line}\n   VXBES Demo-Wohnung läuft (simulierte Geräte)\n  ${line}`);
+  console.log('   Am Handy im selben WLAN öffnen:');
+  for (const ip of ips.length ? ips : ['localhost']) console.log(`     http://${ip}:8787`);
+  if (!noAuth) console.log(`\n   PIN zum Freischalten:  ${pin.slice(0, 3)} ${pin.slice(3)}`);
+  console.log(`\n   Wohnzimmer-Ansicht auf dem Mac: http://localhost:8790`);
+  console.log(`  ${line}\n   Fenster offen lassen. Beenden mit Ctrl+C.\n`);
+  const stop = async () => { await demo.stop(); process.exit(0); };
+  process.on('SIGINT', stop);
+  process.on('SIGTERM', stop);
 }
