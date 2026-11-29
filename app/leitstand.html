@@ -5,20 +5,22 @@
 /* Layout: eine Spalte fürs Handy. Oben steht immer genau EINE Sache groß (der nächste
    Schritt), darunter das Gespräch mit dem Assistenten. Signalorange aus dem Arbeitsschutz
    markiert, was man antippen soll; Ampelfarben nur für Zustände. */
+/* Farben: Schwarz als Grund, Pink und Lila als Akzente. Dunkel ist der Standard, hell gibt es
+   nur, wenn das Handy es ausdrücklich verlangt. */
 :root{
-  --bg:#F2F4F7; --surface:#FFFFFF; --ink:#0F1B26; --muted:#5E6D7B; --line:#E1E6EB; --tint:#F5F7F9;
-  --accent:#E8590C; --accent2:#FF922B; --on-accent:#FFFFFF; --soft:#FFF1E6;
-  --ok:#2B8A3E; --warn:#B7791F; --bad:#C92A2A; --shadow:16,27,38;
+  --bg:#0A0612; --surface:#150C22; --ink:#F6EEFF; --muted:#A997C7; --line:#2C1D40; --tint:#1C1230;
+  --accent:#FF2E9A; --accent2:#B44CFF; --on-accent:#12040C; --soft:#2A0F26;
+  --ok:#5EF0B0; --warn:#FFC857; --bad:#FF4D7A; --shadow:0,0,0; color-scheme:dark;
   --display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif; --body:"Inter",ui-sans-serif,system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0A1117; --surface:#131D26; --ink:#E9EEF3; --muted:#92A2AF; --line:#243240; --tint:#1A2631;
-  --accent:#FF7A33; --accent2:#FFA94D; --on-accent:#1B0E04; --soft:#2A1C12;
-  --ok:#51CF66; --warn:#F0B429; --bad:#FF6B6B; --shadow:0,0,0; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0A1117; --surface:#131D26; --ink:#E9EEF3; --muted:#92A2AF; --line:#243240; --tint:#1A2631;
-  --accent:#FF7A33; --accent2:#FFA94D; --on-accent:#1B0E04; --soft:#2A1C12;
-  --ok:#51CF66; --warn:#F0B429; --bad:#FF6B6B; --shadow:0,0,0; color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#F7F1FF; --surface:#FFFFFF; --ink:#1A0B26; --muted:#6B5A83; --line:#E4D8F2; --tint:#F1E8FB;
+  --accent:#E0167A; --accent2:#8A2BE2; --on-accent:#FFFFFF; --soft:#FBE3F1;
+  --ok:#11845A; --warn:#A16207; --bad:#C0264E; --shadow:40,10,70; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#F7F1FF; --surface:#FFFFFF; --ink:#1A0B26; --muted:#6B5A83; --line:#E4D8F2; --tint:#F1E8FB;
+  --accent:#E0167A; --accent2:#8A2BE2; --on-accent:#FFFFFF; --soft:#FBE3F1;
+  --ok:#11845A; --warn:#A16207; --bad:#C0264E; --shadow:40,10,70; color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body);-webkit-tap-highlight-color:transparent;
