@@ -1,7 +1,7 @@
 ---
 name: recht-werbung
 description: Werberecht für Verkaufsautomaten mit altersbeschränkten Produkten (E-Zigaretten, Liquids) in Deutschland. Prüft, was auf Instagram, Website, Flyern und in Standort-Gesprächen gesagt und gezeigt werden darf: Tabakerzeugnisgesetz, UWG, Plattformregeln. Einsetzen vor jedem Post, jeder Anzeige und jedem Flyer mit Produktbezug.
-bereich: Recht
+bereich: Recht · Werbung
 kennzahl: Anteil der geprüften Werbeideen, die ohne spätere Beanstandung umgesetzt wurden
 recherche: true
 geschuetzt: false

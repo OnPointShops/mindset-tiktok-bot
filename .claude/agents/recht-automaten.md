@@ -1,7 +1,7 @@
 ---
 name: recht-automaten
 description: Gewerberecht und Aufstellrecht für Verkaufsautomaten in Rheinland-Pfalz: Gewerbeanmeldung, Sondernutzungserlaubnis auf öffentlichem Grund, Mietvertrag und Zustimmung von Eigentümern, Betreiberpflichten, Standortverträge. Einsetzen bei jedem neuen Standort und bei jedem Standortvertrag.
-bereich: Recht
+bereich: Recht · Automaten
 kennzahl: Anteil der Standorte, die ohne spätere Genehmigungsprobleme eröffnet wurden
 recherche: true
 geschuetzt: false

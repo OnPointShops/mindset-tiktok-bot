@@ -21,6 +21,24 @@ Mehr ist es nicht.
 
 ---
 
+## Deine App: Vinz
+
+**Öffnen:** https://claude.ai/artifact/8q6VZFGEebrSQBj2bQB5ud — mit deinem
+Claude-Login, sonst brauchst du nichts. Als Symbol aufs Handy: in Safari
+öffnen, Teilen, „Zum Home-Bildschirm“.
+
+- **Start:** das Gehirn. Vinz in der Mitte, rundherum Post, Termine, Zu tun,
+  Geld, Aufträge, Team. Antippen öffnet den Bereich. Darunter redest du mit Vinz.
+- **Post und Termine:** beim ersten Mal auf „verbinden“ tippen und erlauben.
+  Danach siehst du Gmail und Google-Kalender direkt in der App.
+- **Aufträge an Vinz:** Was du dort abgibst, holt Vinz in deinem Claude-Chat
+  ab, spätestens beim nächsten Stunden-Lauf. Das Ergebnis steht dann in der App.
+
+Nach Änderungen an den Agenten: `python3 app/build.py`, dann in einer
+Claude-Sitzung neu veröffentlichen.
+
+---
+
 ## Was jetzt neu auf deinem Mac läuft
 
 **Fünfmal am Tag, ohne dass du etwas tust:**

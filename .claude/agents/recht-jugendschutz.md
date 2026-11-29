@@ -1,7 +1,7 @@
 ---
 name: recht-jugendschutz
 description: Jugendschutz und Altersverifikation für Verkaufsautomaten mit altersbeschränkten Produkten in Deutschland: Jugendschutzgesetz (JuSchG), Verkaufsverbot an unter 18-Jährige, Anforderungen an die Altersprüfung am Automaten, Bußgelder, Meldepflichten an die Landesbehörde in Rheinland-Pfalz. Einsetzen bei jeder Änderung am Automaten, an der Altersprüfung und bei Marketing, das Jugendliche erreichen kann.
-bereich: Recht
+bereich: Recht · Jugendschutz
 kennzahl: Anteil der Automaten, die bei einer Prüfung ohne Beanstandung blieben
 recherche: true
 geschuetzt: false
