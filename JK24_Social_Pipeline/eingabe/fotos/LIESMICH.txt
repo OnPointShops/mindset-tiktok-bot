@@ -1,0 +1,9 @@
+Fotos hier hineinlegen (JPG, PNG oder iPhone-HEIC). Unterordner bestimmen die Vorlage:
+  standort/   Flaechen, Waende, Ecken, die als Standort in Frage kommen (aussen)
+  gehaeuse/   Automat von aussen, OHNE sichtbare Ware, Display-Inhalt oder Herstellerschild
+  team/       Aufbau, Werkzeug, Haende bei der Arbeit (Gesichter nur mit Einwilligung)
+  werkstatt/  Montage, Technik, Material
+  trier/      Stadtmotive fuer Community-Fragen
+Nicht hinein: Ware, Preise, Marken, Dampf, fremde Gesichter, Kennzeichen, Hausnummern,
+Werbung anderer Firmen (auch nicht vom Arbeitgeber).
+Danach einmal: python3 jk24_social.py fotos   (Fotos sichten und freigeben)

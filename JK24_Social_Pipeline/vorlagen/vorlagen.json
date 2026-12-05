@@ -1,0 +1,123 @@
+{
+  "_hinweis": "Aufbau der Videos je Vorlage. Szene 1 ist immer ein Hook aus hook_bank.json, dann 1-2 Mittelszenen, dann die Abschlusskarte. Texte kurz halten: hoechstens 8 Woerter pro Szene. Verbotenes (Produkte, Preise, Dampf, Kaufaufforderung, Jugendansprache, Gesundheit) faengt jk24/pruefung.py ab.",
+  "standortsuche": {
+    "titel": "Standortsuche",
+    "mitte": [
+      [
+        "Du hast die Fläche.",
+        "Wir kümmern uns um den Rest."
+      ],
+      [
+        "Ein Quadratmeter und Strom reichen oft.",
+        "Aufbau und Wartung übernehmen wir."
+      ],
+      [
+        "Kein Personal, keine Öffnungszeiten.",
+        "Betreuung durch ein Team aus der Region."
+      ],
+      [
+        "Wir suchen Partner in Trier und Umgebung.",
+        "Kurze Wege, feste Ansprechpartner."
+      ]
+    ],
+    "abschluss": [
+      "Fläche frei?",
+      "Schreib uns: STANDORT"
+    ],
+    "alt_text": "Kurzvideo von {marke}: Fotos von möglichen Automatenstandorten in Trier mit Texteinblendungen zur Suche nach Flächen für Standortpartner.",
+    "risiko": "mittel"
+  },
+  "team": {
+    "titel": "Team & Werkstatt",
+    "mitte": [
+      [
+        "Handwerk zuerst: sauber montiert.",
+        "Jede Befestigung wird geprüft."
+      ],
+      [
+        "Kabel, Schrauben, Software.",
+        "Arbeit, die keiner sieht."
+      ],
+      [
+        "Vor Ort in Trier.",
+        "Kurze Wege, schnelle Hilfe."
+      ]
+    ],
+    "abschluss": [
+      "Mehr hinter den Kulissen",
+      "Folge {marke}"
+    ],
+    "alt_text": "Kurzvideo von {marke}: Blick hinter die Kulissen bei Aufbau und Wartung von Automaten, ohne Produkte.",
+    "risiko": "mittel"
+  },
+  "jugendschutz": {
+    "titel": "Jugendschutz",
+    "mitte": [
+      [
+        "Verkauf nur ab 18.",
+        "Mit Ausweis- oder Kartenprüfung."
+      ],
+      [
+        "Ohne gültige Prüfung bleibt alles zu.",
+        "Jedes Mal, ohne Ausnahme."
+      ],
+      [
+        "Jugendschutz ist bei uns Technik.",
+        "Nicht nur ein Aufkleber."
+      ]
+    ],
+    "abschluss": [
+      "Ab 18 heißt ab 18.",
+      "{marke} · Trier"
+    ],
+    "alt_text": "Kurzvideo von {marke}: Erklärung, dass an den Automaten nur nach elektronischer Altersprüfung ab 18 Jahren verkauft wird. Keine Produkte zu sehen.",
+    "risiko": "hoch"
+  },
+  "community": {
+    "titel": "Community-Frage",
+    "mitte": [
+      [
+        "Welcher Stadtteil wird unterschätzt?",
+        "Schreib es in die Kommentare."
+      ],
+      [
+        "Ratet mal, wo das ist.",
+        "Auflösung in der Story."
+      ],
+      [
+        "Welcher Ort in Trier ist dein Lieblingsplatz?",
+        "Wir sind gespannt."
+      ]
+    ],
+    "abschluss": [
+      "Deine Meinung zählt",
+      "Ab in die Kommentare"
+    ],
+    "alt_text": "Kurzvideo von {marke}: Fotos aus Trier mit einer Frage an die Community.",
+    "risiko": "mittel"
+  },
+  "alltag": {
+    "titel": "Alltag Automatenbetreiber",
+    "mitte": [
+      [
+        "Störung gemeldet. Jacke an.",
+        "Auch am Wochenende erreichbar."
+      ],
+      [
+        "Leere Straßen in Trier.",
+        "Nur wir sind unterwegs."
+      ],
+      [
+        "Fehler gefunden, läuft wieder.",
+        "Zurück nach Hause."
+      ]
+    ],
+    "abschluss": [
+      "Alltag als Automatenbetreiber",
+      "Folge {marke}"
+    ],
+    "alt_text": "Kurzvideo von {marke}: Szenen aus dem Arbeitsalltag eines Automatenbetreibers in Trier, ohne Produkte.",
+    "risiko": "mittel"
+  },
+  "_risiko": "Risiko je Vorlage laut REGELN_STAND.md Abschnitt 3 (Agent recht). 'hoch' wird nur auf ausdruecklichen Wunsch gebaut und nie ohne Anwalt gepostet."
+}

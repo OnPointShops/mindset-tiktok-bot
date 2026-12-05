@@ -1,0 +1,3 @@
+Optional: eigene Musik (mp3/wav/m4a). Ein Track wird NUR benutzt, wenn daneben eine
+Datei <name>.lizenz.txt liegt: Quelle, Lizenz, Abrufdatum, ggf. Namensnennung.
+Ohne eigene Tracks komponiert die Pipeline jedes Mal selbst (Eigenproduktion, keine Rechte Dritter).

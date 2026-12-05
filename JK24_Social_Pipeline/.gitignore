@@ -1,0 +1,12 @@
+# Kais Fotos, fertige Videos und Zahlen bleiben auf dem Rechner (Datenschutz, Groesse)
+eingabe/fotos/*
+!eingabe/fotos/LIESMICH.txt
+zur_freigabe/
+freigegeben/
+aussortiert/
+arbeit/
+daten/
+musik/*
+!musik/LIESMICH.txt
+marke/logo.png
+__pycache__/

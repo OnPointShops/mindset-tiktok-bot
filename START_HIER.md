@@ -157,3 +157,12 @@ python3 autopilot.py
 ```
 
 Wenn das durchläuft, bist du fertig. Ab dann macht er es allein.
+
+---
+
+## Neu: JK24 auf Instagram (Ordner `JK24_Social_Pipeline`)
+
+Aus deinen Fotos werden Reels mit Text, Musik und Rechtsprüfung. Gepostet wird nur, was du
+freigibst. Einmal einrichten: `cd JK24_Social_Pipeline && ./install_mac.sh`. Danach liegt jeden
+Morgen ein Video bereit; **Doppelklick auf `Freigabe.command`** zum Ansehen und Freigeben.
+Vorher bitte `WAS_ICH_VON_KAI_BRAUCHE.md` lesen (Anwalt, neutrale E-Mail).

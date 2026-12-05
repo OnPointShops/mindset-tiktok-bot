@@ -1,0 +1,350 @@
+{
+  "stand": "2026-12-05",
+  "hinweise": {
+    "hashtags": "Pool je Vorlage. Instagram erlaubt seit Dezember 2025 nur noch 5 Hashtags je Beitrag: pro Post 3 bis 5 auswählen, immer #trier plus 2 bis 4 passende.",
+    "recht": "Vor der ersten Veröffentlichung von recht prüfen lassen (TabakerzG § 19, Imagewerbung). Keine Produkte, Marken, Preise, Geschmack, Dampf, Rauchen, Kaufaufforderung, Gesundheitsaussagen, keine Ansprache Jugendlicher.",
+    "bilder": "Nie Ware, Produktfronten, Displays mit Inhalt oder Preise zeigen. Keine Personen unter 18, Gesichter nur mit Einwilligung."
+  },
+  "vorlagen": {
+    "standortsuche": {
+      "hooks": [
+        "Wir suchen Flächen in Trier",
+        "Deine Hauswand steht noch leer?",
+        "Ein Quadratmeter. Mehr brauchen wir nicht.",
+        "Kiosk in Trier? Kurz mitlesen.",
+        "Gastronomen in Trier, kurze Frage",
+        "Tankstelle mit freier Ecke? Schreib uns.",
+        "So läuft ein Standort-Check ab",
+        "Vorher leere Ecke. Nachher Standort.",
+        "Vermieter aufgepasst: Wir suchen Stellplätze",
+        "Wir kommen, prüfen, bauen auf",
+        "Strom und Fläche reichen fast schon",
+        "Trier-Land, Konz, Schweich: Wir suchen"
+      ],
+      "captions": [
+        "Wir suchen Flächen in Trier und Umgebung. Ein Quadratmeter mit Stromanschluss reicht oft schon. Automatenaufsteller Trier: Standorte für Verkaufsautomaten gesucht. Schreib uns per DM, wir melden uns innerhalb von 48 Stunden.",
+        "Du hast einen Kiosk, eine Tankstelle oder ein Lokal mit freier Ecke? Wir schauen uns das unverbindlich an. Standortpartner gesucht in Trier, Konz, Schweich und Trier-Saarburg. Schreib uns per DM mit dem Wort STANDORT.",
+        "So läuft ein Standort-Check bei uns ab: Wir kommen vorbei, messen aus, prüfen Strom und Zugang. Danach weißt du, ob es passt, ohne Verpflichtung. Fläche vermieten in Trier an einen regionalen Automatenbetreiber. Fragen gern per DM.",
+        "Vermieter in Trier: Leere Außenflächen und Nischen können eine Aufgabe bekommen. Wir sind ein kleines regionales Unternehmen und kümmern uns um Aufbau und Wartung. Stellplatz für Automaten in Trier gesucht. Schreib uns eine Nachricht.",
+        "Gastronomen und Kioskbetreiber in Trier: Wir suchen Partner, die Platz haben, nicht Zeit. Den Betrieb und die Technik übernehmen wir. Standortpartner Automat Trier und Umgebung. Link in der Bio oder DM an uns.",
+        "Diese Ecke war vorher leer. Heute ist sie ein gepflegter Standort mit Kamera, Licht und regelmäßiger Wartung. Automatenstandort Trier: Wir suchen weitere Flächen in der Region. Kennst du einen Platz? Schick uns den Tipp per DM."
+      ],
+      "hashtags": [
+        "#trier",
+        "#trierliebe",
+        "#triercity",
+        "#triersaarburg",
+        "#mosel",
+        "#rheinlandpfalz",
+        "#standortgesucht",
+        "#flächegesucht",
+        "#gastronomietrier",
+        "#vermieter",
+        "#kioskbetreiber",
+        "#unternehmertrier"
+      ],
+      "cta": [
+        "Schreib uns per DM mit dem Wort STANDORT.",
+        "Kennst du eine freie Fläche? Schick uns den Tipp.",
+        "Unverbindlicher Standort-Check: Nachricht an uns.",
+        "Link in der Bio für Standortpartner.",
+        "Teile das mit jemandem, der eine Fläche hat."
+      ]
+    },
+    "team": {
+      "hooks": [
+        "So sieht unser Werkzeugkoffer aus",
+        "Montag, 6 Uhr, erster Einsatz",
+        "Was macht ein Automatentechniker eigentlich?",
+        "Dieses Teil wiegt mehr als gedacht",
+        "Aufbau in 60 Sekunden",
+        "Fehlercode auf dem Display. Und jetzt?",
+        "Kabelsalat? Nicht bei uns.",
+        "Kleines Team, viele Schrauben",
+        "Wartung, die niemand sieht",
+        "Zu zweit, ein Hubwagen, kein Aufzug"
+      ],
+      "captions": [
+        "Hinter jedem Standort steckt Arbeit, die keiner sieht: Schrauben, Kabel, Software, Sauberkeit. Heute zeigen wir dir unseren Werkzeugkoffer. Automatenbetreiber Trier, Technik und Wartung aus der Region. Fragen zur Technik? Ab in die Kommentare.",
+        "Fehlercode auf dem Display, Regen von oben, Laptop auf dem Knie. So sieht ein ganz normaler Service-Einsatz aus. Automatenservice Trier: wir warten unsere Geräte selbst. Was würdest du als Erstes prüfen? Schreib es in die Kommentare.",
+        "Ein Aufbau in 60 Sekunden, im echten Leben eher zwei Stunden. Ausrichten, verankern, anschließen, testen. Automat aufstellen in Trier, Schritt für Schritt. Wenn du eine Fläche hast, schreib uns per DM.",
+        "Wir sind ein kleines Team aus Trier und machen fast alles selbst. Das hat Vorteile: kurze Wege und schnelle Reaktion. Regionales Unternehmen, Automatenbetrieb in Trier und Umgebung. Folge uns für mehr Einblicke hinter die Kulissen.",
+        "Sauberkeit ist bei uns Teil der Wartung, nicht der Kür. Glas, Gehäuse, Umgebung: alles wird geprüft. Automatenwartung Trier mit festen Kontrollrunden. Partnerbetriebe können sich darauf verlassen, schreib uns per DM.",
+        "Was wiegt so ein Gerät eigentlich? Mehr als du denkst. Deshalb kommt bei uns nichts ohne Hubwagen und Plan an seinen Platz. Aufbau und Logistik in Trier. Rate das Gewicht in den Kommentaren."
+      ],
+      "hashtags": [
+        "#trier",
+        "#trierliebe",
+        "#behindthescenes",
+        "#hinterdenkulissen",
+        "#technik",
+        "#wartung",
+        "#handwerk",
+        "#kleinunternehmen",
+        "#selbstständig",
+        "#teamwork",
+        "#rheinlandpfalz"
+      ],
+      "cta": [
+        "Rate mal in den Kommentaren.",
+        "Folge uns für mehr Einblicke hinter die Kulissen.",
+        "Fragen zur Technik? Ab in die Kommentare.",
+        "Fläche frei? Schreib uns per DM."
+      ]
+    },
+    "jugendschutz": {
+      "hooks": [
+        "Unter 18? Dieser Automat bleibt zu.",
+        "Mythos: Automaten prüfen kein Alter",
+        "Ohne gültigen Nachweis geht hier nichts",
+        "Warum wir Altersprüfung ernst nehmen",
+        "Altersprüfung in drei Schritten erklärt",
+        "Fakt oder Mythos? Thema Jugendschutz",
+        "Jugendschutz ist bei uns kein Kleingedrucktes",
+        "Was passiert ohne gültigen Nachweis?",
+        "Ab 18 heißt bei uns ab 18",
+        "Drei Fragen, die uns Eltern stellen"
+      ],
+      "captions": [
+        "Ab 18 heißt bei uns ab 18. Ohne gültige Ausweis- oder Kartenprüfung gibt der Automat nichts frei. Jugendschutz am Automaten in Trier, so funktioniert die Altersprüfung. Fragen dazu beantworten wir gern in den Kommentaren.",
+        "Mythos: Automaten prüfen kein Alter. Fakt: Unsere Geräte geben nur nach erfolgreicher Altersprüfung frei. Altersverifikation und Jugendschutz in Trier, transparent erklärt. Welchen Mythos sollen wir als Nächstes prüfen?",
+        "Wir werden oft gefragt, wie die Altersprüfung abläuft. Hier sind die drei Schritte, ohne Fachchinesisch. Jugendschutzgesetz und Automaten, einfach erklärt. Teile das mit jemandem, der das auch wissen will.",
+        "Jugendschutz ist für uns kein Kleingedrucktes. Wir kontrollieren unsere Geräte regelmäßig und dokumentieren das. Verantwortungsvoller Automatenbetrieb in Trier und Umgebung. Hast du Fragen? Schreib uns.",
+        "Eltern fragen uns oft dasselbe. Deshalb beantworten wir die drei häufigsten Fragen zur Altersprüfung offen. Jugendschutz Trier, Altersprüfung am Automaten. Weitere Fragen gern per DM.",
+        "Was passiert ohne gültigen Nachweis? Ganz einfach: nichts. Das Gerät bleibt gesperrt. Altersprüfung am Automaten, Jugendschutz in Rheinland-Pfalz. Partnerbetriebe in Trier können sich darauf verlassen, schreib uns per DM."
+      ],
+      "hashtags": [
+        "#jugendschutz",
+        "#altersprüfung",
+        "#nurab18",
+        "#ab18",
+        "#verantwortung",
+        "#trier",
+        "#trierliebe",
+        "#rheinlandpfalz",
+        "#mythosoderfakt",
+        "#transparenz"
+      ],
+      "cta": [
+        "Welchen Mythos sollen wir als Nächstes prüfen?",
+        "Fragen dazu beantworten wir in den Kommentaren.",
+        "Teile das mit jemandem, der das wissen will.",
+        "Partnerbetrieb werden? Schreib uns per DM."
+      ]
+    },
+    "community": {
+      "hooks": [
+        "Trier, wir brauchen eure Meinung",
+        "Welche Ecke in Trier unterschätzt jeder?",
+        "Ratet mal, wo in Trier das ist",
+        "Nur echte Trierer kennen diese Straße",
+        "Moselufer oder Petrisberg? Entscheidet euch.",
+        "Euer Lieblingsplatz in Trier zum Sonnenuntergang?",
+        "Trierer Viertel-Ranking: Wo wohnt ihr?",
+        "Drei Fragen an Trier, eure Antworten",
+        "Diese Trier-Frage spaltet die Stadt",
+        "Wer erkennt dieses Detail in Trier?"
+      ],
+      "captions": [
+        "Ratet mal, wo in Trier dieses Foto entstanden ist. Die Auflösung gibt es morgen in der Story. Trier entdecken, lokale Orte und Ecken in Trier. Tipp in die Kommentare.",
+        "Moselufer oder Petrisberg: Wo ist Trier am schönsten? Wir sind gespannt auf eure Antworten. Trier Tipps, Lieblingsorte in Trier und an der Mosel. Stimmt in den Kommentaren ab.",
+        "Welche Ecke in Trier wird total unterschätzt? Wir sammeln eure Tipps und zeigen die besten. Geheimtipps Trier, lokale Orte in Trier und Umgebung. Schreib deinen Tipp in die Kommentare.",
+        "Nur echte Trierer kennen diese Straße. Erkennst du sie? Trier Quiz, Straßen und Viertel in Trier. Markiere jemanden, der das sofort weiß.",
+        "Viertel-Ranking: Wo in Trier wohnt ihr, und warum genau dort? Wir lesen jeden Kommentar. Trierer Stadtteile von Ehrang bis Feyen. Erzählt es uns in den Kommentaren.",
+        "Euer Lieblingsplatz in Trier zum Sonnenuntergang? Wir starten eine Sammlung. Schöne Orte in Trier und an der Mosel. Teilt das Video mit euren Leuten aus Trier."
+      ],
+      "hashtags": [
+        "#trier",
+        "#trierliebe",
+        "#triercity",
+        "#visittrier",
+        "#mosel",
+        "#moselliebe",
+        "#rheinlandpfalz",
+        "#trierstadt",
+        "#porta_nigra",
+        "#triergram",
+        "#regionaltrier"
+      ],
+      "cta": [
+        "Schreib deinen Tipp in die Kommentare.",
+        "Markiere jemanden aus Trier.",
+        "Stimmt in den Kommentaren ab.",
+        "Teile das mit deinen Leuten aus Trier."
+      ]
+    },
+    "alltag": {
+      "hooks": [
+        "POV: 3 Uhr nachts, Störung gemeldet",
+        "Ein Tag als Automatenbetreiber in Trier",
+        "Was mir vorher keiner gesagt hat",
+        "Kilometer heute: 84. Kaffee: drei.",
+        "Mein Büro hat vier Räder",
+        "Regen, Wind, Wartung. Läuft trotzdem.",
+        "Dinge, die nur Automatenbetreiber verstehen",
+        "So beginnt mein Montag",
+        "Mein größter Fehler als Gründer",
+        "Das Werkzeug, ohne das nichts geht"
+      ],
+      "captions": [
+        "3 Uhr nachts, Störung gemeldet. Kurz ärgern, dann Jacke an. Alltag als Automatenbetreiber in Trier, ehrlich gezeigt. Was ist dein verrücktester Arbeitsmoment? Kommentiere.",
+        "Ein Tag als Automatenbetreiber: Kontrollrunde, Reinigung, Technik, Papierkram. Glamourös ist anders, aber es macht Spaß. Selbstständig in Trier mit einem regionalen Automatenbetrieb. Folge uns für mehr Alltag.",
+        "Was mir vorher keiner gesagt hat: Die meiste Arbeit passiert vor dem Aufbau. Genehmigungen, Standort, Strom, Absprachen. Gründen in Trier, Erfahrungen als Kleinunternehmer. Fragen dazu? Schreib uns.",
+        "84 Kilometer, drei Kaffee, zwei Einsätze. So sah heute aus. Automatenbetrieb Trier und Umgebung, unterwegs in der Region. Hast du eine Fläche auf unserer Route? Schreib uns per DM.",
+        "Dinge, die nur Automatenbetreiber verstehen, Teil 1. Erkennst du dich wieder? Kleinunternehmen in Trier, echter Alltag ohne Filter. Markiere jemanden, der selbstständig ist.",
+        "Mein größter Fehler als Gründer: Ich habe die Wege unterschätzt. Heute plane ich jede Runde vorher. Selbstständigkeit in Rheinland-Pfalz, Tipps für Gründer. Welchen Fehler hast du gemacht? Kommentiere."
+      ],
+      "hashtags": [
+        "#trier",
+        "#trierliebe",
+        "#selbstständig",
+        "#gründer",
+        "#unternehmeralltag",
+        "#dayinmylife",
+        "#kleinunternehmen",
+        "#rheinlandpfalz",
+        "#mosel",
+        "#gründen",
+        "#ehrlichgezeigt"
+      ],
+      "cta": [
+        "Folge uns für mehr Alltag.",
+        "Kommentiere deinen verrücktesten Arbeitsmoment.",
+        "Markiere jemanden, der selbstständig ist.",
+        "Fläche auf unserer Route? Schreib uns per DM."
+      ]
+    }
+  },
+  "trend_formate": [
+    {
+      "name": "POV: 3 Uhr nachts",
+      "beschreibung": "POV-Clip mit Ich-Perspektive: Störmeldung nachts, Fahrt durch das leere Trier, Gerät wieder in Ordnung. Nur Gehäuse, Werkzeug, Straße zeigen.",
+      "vorlage": "alltag",
+      "szenen": [
+        "POV: 3 Uhr nachts, Störung gemeldet",
+        "Leere Straßen in Trier, nur wir unterwegs",
+        "Fehler gefunden, Gerät läuft wieder. Zurück ins Bett."
+      ]
+    },
+    {
+      "name": "Vorher/Nachher Standort",
+      "beschreibung": "Gleicher Bildausschnitt zweimal: leere Ecke, dann fertiger Standort (nur Gehäuse, keine Ware, kein Display mit Inhalt). Stärkstes Format für Standortsuche.",
+      "vorlage": "standortsuche",
+      "szenen": [
+        "Vorher: leere Ecke, ungenutzt",
+        "Nachher: Standort mit Licht und Kamera",
+        "Deine Fläche wäre die nächste? Schreib uns."
+      ]
+    },
+    {
+      "name": "Ratet mal, wo das ist",
+      "beschreibung": "Ausschnitt eines Trierer Orts (ohne Automat), Auflösung in Story oder Folgevideo. Treibt Kommentare und Sends.",
+      "vorlage": "community",
+      "szenen": [
+        "Ratet mal, wo in Trier das ist",
+        "Kleiner Tipp: an der Mosel",
+        "Auflösung morgen. Tipp in die Kommentare."
+      ]
+    },
+    {
+      "name": "Mythos vs. Fakt Altersprüfung",
+      "beschreibung": "Zwei Tafeln, Mythos rot, Fakt grün. Keine Produkte, keine Anleitung zur Umgehung.",
+      "vorlage": "jugendschutz",
+      "szenen": [
+        "Mythos: Automaten prüfen kein Alter",
+        "Fakt: Ohne gültigen Nachweis bleibt alles gesperrt",
+        "Ab 18 heißt bei uns ab 18"
+      ]
+    },
+    {
+      "name": "Satisfying Wartung",
+      "beschreibung": "Nahaufnahmen: Glas wird abgezogen, Schrauben drehen, Kabel ordentlich gebündelt. Ruhiges Tempo, Text knapp. Nie Innenraum mit Ware.",
+      "vorlage": "team",
+      "szenen": [
+        "Wartung, die niemand sieht",
+        "Glas, Gehäuse, Kabel: alles geprüft",
+        "So sieht gepflegt aus."
+      ]
+    },
+    {
+      "name": "Aufbau im Zeitraffer",
+      "beschreibung": "Fotoserie eines Aufbaus als schnelle Bildfolge, Zähler im Overlay.",
+      "vorlage": "team",
+      "szenen": [
+        "Aufbau in 60 Sekunden",
+        "Ausrichten, verankern, anschließen",
+        "Fertig. Zwei Stunden in einer Minute."
+      ]
+    },
+    {
+      "name": "Rate das Gewicht",
+      "beschreibung": "Gerät wird mit Hubwagen bewegt, Frage im Overlay, Auflösung am Ende. Kommentare als Signal.",
+      "vorlage": "team",
+      "szenen": [
+        "Was wiegt so ein Gerät?",
+        "Tipp in die Kommentare, bevor du weiterschaust",
+        "Auflösung: mehr als ein Kleinwagen-Motor"
+      ]
+    },
+    {
+      "name": "Dinge, die nur ... verstehen",
+      "beschreibung": "Listenformat mit 3 bis 5 kurzen Sätzen aus dem Betreiberalltag, wiedererkennbar für Selbstständige.",
+      "vorlage": "alltag",
+      "szenen": [
+        "Dinge, die nur Automatenbetreiber verstehen",
+        "Das Handy vibriert und dein Puls steigt",
+        "Jede Wetter-App ist plötzlich wichtig"
+      ]
+    },
+    {
+      "name": "Standort-Check in 3 Schritten",
+      "beschreibung": "Erklärformat für Flächengeber: ansehen, messen, prüfen. Baut Vertrauen bei B2B.",
+      "vorlage": "standortsuche",
+      "szenen": [
+        "So läuft ein Standort-Check ab",
+        "Schritt 1 ansehen, 2 messen, 3 Strom prüfen",
+        "Unverbindlich. Schreib uns per DM."
+      ]
+    },
+    {
+      "name": "Dieses oder jenes Trier",
+      "beschreibung": "Zwei Trierer Orte nebeneinander, Abstimmung in Kommentaren. Lokaler Bezug für den In-der-Nähe-Feed bei TikTok.",
+      "vorlage": "community",
+      "szenen": [
+        "Moselufer oder Petrisberg?",
+        "Links oder rechts, ihr entscheidet",
+        "Abstimmen in den Kommentaren"
+      ]
+    },
+    {
+      "name": "Fehler als Gründer",
+      "beschreibung": "Ehrliches Lernformat, eine Lektion pro Video. Starke Saves, spricht auch Flächengeber an, weil es Seriosität zeigt.",
+      "vorlage": "alltag",
+      "szenen": [
+        "Mein größter Fehler als Gründer",
+        "Ich habe die Wege unterschätzt",
+        "Heute plane ich jede Runde vorher"
+      ]
+    },
+    {
+      "name": "Eltern fragen, wir antworten",
+      "beschreibung": "Drei häufige Fragen von Eltern zur Altersprüfung als Q&A-Karten. Richtet sich an Erwachsene, nie an Jugendliche.",
+      "vorlage": "jugendschutz",
+      "szenen": [
+        "Drei Fragen, die uns Eltern stellen",
+        "Kann ein Kind am Automaten etwas bekommen? Nein.",
+        "Wie oft wird kontrolliert? Regelmäßig, mit Protokoll."
+      ]
+    },
+    {
+      "name": "Wir suchen: Flächen-Steckbrief",
+      "beschreibung": "Steckbrief wie eine Suchanzeige: Größe, Strom, Zugang, Region. Klar, nüchtern, teilbar.",
+      "vorlage": "standortsuche",
+      "szenen": [
+        "Gesucht: Fläche in Trier",
+        "Ab 1 m², Strom, gut beleuchtet",
+        "Hinweise bitte per DM"
+      ]
+    }
+  ]
+}

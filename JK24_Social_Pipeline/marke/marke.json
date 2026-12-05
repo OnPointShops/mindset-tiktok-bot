@@ -1,0 +1,22 @@
+{
+  "_hinweis": "Farben aus Kais Markenboards (Pink #FF2D8E, Schwarz #0D0D0D, Weiss). Ein sauberes JK24-Logo OHNE 'Vapes & More' fehlt noch; bis dahin Wortzeichen 'JK' weiss + '24' pink. Logo als PNG mit transparentem Hintergrund nach marke/logo.png legen.",
+  "platzhalter": false,
+  "name": "JK24",
+  "unterzeile": "Automaten · Trier & Umgebung",
+  "handle": "",
+  "kontakt_email": "jk24vapes@gmail.com",
+  "webseite": "",
+  "farben": {
+    "hintergrund": "#0D0D0D",
+    "primaer": "#FF2D8E",
+    "akzent": "#FFFFFF",
+    "text": "#FFFFFF",
+    "text_dunkel": "#0D0D0D"
+  },
+  "logo": "marke/logo.png",
+  "schrift_fett": "marke/fonts/Inter-ExtraBold.otf",
+  "schrift_mittel": "marke/fonts/Inter-SemiBold.otf",
+  "schrift_normal": "marke/fonts/Inter-Regular.otf",
+  "kontakt_oeffentlich": "",
+  "_kontakt": "kontakt_email ist intern. Oeffentlich (Caption, Video, Bio) nur eine Adresse OHNE Produktbegriff in kontakt_oeffentlich eintragen, z. B. jk24.standorte@gmail.com. Bis dahin: Kontakt per DM."
+}

@@ -1,0 +1,57 @@
+{
+  "_hinweis": "Stellschrauben der Pipeline. Zugangsdaten gehoeren NIE hierher.",
+  "video": {
+    "breite": 1080,
+    "hoehe": 1920,
+    "fps": 30,
+    "min_s": 10,
+    "max_s": 20,
+    "crf": 21,
+    "preset": "veryfast"
+  },
+  "musik": {
+    "an": true,
+    "lautstaerke": 0.55
+  },
+  "stimme": {
+    "engine": "aus",
+    "_engines": "aus (Standard, empfohlen) | piper (lokales Programm, Stimme 'Thorsten' CC0; Pfade unten). edge-tts bewusst NICHT: inoffizielle Nutzung eines Microsoft-Dienstes, kommerziell ungeklaert (docs/TOOL_VERGLEICH.md).",
+    "piper_programm": "piper",
+    "piper_modell": ""
+  },
+  "ki_texte": {
+    "an": true,
+    "_hinweis": "KI poliert Texte nur, wenn ein Schluessel in der .env des Hauptprojekts steht. Ohne KI laeuft alles mit der Hook-Bank weiter."
+  },
+  "unschaerfe_automatisch": true,
+  "taeglich": {
+    "videos_pro_lauf": 1,
+    "max_offen_zur_freigabe": 7,
+    "trend_scout_wochentag": 0
+  },
+  "anwalt_freigegebene_vorlagen": [],
+  "_anwalt": "Erst wenn ein Anwalt eine Vorlage schriftlich als zulaessig bewertet hat, ihren Namen hier eintragen. Vorher bekommt jedes Video hoechstens 'Mensch pruefen'.",
+  "wochenplan": {
+    "_quelle": "docs/WOCHENPLAN.md (Marketing, 05.12.2026)",
+    "Di": [
+      "standortsuche"
+    ],
+    "Do": [
+      "team",
+      "alltag"
+    ],
+    "So": [
+      "community",
+      "standortsuche"
+    ],
+    "_regel": "Bei mehreren Vorlagen pro Tag wird woechentlich abgewechselt. An Tagen ohne Plan baut der taegliche Lauf Vorrat (Vorlage nach Kennzahlen).",
+    "_jugendschutz": "Jugendschutz ist Risiko 'hoch' und laeuft erst nach Anwaltsfreigabe in der Rotation (dann hier eintragen)."
+  },
+  "plattform": {
+    "max_hashtags": 5,
+    "_hashtags": "Instagram erlaubt seit Dez. 2025 hoechstens 5 Hashtags (Quelle: docs/MARKT_UND_TRENDS.md)"
+  },
+  "gesperrt_ohne_anwalt": [
+    "jugendschutz"
+  ]
+}

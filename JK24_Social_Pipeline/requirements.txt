@@ -1,0 +1,7 @@
+# Pflicht (auf Kais Mac schon vorhanden)
+pillow>=10.4
+numpy>=1.26
+# Optional: automatische Unschaerfe fuer Gesichter/Kennzeichen.
+# 4.12 ist die letzte Linie mit Haar-Kaskaden und Intel-Mac-Wheels (macOS 13).
+opencv-python-headless>=4.10,<4.13
+# Ausserdem noetig: ffmpeg (Mac: brew install ffmpeg)
