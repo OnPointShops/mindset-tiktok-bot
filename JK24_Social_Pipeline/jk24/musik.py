@@ -136,6 +136,71 @@ def komponiere(dauer: float, startwert: int, ziel: Path) -> dict:
     }
 
 
+def _808(freq, dauer):
+    """Langer Sub-Bass mit Anschlag und leichter Saettigung: das Fundament von Trap/Drill."""
+    n = int(dauer * SR)
+    t = np.arange(n) / SR
+    f = freq * (1 + 0.9 * np.exp(-t * 40))  # kurzer Pitch-Drop am Anfang = 'Punch'
+    ton = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    ton = np.tanh(ton * 2.2) / np.tanh(2.2)
+    return ton * np.minimum(1, t / 0.004) * np.exp(-t * 1.6)
+
+
+def _clap(rng):
+    n = int(0.22 * SR)
+    t = np.arange(n) / SR
+    rausch = np.diff(rng.standard_normal(n), prepend=0)
+    huelle = np.exp(-t * 28) + 0.6 * np.exp(-np.maximum(0, t - 0.012) * 30) * (t > 0.012)
+    return rausch * huelle * 0.5
+
+
+def komponiere_street(dauer: float, startwert: int, ziel: Path, bpm: int = 140) -> dict:
+    """Dunkler Trap-Beat im Halftime-Feel: 808, Clap auf der 3, Hi-Hats mit Rolls, Glocken-Arpeggio.
+    Tempo fest, damit der Cutter Woerter und Szenenwechsel auf den Beat legen kann."""
+    rng = np.random.default_rng(startwert)
+    zufall = random.Random(startwert)
+    schlag = 60 / bpm
+    takt = 4 * schlag
+    grund = zufall.choice([33, 34, 36, 37, 38])  # A1..D2: tiefe 808-Lage
+    prog = zufall.choice([[0, 8, 3, 10], [0, 5, 8, 7], [0, 3, 8, 10]])  # Moll-Stufen, dunkel
+    n = int((dauer + 0.5) * SR)
+    bass, drums, glocke = (np.zeros(n) for _ in range(3))
+    t, i = 0.0, 0
+    muster_kick = [0, 1.5, 2.75] if zufall.random() < 0.5 else [0, 0.75, 2.5]
+    while t < dauer + 0.5:
+        wurzel = grund + prog[i % len(prog)]
+        for pos in muster_kick:
+            _lege(drums, _kick(0.3), t + pos * schlag, 0.9)
+            _lege(bass, _808(_hz(wurzel), schlag * 1.4), t + pos * schlag, 0.85)
+        _lege(drums, _clap(rng), t + 2 * schlag, 0.9)  # Halftime: Clap nur auf der 3
+        for s8 in range(8):
+            _lege(drums, _hat(rng, 0.045), t + s8 * schlag / 2, 0.55)
+        if zufall.random() < 0.6:  # Hi-Hat-Roll am Taktende: typisches Trap-Element, treibt nach vorn
+            for r in range(6):
+                _lege(drums, _hat(rng, 0.03), t + 3.5 * schlag + r * schlag / 12, 0.35 + r * 0.05)
+        for s8 in range(8):
+            if zufall.random() < 0.55:
+                ton = wurzel + 36 + zufall.choice([0, 3, 7, 10, 12])
+                _lege(glocke, _pluck(_hz(ton), schlag, r=0.25), t + s8 * schlag / 2, 0.12)
+        t += takt
+        i += 1
+    mix = (bass * 0.9 + drums + glocke)[: int(dauer * SR)]
+    mix /= max(1e-6, np.max(np.abs(mix)))
+    aus = int(min(1.0, dauer / 5) * SR)
+    mix[-aus:] *= np.linspace(1, 0, aus)
+    stereo = np.stack([mix, np.roll(mix, int(0.008 * SR))], axis=1) * 0.9
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(ziel), "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((stereo * 32767).astype("<i2").tobytes())
+    return {"datei": ziel.name, "startwert": startwert,
+            "lizenz": ("Eigenproduktion: algorithmisch erzeugter Trap-Beat der JK24-Social-Pipeline vom "
+                       f"{date.today().isoformat()} (Startwert {startwert}, {bpm} BPM). Keine Werke oder Samples Dritter, "
+                       "keine GEMA-Werke. Nutzungsrechte vollstaendig beim Betreiber.")}
+
+
 def eigene_tracks() -> list[tuple[Path, str]]:
     """Nur Tracks mit Lizenznachweis daneben."""
     paare = []
@@ -153,5 +218,9 @@ def waehle(dauer: float, startwert: int, arbeitsordner: Path) -> dict:
         pfad, lizenz = random.Random(startwert).choice(eigene)
         return {"pfad": str(pfad), "lizenz": f"Fremdtrack '{pfad.name}': {lizenz}"}
     ziel = arbeitsordner / "musik.wav"
-    info = komponiere(dauer, startwert, ziel)
+    video = basis.einstellungen()["video"]
+    if video.get("stil", "street") == "street":
+        info = komponiere_street(dauer, startwert, ziel, video.get("bpm", 140))
+    else:
+        info = komponiere(dauer, startwert, ziel)
     return {"pfad": str(ziel), "lizenz": info["lizenz"]}

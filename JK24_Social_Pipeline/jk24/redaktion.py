@@ -100,8 +100,10 @@ def _dauern(szenen: list[dict], min_s: float, max_s: float) -> None:
     gesamt = sum(s["dauer"] for s in szenen)
     ziel = min(max(gesamt, min_s + 1.0), max_s - 1.5)
     f = ziel / gesamt
+    beat = 60.0 / basis.einstellungen()["video"].get("bpm", 140)
     for s in szenen:
-        s["dauer"] = round(s["dauer"] * f, 2)
+        # Auf ganze Schlaege runden: Szenenwechsel landen dann genau auf dem Beat der Musik
+        s["dauer"] = round(max(4, round(s["dauer"] * f / beat)) * beat, 4)
 
 
 def skript(vorlage: str, zufall: random.Random, ki: bool = True) -> dict:

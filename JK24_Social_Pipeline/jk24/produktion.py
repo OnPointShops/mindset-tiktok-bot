@@ -18,7 +18,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from . import basis, fotos, pruefung, redaktion, render, ton
+from . import basis, fotos, pruefung, redaktion, render, render_street, ton
 
 log = logging.getLogger("produktion")
 
@@ -57,7 +57,8 @@ def ein_video(vorlage: str | None = None, startwert: int | None = None, ki: bool
         dauer = sum(s["dauer"] for s in skript["szenen"])
         tonspur = ton.bauen(skript, dauer, startwert + versuch, arbeit)
         video = arbeit / "video.mp4"
-        technik = render.rendern(skript, foto_pfade, video, tonspur.get("pfad"), startwert + versuch)
+        cutter = render_street if basis.einstellungen()["video"].get("stil", "street") == "street" else render
+        technik = cutter.rendern(skript, foto_pfade, video, tonspur.get("pfad"), startwert + versuch)
         technik.update({k: tonspur[k] for k in ("musik", "musik_lizenz", "stimme")})
         pr = pruefung.pruefen(skript, technik, foto_infos)
         letzter = (skript, arbeit, technik, pr, foto_infos)

@@ -43,8 +43,8 @@ Jede Rolle ist ein eigenes Modul in `jk24/`. So kann man eine Rolle verbessern, 
 |---|---|---|
 | Redaktion | `redaktion.py` | Hook, Szenen, Caption, Hashtags (max. 5), Alt-Text. Quellen: Trend-Formate, Hook-Bank, optional KI. Jeder Text muss ohne Treffer durch den Filter. |
 | Fotoredaktion | `fotos.py` | EXIF/GPS entfernen, Gesichter und Kennzeichen automatisch unscharf (OpenCV), zusätzliche Bereiche aus `daten/fotos.json`, iPhone-HEIC umwandeln |
-| Ton | `musik.py`, `ton.py` | Musik selbst komponiert (Eigenproduktion, Lizenznachweis wird gespeichert). Stimme standardmäßig aus. |
-| Cutter | `render.py` | Pillow-Bilder direkt an ffmpeg: Zoom auf jedes Foto, Wort-für-Wort-Text, Kreuzblenden, Fortschrittsbalken, Abschlusskarte |
+| Ton | `musik.py`, `ton.py` | Eigener Trap-Beat (140 BPM), Schnitte liegen auf dem Beat. Eigenproduktion, Lizenznachweis wird gespeichert. Stimme standardmäßig aus. |
+| Cutter | `render_street.py` (Standard), `render.py` (ruhig) | Graffiti-Look: Dreiton-Fotos, Versalien im Beat, Pinselstriche mit Tropfen, Spritzer, Neon-Ring, Farbwischer, Abschlusskarte mit Logo |
 | Compliance-Prüfer | `pruefung.py` | Checkliste je Video: **ok / nicht ok / Mensch prüfen**. Wortlisten in `vorlagen/wortliste.json`. |
 | Analyst | `lernen.py` | Bewertet nach Shares, Saves und Anfragen von Standortpartnern, nicht nach Aufrufen. Gute Vorlagen und Hooks kommen öfter dran, 20 % bleiben zum Ausprobieren. |
 | Trend-Scout | `trends.py` + Agent `social` | Wöchentlich neue Formate. Lokal per KI, falls ein Schlüssel da ist; echte Online-Recherche macht der Agent `social` in einer Claude-Sitzung. |

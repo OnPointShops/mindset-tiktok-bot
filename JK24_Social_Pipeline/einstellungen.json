@@ -7,11 +7,14 @@
     "min_s": 10,
     "max_s": 20,
     "crf": 21,
-    "preset": "veryfast"
+    "preset": "veryfast",
+    "stil": "street",
+    "bpm": 140,
+    "_stil": "street = Graffiti-Look (Pinselstriche, Spritzer, Neon, Beat-Schnitt) | clean = ruhiger Look mit Textbalken"
   },
   "musik": {
     "an": true,
-    "lautstaerke": 0.55
+    "lautstaerke": 0.95
   },
   "stimme": {
     "engine": "aus",

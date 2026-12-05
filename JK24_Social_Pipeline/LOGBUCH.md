@@ -19,3 +19,17 @@
 
 **Test:** Drei Probevideos aus Kais Aufbau-Fotos (Standortsuche, Team, Alltag): 11–13 s, 1080×1920, H.264/AAC, je etwa 25 s Renderzeit. Ergebnis jeweils "Mensch prüfen", weil die Fotos ungesichtet sind und keine Anwaltsfreigabe vorliegt.
 Außerdem getestet: Lauf ohne Fotos (nur Markenflächen), gesperrte Vorlage (Warnung), Selbsttest des Textfilters (OK).
+
+## 05.12.2026 (abends): Neuer Look "street"
+
+Kai fand die ersten Videos langweilig und hat Markenbilder geschickt (Graffiti, Neon, Pink-Spritzer).
+Neuer Cutter `jk24/render_street.py`, jetzt Standard (`einstellungen.json` → `video.stil`):
+- Fotos im Dreiton-Look (violett/magenta/weiss) mit Filmkorn und Vignette, Ziegelwand mit Neonlicht für Szenen ohne Foto
+- Versalien (Anton) mit pinkem Versatz, Woerter knallen im Achteltakt rein, Bild ruckt und zoomt auf dem Beat
+- Pinselstrich mit laufenden Tropfen hinter der Schlusszeile, Farbspritzer, Lichtfunkeln
+- Neon-Ring zeichnet sich um den Hook, Abschlusskarte mit Ring, Logo und Krone
+- Farbwischer als Szenenwechsel, Szenen auf ganze Schlaege gerundet
+- Musik: eigener Trap-Beat (140 BPM, 808, Clap, Hi-Hat-Rolls), weiter Eigenproduktion
+- Bewusst nicht uebernommen: Dampf/Rauch, Schriftzug "VAPES", VXPES-Logo (Produktwerbung)
+- Schriften: Anton (OFL), Permanent Marker (Apache 2.0)
+Der alte ruhige Look bleibt als `stil: "clean"`.
