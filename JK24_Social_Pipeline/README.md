@@ -18,6 +18,7 @@ Rechtsprüfung je Video. **Nichts wird automatisch veröffentlicht.** Jedes Vide
 | Videos freigeben | Doppelklick `Freigabe.command`. Die Caption liegt danach in der Zwischenablage. |
 | Sofort ein Video bauen | Doppelklick `JK24_Social.command` |
 | Zahlen nach dem Posten eintragen | `python3 jk24_social.py kennzahlen` (48 Stunden nach dem Post, Werte aus Instagram-Insights) |
+| KI-Bilder auf Vorrat erzeugen | `python3 jk24_social.py bilder 4` (macht der Tageslauf auch selbst, bis 12 auf Vorrat liegen) |
 | Überblick | `python3 jk24_social.py status` |
 
 ## Ordner
@@ -42,6 +43,7 @@ Jede Rolle ist ein eigenes Modul in `jk24/`. So kann man eine Rolle verbessern, 
 | Rolle | Modul | Aufgabe |
 |---|---|---|
 | Redaktion | `redaktion.py` | Hook, Szenen, Caption, Hashtags (max. 5), Alt-Text. Quellen: Trend-Formate, Hook-Bank, optional KI. Jeder Text muss ohne Treffer durch den Filter. |
+| KI-Bildredaktion | `bilder_ki.py` | Realistische Motive per Gemini („Nano Banana“), wenn echte Fotos knapp sind: leere Wände, Werkzeug, Hände, Stadtstimmung. Nie Ware, Schrift, Gesichter oder ein vorgetäuschter JK24-Standort. Jedes KI-Bild trägt im Video „KI-generiertes Bild“, die Caption einen Hinweis. Ohne Schlüssel geht es ohne KI-Bilder weiter. |
 | Fotoredaktion | `fotos.py` | EXIF/GPS entfernen, Gesichter und Kennzeichen automatisch unscharf (OpenCV), zusätzliche Bereiche aus `daten/fotos.json`, iPhone-HEIC umwandeln |
 | Ton | `musik.py`, `ton.py` | Eigener Trap-Beat (140 BPM), Schnitte liegen auf dem Beat. Eigenproduktion, Lizenznachweis wird gespeichert. Stimme standardmäßig aus. |
 | Cutter | `render_street.py` (Standard), `render.py` (ruhig) | Graffiti-Look: Dreiton-Fotos, Versalien im Beat, Pinselstriche mit Tropfen, Spritzer, Neon-Ring, Farbwischer, Abschlusskarte mit Logo |

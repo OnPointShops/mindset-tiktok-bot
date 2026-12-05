@@ -171,7 +171,9 @@ def bereinigt(schluessel: str, automatisch: bool = True) -> tuple[Path, dict]:
     ziel = BEREINIGT / f"{kennung}.jpg"
     info_pfad = ziel.with_suffix(".json")
     if ziel.exists() and info_pfad.exists():
-        return ziel, basis.lade_json(info_pfad)
+        info = basis.lade_json(info_pfad)
+        info.update({"geprueft": bool(eintrag.get("geprueft")), "ki": bool(eintrag.get("ki"))})
+        return ziel, info
 
     with Image.open(quelle) as im:
         bild = ImageOps.exif_transpose(im).convert("RGB")  # Drehung uebernehmen, danach EXIF verwerfen
@@ -199,6 +201,7 @@ def bereinigt(schluessel: str, automatisch: bool = True) -> tuple[Path, dict]:
         "manuell": len(manuell),
         "opencv": _kaskaden()[0] is not None,
         "geprueft": bool(eintrag.get("geprueft")),
+        "ki": bool(eintrag.get("ki")),
     }
     basis.speichere_json(info_pfad, info)
     return ziel, info

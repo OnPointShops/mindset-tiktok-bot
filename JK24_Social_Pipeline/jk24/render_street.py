@@ -418,7 +418,19 @@ def _abschlusskarte(s: Stil, c: Image.Image, t_lokal: float, logo_bild, krone_bi
         c.alpha_composite(kr, (int(cx - logo_bild.width * 0.42 - kr.width / 2), int(cy - logo_bild.height * 0.5 - kr.height * 0.8)))
 
 
-def rendern(skript: dict, fotos: list, ziel: Path, audio: Path | None, startwert: int) -> dict:
+def _ki_label(s: Stil) -> Image.Image:
+    """Kleines, gut lesbares Schild "KI-generiertes Bild". Bewusst nicht versteckt: Es soll gesehen werden."""
+    f = ImageFont.truetype(str(s.marke["schrift_fett"]), 34) if s.marke.get("schrift_fett") else ImageFont.load_default()
+    text = "KI-generiertes Bild"
+    x0, y0, x1, y1 = ImageDraw.Draw(Image.new("L", (1, 1))).textbbox((0, 0), text, font=f)
+    im = Image.new("RGBA", (x1 - x0 + 36, y1 - y0 + 22), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=12, fill=(0, 0, 0, 170))
+    d.text((18 - x0, 11 - y0), text, font=f, fill=(255, 255, 255, 235))
+    return im
+
+
+def rendern(skript: dict, fotos: list, ziel: Path, audio: Path | None, startwert: int, ki: list | None = None) -> dict:
     s = Stil()
     rng = random.Random(startwert)
     szenen_roh = skript["szenen"]
@@ -439,6 +451,8 @@ def rendern(skript: dict, fotos: list, ziel: Path, audio: Path | None, startwert
     logo_klein = logo(s, 70)
     logo_gross = logo(s, 200)
     krone_bild = krone(120, s.pink)
+    ki = ki or []
+    ki_label = _ki_label(s)
     unter = s.marke.get("unterzeile", "")
     unter_bild = marker_zeile(s, unter, 46) if unter else None
     koerner = [Image.fromarray(np.random.default_rng(k).integers(0, 255, (s.CH // 2, s.CW // 2), np.uint8), "L")
@@ -471,6 +485,8 @@ def rendern(skript: dict, fotos: list, ziel: Path, audio: Path | None, startwert
             sz.zeichnen(c, t, stern_bild)
             if not sz.abschluss:
                 c.alpha_composite(logo_klein, (RAND + 60, RAND + 175))
+                if i < len(ki) and ki[i]:  # AI Act Art. 50 / Plattformregeln: KI-Bild sichtbar kennzeichnen
+                    c.alpha_composite(ki_label, (RAND + s.W - ki_label.width - 40, RAND + s.H - ki_label.height - 230))
             c.alpha_composite(koerner[k % 3])
             # Farbwischer: Band faehrt von rechts nach links, deckt beim Szenenwechsel alles ab
             for j in range(1, len(szenen)):

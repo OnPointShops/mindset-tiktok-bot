@@ -13,5 +13,6 @@ Sortiert nach Wichtigkeit. Nur was nur du kannst.
 9. **Wie prüfen deine Automaten das Alter genau** (Ausweis-Chip, Bankkarte, App)? Das brauche ich für korrekte Texte, sobald der Anwalt Jugendschutz freigibt.
 10. **10 Minuten am Handy:** die 5 größten Instagram-Accounts zu "Trier" und "Automat Trier" notieren. Instagram lässt mich ohne Login nicht hinein.
 11. **48 Stunden nach jedem Post die Zahlen eintragen** (`python3 jk24_social.py kennzahlen`). Ohne sie lernt das System nichts.
+12. **Gemini-Schlüssel für KI-Bilder auf dem Mac:** Steht in der `.env` des Hauptprojekts schon `GEMINI_API_KEY=...`, musst du nichts tun. Sonst kostenlos bei aistudio.google.com anlegen und selbst in die `.env` eintragen, nie in den Chat. Hinweis: Im kostenlosen Kontingent darf Google Eingaben zur Verbesserung nutzen; unsere Prompts enthalten nichts Persönliches.
 
 **Zu deinen hochgeladenen Bildern:** Der Flyer "JK24 Vapes & More – Stellplatz gesucht" (Vape-Automat, "24/7 für dich da", Handynummer) darf so nicht online. Das ist genau die verbotene Werbung. Auch für den Druck sollte der Anwalt ihn ansehen. Die VXPES-Entwürfe ("Pure Flavor", Dampf, Packungen) sind für Social Media tabu. VXBES ("More than vibes", Snacks/Drinks) könnte eine neutrale Dachmarke sein, sieht VXPES aber sehr ähnlich. Auch das ist eine Frage für den Anwalt.

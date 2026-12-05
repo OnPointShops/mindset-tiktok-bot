@@ -136,11 +136,17 @@ def pruefen(skript: dict, technik: dict, foto_infos: list[dict]) -> dict:
           "ok" if not ungeprueft else "Mensch prüfen",
           "Software kann Ware im Automaten nicht sicher erkennen; einmalige Sichtpruefung je Foto")
 
-    ki = technik.get("stimme") not in (None, "", "aus")
-    punkt("KI-Kennzeichnung",
-          "Mensch prüfen" if ki else "ok",
-          "Synthetische Stimme: beim Hochladen 'KI-Info'/'AI-generated' einschalten" if ki else
-          "Keine KI-Stimme, keine KI-Bilder; Texte ggf. KI-unterstuetzt (keine Kennzeichnungspflicht fuer Text, den ein Mensch freigibt)")
+    ki_stimme = technik.get("stimme") not in (None, "", "aus")
+    ki_bilder = sum(1 for i in foto_infos if i.get("ki"))
+    if ki_stimme or ki_bilder:
+        was = ", ".join(x for x in [f"{ki_bilder} KI-Bild(er)" if ki_bilder else "", "KI-Stimme" if ki_stimme else ""] if x)
+        punkt("KI-Kennzeichnung", "Mensch prüfen",
+              f"{was}. Im Video steht 'KI-generiertes Bild', in der Caption ein Hinweis. Beim Hochladen zusaetzlich "
+              "Instagram 'KI-Info' bzw. TikTok 'KI-generierte Inhalte' einschalten (AI Act Art. 50, Plattformregeln). "
+              "Bild ansehen: keine Ware, keine Schrift, keine echten Personen, kein vorgetaeuschter JK24-Standort.")
+    else:
+        punkt("KI-Kennzeichnung", "ok",
+              "Keine KI-Stimme, keine KI-Bilder; Texte ggf. KI-unterstuetzt (keine Kennzeichnungspflicht fuer Text, den ein Mensch freigibt)")
 
     oeffentlich = marke.get("kontakt_oeffentlich", "")
     sichtbar = " ".join(alle_texte.values())

@@ -33,3 +33,14 @@ Neuer Cutter `jk24/render_street.py`, jetzt Standard (`einstellungen.json` → `
 - Bewusst nicht uebernommen: Dampf/Rauch, Schriftzug "VAPES", VXPES-Logo (Produktwerbung)
 - Schriften: Anton (OFL), Permanent Marker (Apache 2.0)
 Der alte ruhige Look bleibt als `stil: "clean"`.
+
+## 05.12.2026 (spät): KI-Bilder wie eine Agentur
+
+Kai wollte erfundene, realistische Bilder statt nur eigener Fotos. Neues Modul `jk24/bilder_ki.py`:
+- Gemini-Bildmodelle („Nano Banana 2“ `gemini-3.1-flash-image`, Rückfall auf Pro und ältere Namen), Format 9:16. Gemini-Bilder tragen zusätzlich das unsichtbare SynthID-Wasserzeichen.
+- Motivbibliothek nach Fotoordnern (standort, werkstatt, trier, alltag). Erlaubt: leere Flächen, Werkzeug, Hände mit Handschuhen, Transporter, Mosel- und Altstadtstimmung.
+- Verboten im Prompt: Gesichter, Schrift, Logos, Kennzeichen, Ware, Dampf, Preise, Wahrzeichen. Grund: Produktwerbung (TabakerzG § 19), erfundene Personen und vorgetäuschte Standorte (UWG § 5) wären täuschend.
+- Kennzeichnung dreifach: Schild „KI-generiertes Bild“ im Video, Satz in Caption und Alt-Text, Rechtsprüfung „Mensch prüfen“ mit Erinnerung an das Plattform-Label (Instagram „KI-Info“, TikTok „KI-generierte Inhalte“; AI Act Art. 50).
+- Tageslauf füllt einen Vorrat von 12 KI-Bildern auf (2 pro Lauf). Ohne `GEMINI_API_KEY` in der `.env` passiert nichts, die Pipeline läuft mit echten Fotos weiter.
+- Test in der Cloud: kein Schlüssel vorhanden, Rückfall funktioniert. Label im Bild geprüft. Echte KI-Bilder entstehen erst auf dem Mac.
+Quellen: ai.google.dev/gemini-api/docs/image-generation (abgerufen 05.12.2026).

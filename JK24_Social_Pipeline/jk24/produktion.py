@@ -58,8 +58,14 @@ def ein_video(vorlage: str | None = None, startwert: int | None = None, ki: bool
         tonspur = ton.bauen(skript, dauer, startwert + versuch, arbeit)
         video = arbeit / "video.mp4"
         cutter = render_street if basis.einstellungen()["video"].get("stil", "street") == "street" else render
-        technik = cutter.rendern(skript, foto_pfade, video, tonspur.get("pfad"), startwert + versuch)
+        ki_flags = [bool(i.get("ki")) for i in foto_infos]
+        if any(ki_flags) and "KI-generiert" not in skript["caption"]:
+            # Kennzeichnung auch im Text: Wer stumm scrollt oder das Label uebersieht, liest es hier
+            skript["caption"] += "\n\nHinweis: Bilder in diesem Video sind KI-generiert."
+            skript["alt_text"] += " Die Hintergrundbilder sind KI-generiert."
+        technik = cutter.rendern(skript, foto_pfade, video, tonspur.get("pfad"), startwert + versuch, ki=ki_flags)
         technik.update({k: tonspur[k] for k in ("musik", "musik_lizenz", "stimme")})
+        technik["ki_bilder"] = sum(ki_flags)
         pr = pruefung.pruefen(skript, technik, foto_infos)
         letzter = (skript, arbeit, technik, pr, foto_infos)
         if pr["gesamt"] != "nicht ok":

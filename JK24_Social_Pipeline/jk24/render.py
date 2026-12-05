@@ -203,7 +203,11 @@ class TextBlock:
 
 # ── Zusammenbau ──────────────────────────────────────────────────────────────
 
-def rendern(skript: dict, fotos: list[Path | None], ziel: Path, audio: Path | None, startwert: int) -> dict:
+def rendern(skript: dict, fotos: list[Path | None], ziel: Path, audio: Path | None, startwert: int,
+            ki: list | None = None) -> dict:
+    from .render_street import Stil, _ki_label  # ein Label fuer beide Looks
+    ki = ki or []
+    ki_label = _ki_label(Stil())
     g = Gestaltung()
     zufall = random.Random(startwert)
     szenen = skript["szenen"]
@@ -267,6 +271,8 @@ def rendern(skript: dict, fotos: list[Path | None], ziel: Path, audio: Path | No
                 bild = Image.blend(bild, szene_bild(i + 1, t), a)
             if not szenen[i].get("abschluss"):
                 bild.alpha_composite(logo_klein, (70, 190))
+                if i < len(ki) and ki[i]:  # KI-Bild sichtbar kennzeichnen (AI Act Art. 50, Plattformregeln)
+                    bild.alpha_composite(ki_label, (g.W - ki_label.width - 40, g.H - ki_label.height - 230))
             d = ImageDraw.Draw(bild)
             d.rectangle((0, 0, int(g.W * t / gesamt), 9), fill=g.primaer)
             rgb = bild.convert("RGB")

@@ -26,6 +26,12 @@
     "an": true,
     "_hinweis": "KI poliert Texte nur, wenn ein Schluessel in der .env des Hauptprojekts steht. Ohne KI laeuft alles mit der Hook-Bank weiter."
   },
+  "ki_bilder": {
+    "an": true,
+    "vorrat": 12,
+    "pro_lauf": 2,
+    "_hinweis": "Realistische KI-Bilder (Gemini 'Nano Banana'), wenn echte Fotos knapp sind. Braucht GEMINI_API_KEY in der .env des Hauptprojekts; ohne Schluessel geht es mit echten Fotos und Markenflaechen weiter. Jedes KI-Bild wird im Video und in der Caption gekennzeichnet. Motive: jk24/bilder_ki.py"
+  },
   "unschaerfe_automatisch": true,
   "taeglich": {
     "videos_pro_lauf": 1,

@@ -10,6 +10,7 @@ Befehle (alle aus dem Ordner JK24_Social_Pipeline):
   python3 jk24_social.py fotos             Kontaktbogen + Fotos als gesichtet markieren
   python3 jk24_social.py freigabe          offene Videos ansehen, freigeben oder verwerfen
   python3 jk24_social.py kennzahlen        Zahlen eines geposteten Videos eintragen
+  python3 jk24_social.py bilder [anzahl]   realistische KI-Bilder erzeugen (gekennzeichnet, ohne Ware)
   python3 jk24_social.py status            Ueberblick
 Vorlagen: standortsuche, team, alltag, community, jugendschutz (nur nach Anwaltsfreigabe)
 """
@@ -26,7 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from jk24 import basis, fotos, lernen, produktion, trends  # noqa: E402
+from jk24 import basis, bilder_ki, fotos, lernen, produktion, trends  # noqa: E402
 
 
 def _melden(titel: str, text: str):
@@ -72,6 +73,11 @@ def taeglich():
     try:
         if date.today().weekday() == ein.get("trend_scout_wochentag", 0):
             trends.scout()
+        kb = basis.einstellungen().get("ki_bilder", {})
+        if kb.get("an"):
+            vorhanden = sum(1 for v in fotos.manifest().values() if v.get("ki"))
+            if vorhanden < kb.get("vorrat", 12):
+                bilder_ki.erzeugen(kb.get("pro_lauf", 2))  # faellt still aus, wenn kein Schluessel da ist
         offen = len(_offene())
         if offen >= ein.get("max_offen_zur_freigabe", 7):
             _melden("JK24 Social", f"{offen} Videos warten auf Freigabe. Heute kein neues.")
@@ -179,5 +185,5 @@ if __name__ == "__main__":
     befehl = sys.argv[1] if len(sys.argv) > 1 else "status"
     arg = sys.argv[2] if len(sys.argv) > 2 else None
     {"neu": lambda: neu(arg), "test": test, "taeglich": taeglich, "fotos": fotos_pruefen,
-     "freigabe": freigabe, "kennzahlen": kennzahlen, "status": status,
+     "freigabe": freigabe, "bilder": lambda: print(len(bilder_ki.erzeugen(int(arg or 4))), "KI-Bilder erzeugt"), "kennzahlen": kennzahlen, "status": status,
      "trends": lambda: print(trends.scout(), "neue Trend-Ideen")}.get(befehl, lambda: print(__doc__))()
