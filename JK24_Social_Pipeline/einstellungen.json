@@ -12,6 +12,18 @@
     "bpm": 140,
     "_stil": "street = Graffiti-Look (Pinselstriche, Spritzer, Neon, Beat-Schnitt) | clean = ruhiger Look mit Textbalken"
   },
+  "figuren": {
+    "an": true,
+    "wer": [
+      "kai",
+      "jannek"
+    ],
+    "_hinweis": "Cartoon-Figuren unten im Video (jk24/figuren.py). Jannek erst oeffentlich zeigen, wenn er schriftlich zugestimmt hat. Aus: an=false.",
+    "einwilligung": [
+      "kai"
+    ],
+    "_einwilligung": "Namen erst eintragen, wenn die Person schriftlich zugestimmt hat (Kai = Auftraggeber selbst)."
+  },
   "musik": {
     "an": true,
     "lautstaerke": 0.95

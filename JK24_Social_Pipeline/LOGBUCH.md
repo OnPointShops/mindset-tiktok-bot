@@ -44,3 +44,12 @@ Kai wollte erfundene, realistische Bilder statt nur eigener Fotos. Neues Modul `
 - Tageslauf füllt einen Vorrat von 12 KI-Bildern auf (2 pro Lauf). Ohne `GEMINI_API_KEY` in der `.env` passiert nichts, die Pipeline läuft mit echten Fotos weiter.
 - Test in der Cloud: kein Schlüssel vorhanden, Rückfall funktioniert. Label im Bild geprüft. Echte KI-Bilder entstehen erst auf dem Mac.
 Quellen: ai.google.dev/gemini-api/docs/image-generation (abgerufen 05.12.2026).
+
+## 06.12.2026: Cartoon-Figuren Kai und Jannek
+
+Kai wollte Figuren, die aussehen wie er und Jannek, in allen Videos, dazu einen eigenen Cartoon-Stil. Später kam der Wunsch „Simpsons-Stil“.
+- Neues Modul `jk24/figuren.py`: Figuren aus einfachen Formen gezeichnet (Pillow), Arme mit Zwei-Gelenk-IK. Sechs Posen: stehen, zeigen, winken, Daumen hoch, Maßband, Schulterzucken. Dazu Blinzeln, Atmen und ein Mund, der im Achteltakt spricht.
+- Kai: Locken mit hellen Spitzen, Vollbart, Ohrtunnel, Tattoos, schwarzer Hoodie, helle Cargohose. Jannek: Cap rückwärts, Dreitagebart, schlank, dunkle Kleidung.
+- Stil an TV-Cartoons angelehnt (Kulleraugen, dünne Kontur, Hände mit 4 Fingern). **Bewusst kein Simpsons-Nachbau:** Gelbe Haut, Überbiss und Kopfformen sind geschützte Gestaltung von Disney/Fox, das gäbe eine Abmahnung.
+- Rechtsprüfung neu: „Cartoon-Figuren“ steht immer auf „Mensch prüfen“. Grund 1: Jannek muss schriftlich einwilligen (KUG § 22). Grund 2: Ein Cartoon könnte Jugendliche ansprechen, das ist eine Frage für den Anwalt.
+- Kais Bilder vom 06.12. liegen lokal in `eingabe/marketing/Vince/` (nicht im Repo). Fast alle zeigen Ware, Preise oder den Schriftzug „VAPES“. Die beiden KI-Bilder (Dampf, Models, „VAPE IT. LOVE IT.“) sind klare Tabakwerbung und dürfen nicht veröffentlicht werden.

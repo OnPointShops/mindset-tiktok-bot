@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from . import basis
+from . import basis, figuren
 
 RAND = 28          # Rand fuer das Bildwackeln: gerendert wird groesser, dann zugeschnitten
 WISCH = 0.46       # Dauer des Farbwischers in Sekunden
@@ -56,6 +56,9 @@ class Stil:
         self.f_marker = str(fonts / "PermanentMarker-Regular.ttf")
         bpm = e.get("bpm", 140)
         self.beat = 60.0 / bpm
+        f_ein = basis.einstellungen().get("figuren", {})
+        # Figuren (Cartoon Kai/Jannek) unten im Bild: Text rueckt dann etwas nach oben
+        self.figuren = [n for n in f_ein.get("wer", []) if n in figuren.FIGUREN] if f_ein.get("an") else []
 
     def block(self, gr):
         return ImageFont.truetype(self.f_block, gr)
@@ -262,7 +265,7 @@ class Szene:
                 break
             gr -= 12
         zeilen_h = int(gr * 1.08)
-        y_mitte = s.CH * (0.62 if abschluss else 0.40)
+        y_mitte = s.CH * ((0.50 if s.figuren else 0.62) if abschluss else (0.33 if s.figuren else 0.40))
         y = y_mitte - zeilen_h * len(zeilen) / 2 + (0 if not neben else -60)
         t = start + 0.06
         self.strich = None
@@ -308,7 +311,7 @@ class Szene:
         for _ in range(26):
             seite = rng.choice([-1, 1])
             cx = s.CW / 2 + seite * rng.uniform(s.W * 0.36, s.W * 0.5)
-            cy = y_mitte + rng.uniform(-520, 520)
+            cy = y_mitte + rng.uniform(-520, 300 if s.figuren else 520)
             r = rng.choice([rng.uniform(4, 12)] * 3 + [rng.uniform(16, 34)])
             farbe = s.pink if rng.random() < 0.7 else s.weiss
             tropfen = rng.uniform(40, 200) if r > 14 and rng.random() < 0.6 else 0
@@ -430,6 +433,37 @@ def _ki_label(s: Stil) -> Image.Image:
     return im
 
 
+def _figuren_zeichnen(s: Stil, c: Image.Image, figs, posen, i: int, sz, t: float):
+    """Kai links, Jannek rechts, Fuesse am unteren Rand. Wer gerade 'spricht', bewegt den Mund im Wortrhythmus."""
+    lokal = t - sz.start
+    abschluss = sz.abschluss
+    hoehe = 560 if abschluss else 690
+    rein = _ueberschwung(t / 0.55) if t < 0.55 else 1.0          # beim Videostart von unten einspringen
+    sprecher = i % len(figs)
+    for k, f in enumerate(figs):
+        seite = -1 if k == 0 else 1
+        innen = -seite
+        if abschluss:
+            pose = "winken"
+        else:
+            paar = posen[i % len(posen)]
+            pose = paar[k % len(paar)]
+        sprechen = 0.0
+        if k == sprecher and not abschluss:
+            # Mund klappt auf jedem Achtel, solange die Woerter der Szene reinkommen
+            letzte = sz.einschlaege[-1] if sz.einschlaege else sz.start
+            if t <= letzte + 0.3:
+                sprechen = abs(math.sin((t - sz.start) * math.pi / (s.beat / 2)))
+        hop = 18 * max(0.0, 1 - lokal / 0.25) if lokal < 0.25 else 0   # kleiner Hopser beim Szenenwechsel
+        bild = f.bild(pose, t + k * 0.7, sprechen=sprechen, innen=innen, hoehe=hoehe)
+        x = int(RAND + s.W * (0.23 if seite < 0 else 0.77) - bild.width / 2 + (seite * 40 if abschluss else 0))
+        y = int(RAND + s.H - hoehe + 10 - hop + (1 - rein) * (hoehe + 60))
+        schatten = Image.new("RGBA", (int(bild.width * 0.8), 40), (0, 0, 0, 0))
+        ImageDraw.Draw(schatten).ellipse((0, 0, schatten.width - 1, 39), fill=(0, 0, 0, 110))
+        c.alpha_composite(schatten, (x + int(bild.width * 0.1), RAND + s.H - 34))
+        c.alpha_composite(bild, (x, y))
+
+
 def rendern(skript: dict, fotos: list, ziel: Path, audio: Path | None, startwert: int, ki: list | None = None) -> dict:
     s = Stil()
     rng = random.Random(startwert)
@@ -455,6 +489,8 @@ def rendern(skript: dict, fotos: list, ziel: Path, audio: Path | None, startwert
     ki_label = _ki_label(s)
     unter = s.marke.get("unterzeile", "")
     unter_bild = marker_zeile(s, unter, 46) if unter else None
+    figs = [figuren.Figur(n) for n in s.figuren]
+    posen = figuren.POSEN.get(skript.get("vorlage", ""), [("stehen", "stehen")])
     koerner = [Image.fromarray(np.random.default_rng(k).integers(0, 255, (s.CH // 2, s.CW // 2), np.uint8), "L")
                .resize((s.CW, s.CH)) for k in range(3)]
     koerner = [Image.merge("RGBA", (k, k, k, k.point(lambda v: 14))) for k in koerner]  # feines Filmkorn
@@ -482,6 +518,8 @@ def rendern(skript: dict, fotos: list, ziel: Path, audio: Path | None, startwert
                 _abschlusskarte(s, c, t - sz.start, logo_gross, krone_bild)
                 if unter_bild and t - sz.start > 0.6:
                     c.alpha_composite(unter_bild, (int((s.CW - unter_bild.width) / 2), int(s.CH * 0.29 + 270)))
+            if figs:
+                _figuren_zeichnen(s, c, figs, posen, i, sz, t)
             sz.zeichnen(c, t, stern_bild)
             if not sz.abschluss:
                 c.alpha_composite(logo_klein, (RAND + 60, RAND + 175))

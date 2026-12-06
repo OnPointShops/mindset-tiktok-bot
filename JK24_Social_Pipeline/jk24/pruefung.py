@@ -148,6 +148,17 @@ def pruefen(skript: dict, technik: dict, foto_infos: list[dict]) -> dict:
         punkt("KI-Kennzeichnung", "ok",
               "Keine KI-Stimme, keine KI-Bilder; Texte ggf. KI-unterstuetzt (keine Kennzeichnungspflicht fuer Text, den ein Mensch freigibt)")
 
+    figs = technik.get("figuren") or []
+    if figs:
+        # Cartoon-Figuren echter Personen: Recht am eigenen Bild (KUG § 22) gilt auch fuer erkennbare Zeichnungen.
+        # Cartoons koennen ausserdem Jugendliche ansprechen (TabakerzG § 21a / § 19, JuSchG) -> nie automatisch ok.
+        einw = basis.einstellungen().get("figuren", {}).get("einwilligung", [])
+        fehlt = [f for f in figs if f not in einw]
+        punkt("Cartoon-Figuren: Einwilligung und keine Jugendansprache", "Mensch prüfen",
+              (f"Schriftliche Einwilligung fehlt fuer: {', '.join(fehlt)}. " if fehlt else "Einwilligungen eingetragen. ") +
+              "Figuren erwachsen, arbeitend, ohne Ware. Ob ein Cartoon-Stil bei einem E-Zigaretten-Betreiber "
+              "Jugendliche anspricht: Vorpruefung, entscheiden muss ein Anwalt.")
+
     oeffentlich = marke.get("kontakt_oeffentlich", "")
     sichtbar = " ".join(alle_texte.values())
     if email and adresse_riskant(email) and email.lower() in sichtbar.lower():

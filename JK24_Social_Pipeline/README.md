@@ -43,6 +43,7 @@ Jede Rolle ist ein eigenes Modul in `jk24/`. So kann man eine Rolle verbessern, 
 | Rolle | Modul | Aufgabe |
 |---|---|---|
 | Redaktion | `redaktion.py` | Hook, Szenen, Caption, Hashtags (max. 5), Alt-Text. Quellen: Trend-Formate, Hook-Bank, optional KI. Jeder Text muss ohne Treffer durch den Filter. |
+| Figuren | `figuren.py` | Kai und Jannek als TV-Cartoon (selbst gezeichnet, keine KI): große Kulleraugen, dünne Kontur, flache Farben. Sie zeigen, messen, winken und sprechen im Takt. Ein- und ausschalten in `einstellungen.json` → `figuren`. Kein Simpsons-Nachbau: Gelbe Haut und Disney-Kopfformen wären fremde Markenrechte. |
 | KI-Bildredaktion | `bilder_ki.py` | Realistische Motive per Gemini („Nano Banana“), wenn echte Fotos knapp sind: leere Wände, Werkzeug, Hände, Stadtstimmung. Nie Ware, Schrift, Gesichter oder ein vorgetäuschter JK24-Standort. Jedes KI-Bild trägt im Video „KI-generiertes Bild“, die Caption einen Hinweis. Ohne Schlüssel geht es ohne KI-Bilder weiter. |
 | Fotoredaktion | `fotos.py` | EXIF/GPS entfernen, Gesichter und Kennzeichen automatisch unscharf (OpenCV), zusätzliche Bereiche aus `daten/fotos.json`, iPhone-HEIC umwandeln |
 | Ton | `musik.py`, `ton.py` | Eigener Trap-Beat (140 BPM), Schnitte liegen auf dem Beat. Eigenproduktion, Lizenznachweis wird gespeichert. Stimme standardmäßig aus. |

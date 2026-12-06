@@ -10,3 +10,4 @@ musik/*
 !musik/LIESMICH.txt
 marke/logo.png
 __pycache__/
+eingabe/marketing/

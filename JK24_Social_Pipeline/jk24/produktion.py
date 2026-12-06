@@ -66,6 +66,8 @@ def ein_video(vorlage: str | None = None, startwert: int | None = None, ki: bool
         technik = cutter.rendern(skript, foto_pfade, video, tonspur.get("pfad"), startwert + versuch, ki=ki_flags)
         technik.update({k: tonspur[k] for k in ("musik", "musik_lizenz", "stimme")})
         technik["ki_bilder"] = sum(ki_flags)
+        f_ein = basis.einstellungen().get("figuren", {})
+        technik["figuren"] = f_ein.get("wer", []) if (f_ein.get("an") and cutter is render_street) else []
         pr = pruefung.pruefen(skript, technik, foto_infos)
         letzter = (skript, arbeit, technik, pr, foto_infos)
         if pr["gesamt"] != "nicht ok":

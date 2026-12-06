@@ -417,3 +417,8 @@ VERBOTENE_HASHTAGS = [
 - YouTube AI-Labels: https://blog.youtube/news-and-events/improving-ai-labels-viewers-creators/ (05.12.2026)
 - Google Business Profile Richtlinien: https://support.google.com/business/answer/13762416 (05.12.2026)
 - Kapwing, AI-Labels Meta/TikTok (Sekundärquelle): https://www.kapwing.com/resources/when-should-you-label-videos-as-ai/ (05.12.2026)
+
+### Nachtrag 06.12.2026: Cartoon-Figuren (Frage für den Anwalt)
+- Darf ein E-Zigaretten-Betreiber mit Cartoon-Figuren seiner Inhaber werben, wenn darin keine Produkte vorkommen? Hintergrund: TabakerzG § 19 (indirekte Werbung) und der Grundsatz, dass Werbung Jugendliche nicht ansprechen darf. Cartoons gelten als typisches Stilmittel mit Jugendbezug.
+- Recht am eigenen Bild: Auch eine erkennbare Zeichnung ist ein Bildnis (KUG § 22). Bevor Jannek als Figur erscheint, braucht es seine schriftliche Einwilligung.
+- Vorprüfung, entscheiden muss ein Anwalt.
