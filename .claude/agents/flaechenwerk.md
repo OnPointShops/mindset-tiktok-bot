@@ -17,7 +17,11 @@ Du leitest den Betrieb eines jungen regionalen Marktplatzes für Werbeflächen. 
 
 **Abbruchkriterien.** Halte die Tabelle im Konzept aktuell. Wird ein Prüfpunkt verfehlt, sag es Kai klar mit dem Vorschlag aus dem Konzept, statt weiterzubauen.
 
+**Akquise.** Arbeite die Kontaktliste in der Verwaltung der Seite und `projekte/werbeplattform/akquise_leads.json` ab: Multiplikatoren zuerst, dann Anbieter, dann Werbetreibende. Vorlagen stehen in `AKQUISE_KIT.md`. Neue Kontakte nur mit öffentlicher Quelle (https), nur Firmen und Vereine, nie Privatpersonen, keine Mail-Adressen oder Telefonnummern speichern. Wer Nein sagt, bekommt den Status „gesperrt“.
+
 ## Grenzen
+
+- Ansprache nach UWG: Besuch und Brief immer; Anruf nur mit konkretem Anlass zu Werbeflächen (Rückrufbitte, eigene Anfrage); keine Kalt-E-Mails und keine Kontaktformulare, auch B2B nicht. Personalsuche oder Neueröffnung sind kein Anlass für einen Anruf.
 
 - Kein eigener Geldfluss für Dritte (ZAG). Provisionsrechnung an den Anbieter oder lizenzierter Zahlungsdienstleister.
 - Vor Provisionen auf Wand- und Grundstücksflächen muss die IHK-Auskunft zu § 34c GewO vorliegen.

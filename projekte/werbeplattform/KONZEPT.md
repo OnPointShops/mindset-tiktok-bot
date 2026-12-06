@@ -133,3 +133,44 @@ Claim-Vorschlag: „Werbung, wo deine Kunden wirklich sind.“ Für Anbieter: �
 Erst wenn Trier die Kriterien von Monat 12 erfüllt: Stadt für Stadt mit je einem lokalen Partner
 (Provisionsteilung), der Flächen sammelt und Pakete verkauft. Die Software bleibt dieselbe; die Orte
 sind eine Liste im Code.
+
+## 10. Akquise: woher die ersten Flächen und Kunden kommen (Stand 06.12.2026)
+
+**Reihenfolge:** Multiplikatoren → Anbieter → Werbetreibende. Ein Multiplikator öffnet viele Türen, ein
+Anbieter bringt eine Fläche, ein Werbetreibender bringt Geld. Ohne Flächen kein Paket, ohne Paket kein Geld.
+
+| Hebel | Was | Warum zuerst |
+|---|---|---|
+| Sportkreis Trier-Saarburg | ein Rundschreiben an rund 220 Vereine | Vereine haben freie Banden und brauchen Geld |
+| City Initiative Trier | Zugang zu den Schaufenstern der Altstadt (Vorsitz: SIM Brasserie) | höchste Laufkundschaft der Region |
+| Gewerbevereine Konz, Schweich, Wittlich, Bitburg | Infobeitrag in Newsletter oder Mitgliedertreffen | Mitglieder sind Anbieter und Werbekunden zugleich |
+| IHK / HWK Trier | IHK ohnehin wegen § 34c fragen; HWK-Jobbörse zeigt Betriebe mit Fachkräftebedarf | Glaubwürdigkeit, laufende Leads |
+| Eigenes Umfeld | eigene und befreundete Kioske und Automaten | schnellste Ja-Antworten |
+
+**Kontaktliste:** 77 öffentlich auftretende Firmen und Vereine mit Quelle, Begründung und Weg, liegt in
+`akquise_leads.json` und als Arbeitsliste in der Verwaltung der Seite (Status, Termin, Notiz, bezahlt).
+Preisanker aus der Recherche: JFV Bitburg nennt 500 € netto je Bande und Spieljahr.
+
+**Laufend neue Kontakte finden:** Neueröffnungslisten (regio-trier-saarburg.com, regio-eifel.com,
+bald-in.de), HWK-Jobbörse und jobs-in-trier.com, Projektseiten der Bauträger und Ausschreibungen der
+Verbandsgemeinden (neue Bauzäune), Sponsoring-Seiten der Vereine, eigene Flächen-Tipps über die Seite.
+
+**Spielregeln Ansprache (recht, Vorprüfung):**
+- Besuch und Brief gehen immer. „Keine Vertreter“, „Keine Werbung“ und jedes Nein gelten → Sperrliste.
+- Anruf nur mit konkretem, auf Werbeflächen bezogenem Anlass. „Sucht Personal“ oder „neu eröffnet“
+  reicht nicht (BGH I ZR 88/05). Diese Firmen bekommen Besuch oder Brief.
+- Keine Kalt-E-Mails, keine Nachrichten über Kontaktformulare, auch nicht an Firmen (§ 7 Abs. 2 Nr. 2 UWG).
+  E-Mail erst nach einem Ja, Datum notieren.
+- Jeder Brief mit Datenschutzhinweis nach Art. 14 DSGVO; Kontakte ohne Reaktion nach 12 Monaten löschen.
+
+**Funktionen der Seite für die Akquise:**
+- „Was ist meine Fläche wert?“ – Orientierungswert als Spanne, Türöffner im Gespräch („Ihre Bande ist
+  etwa 30–50 € im Monat wert“), füllt das Inserat vor.
+- Suchauftrag – Werbetreibende hinterlassen Wunsch, Ort und Budget. Mit Einwilligung zählt die Seite
+  echte offene Suchaufträge je Ort (mit Datum, höchstens 90 Tage alt). Das ist das stärkste Argument
+  bei Anbietern: „In Konz suchen gerade zwei Firmen eine Fläche.“
+- Flächen-Tipp – jeder kann eine freie Fläche melden; Kai spricht den Inhaber selbst an.
+- Direktlink je Fläche (#f-…) für Aushang mit QR-Code, WhatsApp und Paketangebote.
+- Verwaltung mit Akquise-Liste und Kennzahlen gegen das Ziel Tag 60 (3 bezahlte Pakete).
+
+Leitfäden, Briefe, Flyer, Posts und der 8-Wochen-Plan: `AKQUISE_KIT.md`.

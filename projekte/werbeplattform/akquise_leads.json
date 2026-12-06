@@ -1,0 +1,772 @@
+[
+ {
+  "name": "FSV Trier-Tarforst e.V.",
+  "seite": "anbieter",
+  "kategorie": "Sportverein",
+  "ort": "Trier",
+  "warum": "Rund 1.700 Mitglieder, eigenes Sportgelände, Rheinlandliga-Herren und lange Sponsorenliste: Banden sind ein eingeführtes Produkt.",
+  "quelle": "https://fsv-trier-tarforst.de/",
+  "kanal": "Besuch",
+  "prio": 1
+ },
+ {
+  "name": "SV Trier-Irsch 1948 e.V.",
+  "seite": "anbieter",
+  "kategorie": "Sportverein",
+  "ort": "Trier",
+  "warum": "Eigene Seite 'Partner & Sponsoren' wirbt aktiv um neue Sponsoren, Bezirksliga-Derbys mit Zuschauern.",
+  "quelle": "https://sv-trier-irsch.de/partner-sponsoren/",
+  "kanal": "Brief",
+  "prio": 1
+ },
+ {
+  "name": "VfL Trier 1912",
+  "seite": "anbieter",
+  "kategorie": "Sportverein",
+  "ort": "Trier",
+  "warum": "Mehrspartenverein in Heiligkreuz mit eigener Sportanlage, nennt Sponsoren auf der Website.",
+  "quelle": "https://www.vfl-trier.de/",
+  "kanal": "Besuch",
+  "prio": 2
+ },
+ {
+  "name": "TuS Mosella Schweich e.V.",
+  "seite": "anbieter",
+  "kategorie": "Sportverein",
+  "ort": "Schweich",
+  "warum": "Bietet im Download-Bereich bereits einen 'Vertrag Bandenwerbung' und Werbung im Vereinsheft an: Fläche existiert, Käufer fehlen vielleicht.",
+  "quelle": "https://mosella-schweich.de/downloads/",
+  "kanal": "Besuch",
+  "prio": 1
+ },
+ {
+  "name": "SV Konz e.V.",
+  "seite": "anbieter",
+  "kategorie": "Sportverein",
+  "ort": "Konz",
+  "warum": "Saar-Mosel-Stadion; die VG Konz hat 2026 die Stadionsanierung ausgeschrieben, danach werden Bandenplätze neu vergeben.",
+  "quelle": "https://svkonz.de/sportanlage-sportzentrum",
+  "kanal": "Besuch",
+  "prio": 1
+ },
+ {
+  "name": "TuS Fortuna Saarburg",
+  "seite": "anbieter",
+  "kategorie": "Sportverein",
+  "ort": "Saarburg",
+  "warum": "Größter Verein in Saarburg mit 34 Mannschaften laut Verband, viele Heimspieltage pro Woche.",
+  "quelle": "https://www.fussball.de/verein/tus-fortuna-saarburg-rheinland/-/id/00ES8GNB7800005PVV0AG08LVUPGND5I",
+  "kanal": "Besuch",
+  "prio": 2
+ },
+ {
+  "name": "Hermeskeiler SV",
+  "seite": "anbieter",
+  "kategorie": "Sportverein",
+  "ort": "Hermeskeil",
+  "warum": "Waldstadion, 17 Teams; sammelt per 'virtueller Platzpatenschaft' Geld für den Rasen, ist also offen für Einnahmen.",
+  "quelle": "https://www.hermeskeiler-sv.de/",
+  "kanal": "Besuch",
+  "prio": 1
+ },
+ {
+  "name": "SG Ruwertal 1925 e.V.",
+  "seite": "anbieter",
+  "kategorie": "Sportverein",
+  "ort": "Ruwer/Kasel-Umfeld",
+  "warum": "27 Teams, Sportplatz in Kasel, eigener Sponsoring-Bereich auf der Website.",
+  "quelle": "https://www.sgruwertal.de/",
+  "kanal": "Besuch",
+  "prio": 2
+ },
+ {
+  "name": "SV Igel",
+  "seite": "anbieter",
+  "kategorie": "Sportverein",
+  "ort": "Igel",
+  "warum": "Fußballverein seit 1962 mit eigenem Platz, arbeitet bereits mit lokalem Handel als Sponsor zusammen.",
+  "quelle": "https://sv-igel.de/",
+  "kanal": "Besuch",
+  "prio": 2
+ },
+ {
+  "name": "SV Udelfangen 1924 e.V.",
+  "seite": "anbieter",
+  "kategorie": "Sportverein",
+  "ort": "Trierweiler",
+  "warum": "Fußballverein im Ortsteil Udelfangen der Gemeinde Trierweiler, einer der wenigen mit eigener Website vor Ort.",
+  "quelle": "https://www.svudelfangen.de/chronik/",
+  "kanal": "Besuch",
+  "prio": 3
+ },
+ {
+  "name": "SV Wittlich 1912 e.V.",
+  "seite": "anbieter",
+  "kategorie": "Sportverein",
+  "ort": "Wittlich",
+  "warum": "Traditionsverein mit Premium-Sponsoren-Programm auf der Startseite: Vermarktung läuft, Restflächen wahrscheinlich.",
+  "quelle": "https://sv-wittlich.de/",
+  "kanal": "Brief",
+  "prio": 2
+ },
+ {
+  "name": "Rot Weiss Wittlich e.V.",
+  "seite": "anbieter",
+  "kategorie": "Sportverein",
+  "ort": "Wittlich",
+  "warum": "Eigener Sponsoren-Menüpunkt mit Trikot- und Ärmelsponsoren, Banden dort noch nicht erwähnt.",
+  "quelle": "https://rw-wittlich.de/",
+  "kanal": "Brief",
+  "prio": 2
+ },
+ {
+  "name": "JFV Bitburg",
+  "seite": "anbieter",
+  "kategorie": "Sportverein",
+  "ort": "Bitburg",
+  "warum": "Veröffentlicht ein Sponsoringkonzept mit Bande am Kunstrasen für 500 € netto je Spieljahr (Stand 2023): fertiger Preisanker für Pakete.",
+  "quelle": "https://www.jfv-bitburg.com/fileadmin/user_upload/Sponsoren/Sponsoringkonzept_22022023.pdf",
+  "kanal": "Besuch",
+  "prio": 1
+ },
+ {
+  "name": "TV Bitburg Handball",
+  "seite": "anbieter",
+  "kategorie": "Sportverein",
+  "ort": "Bitburg",
+  "warum": "Bietet digitale Bandenwerbung per Beamer in der Halle an: Bildschirmfläche ohne Genehmigungsfragen.",
+  "quelle": "https://www.handball-bitburg.de/verein/sponsoring/",
+  "kanal": "Brief",
+  "prio": 2
+ },
+ {
+  "name": "Taxi Gauer-Dahm GmbH & Co. KG",
+  "seite": "anbieter",
+  "kategorie": "Taxi",
+  "ort": "Trier",
+  "warum": "Eigene Flotte mit E-Limousine, Großraum- und Rollstuhltaxi, alle Fahrzeuge jünger als drei Jahre: gute Heckscheiben.",
+  "quelle": "https://trier-taxi.de/",
+  "kanal": "Besuch oder Brief",
+  "prio": 1
+ },
+ {
+  "name": "Taxi-Zentrale Trier",
+  "seite": "anbieter",
+  "kategorie": "Taxi",
+  "ort": "Trier",
+  "warum": "Zentrale am Bahnhofplatz vermittelt viele Wagen: ein Gespräch kann mehrere Fahrzeuge öffnen.",
+  "quelle": "https://www.facebook.com/taxitrier/",
+  "kanal": "Besuch oder Brief",
+  "prio": 1
+ },
+ {
+  "name": "Express Taxi Trier",
+  "seite": "anbieter",
+  "kategorie": "Taxi",
+  "ort": "Trier",
+  "warum": "Stadt-, Fern-, Flughafen- und Dialysefahrten, Großraumtaxis bis sechs Personen, hohe Kilometerleistung in der Region.",
+  "quelle": "https://express-taxi-trier.de/",
+  "kanal": "Besuch oder Brief",
+  "prio": 2
+ },
+ {
+  "name": "Taxi Service Trier",
+  "seite": "anbieter",
+  "kategorie": "Taxi",
+  "ort": "Trier",
+  "warum": "Rund um die Uhr unterwegs inklusive Kranken-, Flughafen- und Großraumfahrten.",
+  "quelle": "https://taxitrier.com/",
+  "kanal": "Besuch oder Brief",
+  "prio": 2
+ },
+ {
+  "name": "Gerüstbau Trappen GmbH",
+  "seite": "anbieter",
+  "kategorie": "Gerüstbau",
+  "ort": "Trier",
+  "warum": "Gerüste, Aufzüge und Hängegerüste in Deutschland und Luxemburg: Gerüstplanen an Baustellen in Trier.",
+  "quelle": "https://www.trappen-geruestbau.de/",
+  "kanal": "Besuch oder Brief",
+  "prio": 1
+ },
+ {
+  "name": "Hennen Gerüstbau GmbH",
+  "seite": "anbieter",
+  "kategorie": "Gerüstbau",
+  "ort": "Trier",
+  "warum": "Gerüst- und Spezialgerüstbau seit 1985; sucht laut Stellenportal selbst Gerüstbauer, wäre also auch Werbekunde.",
+  "quelle": "https://www.geruestbauer24.com/stadt/trier/profil/hennen-dieter-gmbh-geruestbau/",
+  "kanal": "Besuch oder Brief",
+  "prio": 2
+ },
+ {
+  "name": "m+m Projektgesellschaft",
+  "seite": "anbieter",
+  "kategorie": "Bauträger",
+  "ort": "Trier",
+  "warum": "Neubau Auf der Hill 25/25a mit 17 Wohnungen, Baubeginn laut Website Anfang 2026: Bauzaun steht jetzt.",
+  "quelle": "https://www.mmprojekt.de/bautraegerprojekte",
+  "kanal": "Besuch oder Brief",
+  "prio": 1
+ },
+ {
+  "name": "EBBau Generalunternehmen",
+  "seite": "anbieter",
+  "kategorie": "Bauträger",
+  "ort": "Trier",
+  "warum": "Laufende Projekte, u. a. Mehrfamilienhaus mit 51 Wohnungen in der Luxemburger Straße (Hauptverkehrsachse).",
+  "quelle": "https://www.ebbau.com/projekte/",
+  "kanal": "Brief",
+  "prio": 1
+ },
+ {
+  "name": "gbt Wohnungsbau und Treuhand AG",
+  "seite": "anbieter",
+  "kategorie": "Bauträger",
+  "ort": "Trier",
+  "warum": "Mehrere Baustellen (Euren, Ehrang, Kürenz, Ruwer); WohnRaum West mit 38 Wohnungen, Bezug ab September 2026.",
+  "quelle": "https://www.gbt-trier.de/gbt/projekte/",
+  "kanal": "Brief",
+  "prio": 2
+ },
+ {
+  "name": "K1-Bauprojekt GmbH",
+  "seite": "anbieter",
+  "kategorie": "Bauträger",
+  "ort": "Trier",
+  "warum": "Wohnanlage Helenengarten mit 11 Wohnungen in Trier, macht Entwicklung, Bau und Vertrieb selbst.",
+  "quelle": "https://www.k1-bauprojekt.de/",
+  "kanal": "Brief",
+  "prio": 2
+ },
+ {
+  "name": "Saargau Linie on Tour GmbH & Co. KG",
+  "seite": "anbieter",
+  "kategorie": "Busunternehmen",
+  "ort": "Saarburg",
+  "warum": "Betreibt seit 2021 das Busnetz Saargau mit 19 Linien nach Konz, Saarburg und Trier. Offen: ob Außenwerbung an Linienbussen der Verkehrsverbund regelt.",
+  "quelle": "https://www.vrt-info.de/ueber-uns/busnetze/saargau",
+  "kanal": "Besuch oder Brief",
+  "prio": 2
+ },
+ {
+  "name": "Fit-Inn Trier",
+  "seite": "anbieter",
+  "kategorie": "Fitness",
+  "ort": "Trier",
+  "warum": "Familiengeführt seit 1996, zwei Etagen in Feyen: Inhaber entscheidet selbst über Wand- und Bildschirmflächen.",
+  "quelle": "https://fit-inn-trier.de/",
+  "kanal": "Besuch",
+  "prio": 1
+ },
+ {
+  "name": "Hill-Fitness",
+  "seite": "anbieter",
+  "kategorie": "Fitness",
+  "ort": "Schweich",
+  "warum": "Studios in Schweich, Saarburg und Hermeskeil: ein Partner für drei Orte im Paket.",
+  "quelle": "https://www.hill-fitness.de/standorte.html",
+  "kanal": "Brief",
+  "prio": 2
+ },
+ {
+  "name": "Circle Fitness Club",
+  "seite": "anbieter",
+  "kategorie": "Fitness",
+  "ort": "Wittlich",
+  "warum": "Premiumstudio mit über 1.600 m² in Wittlich, zweiter Standort Saarburg.",
+  "quelle": "https://www.circlefitnessclub.de/fitnessstudio-wittlich",
+  "kanal": "Brief",
+  "prio": 2
+ },
+ {
+  "name": "SIM Brasserie",
+  "seite": "anbieter",
+  "kategorie": "Gastro",
+  "ort": "Trier",
+  "warum": "Simeonstraße mit Blick auf die Porta Nigra; der Betreiber stellt den Vorsitz der City-Initiative: Türöffner für die Altstadt.",
+  "quelle": "https://www.treffpunkt-trier.de/mitglied_post/sim-brasserie/",
+  "kanal": "über Multiplikator",
+  "prio": 1
+ },
+ {
+  "name": "Louisiana Trier",
+  "seite": "anbieter",
+  "kategorie": "Gastro",
+  "ort": "Trier",
+  "warum": "Laut Gastroguide Sky-Sportsbar in der Innenstadt: Bildschirme vorhanden, Publikum bei jedem Spieltag.",
+  "quelle": "https://www.gastroguide.de/city/trier/gemeinsam-fussball-schauen/",
+  "kanal": "Besuch",
+  "prio": 1
+ },
+ {
+  "name": "Nikos cafe bar restaurant",
+  "seite": "anbieter",
+  "kategorie": "Gastro",
+  "ort": "Trier",
+  "warum": "Kornmarkt 10, CIT-Mitglied, Lage am meistbesuchten Platz der Altstadt (Schaufenster).",
+  "quelle": "https://www.treffpunkt-trier.de/mitglieder/",
+  "kanal": "über Multiplikator",
+  "prio": 2
+ },
+ {
+  "name": "The Irish Pub Trier",
+  "seite": "anbieter",
+  "kategorie": "Gastro",
+  "ort": "Trier",
+  "warum": "Böhmerstraße in der Altstadt, Gäste beschreiben es als Sportsbar; Bildschirme sind wahrscheinlich, nicht geprüft.",
+  "quelle": "https://www.gastroguide.de/restaurant/89816/the-irish-pub-trier/trier/speisekarte",
+  "kanal": "Besuch",
+  "prio": 2
+ },
+ {
+  "name": "Laola Bistrorante & Sportsbar",
+  "seite": "anbieter",
+  "kategorie": "Gastro",
+  "ort": "Trier",
+  "warum": "Sportsbar direkt an der Arena Trier: Veranstaltungspublikum vor und nach Events.",
+  "quelle": "https://stadtleben.de/trier/branchen/location/laola-sportsbar/",
+  "kanal": "Besuch",
+  "prio": 2
+ },
+ {
+  "name": "Treffpunkt am Boar",
+  "seite": "anbieter",
+  "kategorie": "Gastro",
+  "ort": "Trier",
+  "warum": "Fußballkneipe in der Biewerer Straße mit Sky (Bundesliga, Champions League, Pokal).",
+  "quelle": "https://fussballgucken.info/location/treffpunkt-am-boar-trier",
+  "kanal": "Besuch",
+  "prio": 2
+ },
+ {
+  "name": "Alles Trier der Kiosk",
+  "seite": "anbieter",
+  "kategorie": "Kiosk",
+  "ort": "Trier",
+  "warum": "Kiosk und CIT-Mitglied in der Innenstadt: Schaufenster und Laufkundschaft.",
+  "quelle": "https://www.treffpunkt-trier.de/mitglied_post/alles-puupes-ug/",
+  "kanal": "über Multiplikator",
+  "prio": 2
+ },
+ {
+  "name": "Kiosk West Trier",
+  "seite": "anbieter",
+  "kategorie": "Kiosk",
+  "ort": "Trier",
+  "warum": "Kiosk mit DHL/DPD-Paketshop in Trier-West: viele Kontakte pro Tag durch Paketkunden (Annahme).",
+  "quelle": "https://www.facebook.com/KioskWest1410/",
+  "kanal": "Besuch",
+  "prio": 2
+ },
+ {
+  "name": "FT Freie Tankstelle Hermeskeil",
+  "seite": "anbieter",
+  "kategorie": "Tankstelle",
+  "ort": "Hermeskeil",
+  "warum": "Freie Station an der Trierer Straße, 24 Stunden geöffnet; ohne Mineralölkonzern dahinter entscheidet der Betreiber vermutlich selbst.",
+  "quelle": "https://prix-carburant.eu/de/station/4250",
+  "kanal": "Besuch",
+  "prio": 3
+ },
+ {
+  "name": "Fahrschule Sauer & Team GmbH",
+  "seite": "werbung",
+  "kategorie": "Fahrschule",
+  "ort": "Trier",
+  "warum": "Filialen Trier, Schweich und Pluwig, nächster Theoriekurs ab 07.12.2026: braucht laufend neue Fahrschüler.",
+  "quelle": "https://www.fs-sauer.de/filialen/",
+  "kanal": "Besuch oder Brief",
+  "prio": 1
+ },
+ {
+  "name": "Fahrschule Zunker",
+  "seite": "werbung",
+  "kategorie": "Fahrschule",
+  "ort": "Bitburg",
+  "warum": "Bitburg und Irrel, Klassen Auto bis Traktor: breite Zielgruppe junger Leute im Eifelkreis.",
+  "quelle": "https://www.fahrschule-zunker.de/",
+  "kanal": "Besuch oder Brief",
+  "prio": 2
+ },
+ {
+  "name": "Fahrschule Reinemann",
+  "seite": "werbung",
+  "kategorie": "Fahrschule",
+  "ort": "Bitburg",
+  "warum": "Zwei Standorte in Bitburg plus Speicher, auch Bus- und Lkw-Führerschein (Berufskraftfahrer).",
+  "quelle": "https://www.fahrschule-reinemann.de/",
+  "kanal": "Besuch oder Brief",
+  "prio": 2
+ },
+ {
+  "name": "Fahrschule Fuhrberg",
+  "seite": "werbung",
+  "kategorie": "Fahrschule",
+  "ort": "Konz",
+  "warum": "Theorie in Konz, holt Schüler zur Fahrstunde zu Hause ab: Wettbewerb in Konz mit mehreren Schulen in der Granastraße.",
+  "quelle": "https://www.fahrschule-fuhrberg.de/fahrschule/standorte-unterrichtszeiten/",
+  "kanal": "Besuch oder Brief",
+  "prio": 2
+ },
+ {
+  "name": "mickX fahrschule",
+  "seite": "werbung",
+  "kategorie": "Fahrschule",
+  "ort": "Wittlich",
+  "warum": "Pkw- und Motorradschule in der Karrstraße, Wittlich; nur Verzeichnis-Präsenz, kleines Werbebudget wahrscheinlich.",
+  "quelle": "https://www.drivolino.de/mickx-fahrschule",
+  "kanal": "Besuch",
+  "prio": 3
+ },
+ {
+  "name": "Autohaus Eifelmosel GmbH (Eifel-Mosel Gruppe)",
+  "seite": "werbung",
+  "kategorie": "Autohaus",
+  "ort": "Trierweiler",
+  "warum": "Mehrmarken-Gruppe mit Standort Trierweiler (Auf Wolfsgang) sowie Bitburg und Wittlich: Fahrzeugmarketing in allen drei Orten.",
+  "quelle": "https://www.eifelmosel.de/",
+  "kanal": "Besuch oder Brief",
+  "prio": 1
+ },
+ {
+  "name": "Gebrauchtwagencenter Konz",
+  "seite": "werbung",
+  "kategorie": "Autohaus",
+  "ort": "Konz",
+  "warum": "Über 80 Gebrauchtwagen, wirbt bisher vor allem online: passt zu kleinem Paket an Konzer Ausfallstraßen.",
+  "quelle": "https://gebrauchtwagencenterkonz.de/",
+  "kanal": "Besuch",
+  "prio": 1
+ },
+ {
+  "name": "Autohaus AHS Konz GmbH",
+  "seite": "werbung",
+  "kategorie": "Autohaus",
+  "ort": "Konz",
+  "warum": "Opel-Händler An der Eisenbahn in Konz, Teil einer Händlergruppe mit mehreren Häusern.",
+  "quelle": "https://konz.deutschbranchenbuch.com/car-dealer/autohaus-ahs-konz-gmbh",
+  "kanal": "Besuch",
+  "prio": 2
+ },
+ {
+  "name": "Merbag Trier GmbH",
+  "seite": "werbung",
+  "kategorie": "Autohaus",
+  "ort": "Trier",
+  "warum": "Mercedes-Partner mit Häusern in Trier-Euren, Bitburg und Wittlich; Marketing vermutlich zentral gesteuert.",
+  "quelle": "https://www.autoscout24.de/haendler/merbag-trier-gmbh-trier-euren/ueber-uns",
+  "kanal": "Besuch oder Brief",
+  "prio": 3
+ },
+ {
+  "name": "Volksbank Trier Eifel Immobilien GmbH",
+  "seite": "werbung",
+  "kategorie": "Immobilien",
+  "ort": "Trier",
+  "warum": "Außenbüros u. a. in Konz, Saarburg, Hermeskeil und Bitburg; vermarktet Neubauprojekte wie 23 Wohnungen in Zemmer.",
+  "quelle": "https://volksbank.immobilien/immobilienmakler/immobilienmakler-trier/",
+  "kanal": "Besuch oder Brief",
+  "prio": 2
+ },
+ {
+  "name": "Eifel Mosel Makler",
+  "seite": "werbung",
+  "kategorie": "Immobilien",
+  "ort": "Trier",
+  "warum": "Makler mit Büro in Trier und zweitem Standort, wirbt mit Kauf, Verkauf und Vermietung in der ganzen Region.",
+  "quelle": "https://eifelmoselmakler.de/immobilienmakler-trier/",
+  "kanal": "Brief",
+  "prio": 2
+ },
+ {
+  "name": "Immobilien-Haus-Trier",
+  "seite": "werbung",
+  "kategorie": "Immobilien",
+  "ort": "Trier",
+  "warum": "Inhabergeführtes Maklerbüro in Trier-Süd seit 2009: kurzer Entscheidungsweg.",
+  "quelle": "https://www.immobilien-haus-trier.de/",
+  "kanal": "Besuch oder Brief",
+  "prio": 2
+ },
+ {
+  "name": "Schlapp Immobilien",
+  "seite": "werbung",
+  "kategorie": "Immobilien",
+  "ort": "Schweich",
+  "warum": "Makler mit Sitz in Schweich für Trier und Umgebung: Objektschilder und lokale Flächen in der VG Schweich.",
+  "quelle": "https://www.schlapp-immobilien.de/",
+  "kanal": "Besuch oder Brief",
+  "prio": 2
+ },
+ {
+  "name": "Engel Immobilien Trier",
+  "seite": "werbung",
+  "kategorie": "Immobilien",
+  "ort": "Trier",
+  "warum": "Seit rund 30 Jahren Wohn- und Gewerbeimmobilien in der Region, Büro Nordallee.",
+  "quelle": "https://www.engel-immobilien-trier.de/",
+  "kanal": "Besuch oder Brief",
+  "prio": 3
+ },
+ {
+  "name": "TRIelektro GmbH & Co. KG",
+  "seite": "werbung",
+  "kategorie": "Handwerk",
+  "ort": "Trier",
+  "warum": "Smart-Home-Zentrum Trier, sucht laut Stellenportal (Juli 2026) Elektroniker für Gebäudetechnik: Fachkräfte-Werbung.",
+  "quelle": "https://www.jobs-in-trier.com/stellenanzeigen/elektrotechnik-trier",
+  "kanal": "Besuch oder Brief",
+  "prio": 1
+ },
+ {
+  "name": "VZ Haustechnik",
+  "seite": "werbung",
+  "kategorie": "Handwerk",
+  "ort": "Wittlich",
+  "warum": "Eigene Jobseite mit offener Stelle Anlagenmechaniker SHK und Ausbildungsplatz: Fachkräfte-Werbung.",
+  "quelle": "https://www.vz-haustechnik.de/jobs",
+  "kanal": "Besuch oder Brief",
+  "prio": 1
+ },
+ {
+  "name": "Holzbau BM",
+  "seite": "werbung",
+  "kategorie": "Handwerk",
+  "ort": "Konz",
+  "warum": "Zimmerei und Dachdecker in Konz mit Menüpunkt 'Stellenangebot': Fachkräfte-Werbung möglich, offene Stelle nicht bestätigt.",
+  "quelle": "https://www.holzbaubm.de/",
+  "kanal": "Besuch oder Brief",
+  "prio": 2
+ },
+ {
+  "name": "IT Fabrik Systemhaus GmbH & Co. KG",
+  "seite": "werbung",
+  "kategorie": "Handwerk",
+  "ort": "Wittlich",
+  "warum": "Meldet selbst ein neues Büro in Wittlich mit rund zwölf neuen Arbeitsplätzen: Recruiting-Werbung vor Ort.",
+  "quelle": "https://it-fabrik.net/wittlich-waechst-neue-arbeitsplaetze-neues-buero-neue-perspektiven/",
+  "kanal": "Brief",
+  "prio": 1
+ },
+ {
+  "name": "DRK-Kreisverband Trier-Saarburg e.V.",
+  "seite": "werbung",
+  "kategorie": "Pflege",
+  "ort": "Trier",
+  "warum": "Sucht Pflegefachkräfte für Trier, Hermeskeil, Waldrach, Saarburg und Konz; gemeinnützig, Budget fraglich.",
+  "quelle": "https://www.kv-trier-saarburg.drk.de/angebote/senioren/ambulante-pflege/sozialstation-trier.html",
+  "kanal": "Besuch oder Brief",
+  "prio": 2
+ },
+ {
+  "name": "Mosel-Einkaufszentrum Kenn",
+  "seite": "werbung",
+  "kategorie": "Einzelhandel",
+  "ort": "Schweich",
+  "warum": "Am 19.11.2026 nach fünf Jahren Leerstand wiedereröffnet (Kenn, VG Schweich), weitere Mieter 2027: braucht Bekanntheit.",
+  "quelle": "https://www.wochenspiegellive.de/kreis-trier-saarburg/artikel/mosel-einkaufszentrum-in-kenn-erste-einblicke-vor-der-grossen-eroeffnung",
+  "kanal": "Besuch",
+  "prio": 1
+ },
+ {
+  "name": "Medizentrum Kenn",
+  "seite": "werbung",
+  "kategorie": "Neueröffnung",
+  "ort": "Schweich",
+  "warum": "Zieht im Januar 2027 auf rund 700 m² ins Mosel-Einkaufszentrum Kenn. Werbung für Heilberufe hat Sonderregeln: vorher an recht.",
+  "quelle": "https://www.wochenspiegellive.de/kreis-trier-saarburg/artikel/mosel-einkaufszentrum-in-kenn-erste-einblicke-vor-der-grossen-eroeffnung",
+  "kanal": "über Multiplikator",
+  "prio": 2
+ },
+ {
+  "name": "Die Lohners (Restaurant im Mosel-Einkaufszentrum Kenn)",
+  "seite": "werbung",
+  "kategorie": "Gastro",
+  "ort": "Schweich",
+  "warum": "Neues Restaurant im gerade eröffneten Center Kenn: muss sich jetzt einen Namen machen.",
+  "quelle": "https://antenne-trier.com/mosel-einkaufszentrum-in-kenn-nach-fuenf-jahren-leerstand-wiedereroeffnet/",
+  "kanal": "Besuch",
+  "prio": 2
+ },
+ {
+  "name": "E center Haupenthal (EDEKA)",
+  "seite": "werbung",
+  "kategorie": "Einzelhandel",
+  "ort": "Schweich",
+  "warum": "Neuer selbstständiger Kaufmann, Wiedereröffnung im Oktober 2026: lokales Marketing entscheidet der Inhaber.",
+  "quelle": "https://verbund.edeka/verbunds-website/regionsseiten_ez/sw/presse/pressemitteilungen/2026_05_12_edeka-kaufmann-uebernimmt-e-center-schweich.pdf",
+  "kanal": "Besuch",
+  "prio": 1
+ },
+ {
+  "name": "Daily Dose",
+  "seite": "werbung",
+  "kategorie": "Gastro",
+  "ort": "Trier",
+  "warum": "Neues Café in der Innenstadt, laut Regionalportal neu seit Januar 2026.",
+  "quelle": "https://www.regio-trier-saarburg.com/neueroeffnungen-in-trier-saarburg/",
+  "kanal": "Besuch",
+  "prio": 2
+ },
+ {
+  "name": "Basil Weinbar & Café",
+  "seite": "werbung",
+  "kategorie": "Gastro",
+  "ort": "Trier",
+  "warum": "Neu in der Palaststraße, kombiniert Café und Weinbar: Abendpublikum gewinnen.",
+  "quelle": "https://bald-in.de/entdecken/trier",
+  "kanal": "Besuch",
+  "prio": 2
+ },
+ {
+  "name": "Brüderlädchen Trier-Nord",
+  "seite": "werbung",
+  "kategorie": "Einzelhandel",
+  "ort": "Trier",
+  "warum": "Neuer Selbstbedienungsladen in Trier-Nord laut Neueröffnungsliste Juli 2026: Bekanntheit im Viertel.",
+  "quelle": "https://www.regio-trier-saarburg.com/whats-new-in-trier-saarburg-neueroeffnungn-in-unserer-region/",
+  "kanal": "Besuch",
+  "prio": 3
+ },
+ {
+  "name": "Restaurant Evelia",
+  "seite": "werbung",
+  "kategorie": "Gastro",
+  "ort": "Bitburg",
+  "warum": "Griechisches Restaurant am Bahnhof Erdorf, eröffnet Juni 2026.",
+  "quelle": "https://www.regio-eifel.com/whats-new-in-der-eifel/",
+  "kanal": "Besuch",
+  "prio": 2
+ },
+ {
+  "name": "clever fit Wittlich",
+  "seite": "werbung",
+  "kategorie": "Fitness",
+  "ort": "Wittlich",
+  "warum": "Franchise-Studio, das laufend Neumitglieder wirbt; Werbung entscheidet der Franchisenehmer vor Ort (Annahme).",
+  "quelle": "https://www.clever-fit.com/de/fitnessstudio/wittlich/",
+  "kanal": "Besuch",
+  "prio": 2
+ },
+ {
+  "name": "City Initiative Trier e.V.",
+  "seite": "multiplikator",
+  "kategorie": "Multiplikator",
+  "ort": "Trier",
+  "warum": "Verband von Handel, Gastro und Dienstleistern der Innenstadt; Mitglieder-Verzeichnis online: Zugang zu Schaufenstern in der Altstadt.",
+  "quelle": "https://www.treffpunkt-trier.de/ueber-uns/mitglied-werden/",
+  "kanal": "Besuch",
+  "prio": 1
+ },
+ {
+  "name": "IHK Trier",
+  "seite": "multiplikator",
+  "kategorie": "Multiplikator",
+  "ort": "Trier",
+  "warum": "Führt die Liste aller Gewerbevereine im Bezirk und ist ohnehin wegen der Auskunft zu § 34c GewO anzusprechen.",
+  "quelle": "https://www.ihk-trier.de/p/Lokal_einkaufen__so_wichtig_wie_nie-13-20774.html",
+  "kanal": "Besuch oder Brief",
+  "prio": 1
+ },
+ {
+  "name": "Handwerkskammer Trier",
+  "seite": "multiplikator",
+  "kategorie": "Multiplikator",
+  "ort": "Trier",
+  "warum": "Jobbörse der Kammer zeigt, welche Betriebe Fachkräfte suchen; Kammer-Newsletter als Kanal zu Handwerkern.",
+  "quelle": "https://gruenderplattform.de/partner/handwerkskammer-trier",
+  "kanal": "Besuch oder Brief",
+  "prio": 1
+ },
+ {
+  "name": "Sportkreis Trier-Saarburg (Sportbund Rheinland)",
+  "seite": "multiplikator",
+  "kategorie": "Multiplikator",
+  "ort": "Trier",
+  "warum": "Rund 220 Vereine im Kreis: ein Rundschreiben erreicht alle Vereine mit Sportplatz.",
+  "quelle": "https://www.sportbund-rheinland.de/sportbund/sportkreise/trier-saarburg",
+  "kanal": "Brief",
+  "prio": 1
+ },
+ {
+  "name": "Dienstleistungs- und Gewerbeverein VG Konz",
+  "seite": "multiplikator",
+  "kategorie": "Gewerbeverein",
+  "ort": "Konz",
+  "warum": "2024 neu gegründet: junger Verein sucht Nutzen für Mitglieder.",
+  "quelle": "https://konz.de/:translation/en/vg-konz/de/leben-in-konz/aktuelles/pressemitteilung/2024-erstes-halbjahr/neuer-dienstleistungs-und-gewerbeverein-fuer-die-vg-konz",
+  "kanal": "Brief",
+  "prio": 1
+ },
+ {
+  "name": "Gewerbeverband Schweich e.V.",
+  "seite": "multiplikator",
+  "kategorie": "Gewerbeverein",
+  "ort": "Schweich",
+  "warum": "Über 140 Mitgliedsbetriebe aus Handel, Handwerk, Gastro und Dienstleistung, eigene Aktionen wie verkaufsoffene Sonntage.",
+  "quelle": "https://www.schweich-erleben.de/ueber-uns/",
+  "kanal": "Brief",
+  "prio": 1
+ },
+ {
+  "name": "Stadtmarketing Wittlich e.V.",
+  "seite": "multiplikator",
+  "kategorie": "Gewerbeverein",
+  "ort": "Wittlich",
+  "warum": "Rund 140 Mitglieder aus Handel, Handwerk und Industrie, Zweck: gemeinsame Werbeaktionen.",
+  "quelle": "https://stadtmarketing-wittlich.de/der-verein/",
+  "kanal": "Brief",
+  "prio": 2
+ },
+ {
+  "name": "Gewerbeverein Bitburg e.V.",
+  "seite": "multiplikator",
+  "kategorie": "Gewerbeverein",
+  "ort": "Bitburg",
+  "warum": "Rund 300 Mitglieder, vermarktet Bitburg als 'Zentrum rund ums Auto': direkter Draht zu Autohäusern.",
+  "quelle": "https://www.eifel.de/go/vereine-detail/4164.html",
+  "kanal": "Brief",
+  "prio": 2
+ },
+ {
+  "name": "Hochwald Gewerbe Verband e.V.",
+  "seite": "multiplikator",
+  "kategorie": "Gewerbeverein",
+  "ort": "Hermeskeil",
+  "warum": "Gewerbeverein für Hermeskeil laut IHK-Liste der Gewerbevereine.",
+  "quelle": "https://www.ihk-trier.de/ihk-trier/Integrale?MODULE=Frontend.Media&ACTION=ViewMediaObject&Media.PK=18798&Media.Object.ObjectType=full",
+  "kanal": "über Multiplikator",
+  "prio": 2
+ },
+ {
+  "name": "Saarburger Gewerbeverein",
+  "seite": "multiplikator",
+  "kategorie": "Gewerbeverein",
+  "ort": "Saarburg",
+  "warum": "Mitveranstalter der Saarburger Markttage: kennt alle Händler der Stadt.",
+  "quelle": "https://www.festivalsindeutschland.de/festival/saarburger-markttage",
+  "kanal": "über Multiplikator",
+  "prio": 2
+ },
+ {
+  "name": "Wirtschaftsförderung Stadt Trier",
+  "seite": "multiplikator",
+  "kategorie": "Multiplikator",
+  "ort": "Trier",
+  "warum": "Erste Anlaufstelle für Unternehmen und Gründer in Trier, veranstaltet mit dem Gründungsbüro Netzwerktreffen.",
+  "quelle": "https://www.trier.de/File/wirtschaftsbericht-2025.pdf",
+  "kanal": "Besuch oder Brief",
+  "prio": 2
+ },
+ {
+  "name": "Gründungsbüro Trier (Hochschule und Universität)",
+  "seite": "multiplikator",
+  "kategorie": "Multiplikator",
+  "ort": "Trier",
+  "warum": "Begleitet Gründer in der Vorgründungsphase: junge Firmen brauchen Bekanntheit mit kleinem Budget.",
+  "quelle": "https://www.hochschule-trier.de/hochschule/organisation/serviceeinrichtungen/gruendungsservice",
+  "kanal": "Brief",
+  "prio": 3
+ }
+]
