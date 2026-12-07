@@ -151,7 +151,8 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or);
   <p class="lead">Vom Schaufenster bis zur Hauswand, vom Taxi bis zur Vereinsbande. Alle Preise offen, alle Flächen auf einen Blick. Anbieter inserieren kostenlos.</p>
   <!-- Zwei Wege statt einer Suchmaske: Wer wirbt, will Flächen sehen; wer eine Fläche hat, will inserieren. -->
   <div class="ways"><a class="btn" href="#wand">Flächen ansehen</a><a class="btn alt" href="#inserieren">Ich habe eine Fläche →</a></div>
-  <p style="margin:12px 0 0"><button class="lnk" type="button" id="hP">Alles aus einer Hand: Fläche, Druck, Montage zum Festpreis</button></p>
+  <!-- Weg A (Paket): Flächenwerk ist selbst Vertragspartner. Muss dort stehen, wo das Paket angeboten wird (§ 5 UWG). -->
+  <p style="margin:12px 0 0"><button class="lnk" type="button" id="hP">Alles aus einer Hand: Fläche, Druck, Montage zum Festpreis</button><br><span style="font-size:14px">Beim Paket ist Flächenwerk Ihr Vertragspartner: ein Angebot, eine Rechnung.</span></p>
   <p class="ctc" id="ctcH" hidden></p>
   <form class="srch" id="sf">
    <div><label for="qOrt">Ort</label><select id="qOrt"><option value="">Ganze Region</option></select></div>
@@ -168,7 +169,7 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or);
   <div class="bar" style="margin:0"><label for="sort" style="margin:0">Sortieren</label><select id="sort" style="width:auto"><option value="tkp">Günstigster Preis je 1.000 Blicke</option><option value="preis">Preis aufsteigend</option><option value="reich">Meiste Kontakte</option></select></div></div>
  <div class="bar" id="chips"></div>
  <!-- Einmal erklärt, überall gleich benannt: "Preis je 1.000 Blicke" statt TKP/Kontaktpreis. -->
- <p class="note" style="max-width:62em;margin:-6px 0 18px"><b>Preis je 1.000 Blicke</b> = Monatspreis geteilt durch die geschätzten Blicke im Monat, mal 1.000. Damit lassen sich ein Schaufenster und ein Taxi fair vergleichen.</p>
+ <p class="note" style="max-width:62em;margin:-6px 0 18px"><b>Preis je 1.000 Blicke</b> = Monatspreis geteilt durch die geschätzten Blicke im Monat, mal 1.000. Damit lassen sich ein Schaufenster und ein Taxi fair vergleichen. <b>Nur für Gewerbetreibende. Preise der Anbieter, Umsatzsteuer nach Angabe des Anbieters.</b></p>
  <div class="wall" id="wall"></div>
  <p class="note" id="srcNote"></p>
 </div></section>
@@ -190,7 +191,7 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or);
    <div class="w"><label for="kO">Region</label><select id="kO"><option value="">Ganze Region</option></select></div>
   </div>
  </div>
- <div class="res" aria-live="polite"><div class="note" style="color:#bbb">Sichtkontakte pro Monat (Anbieterangaben, geschätzt)</div><div class="big" id="kR">0</div><div id="kT" style="margin-top:6px"></div><ul id="kL"></ul><p id="kBd" style="margin:10px 0 0;font-weight:700"></p><button class="co" id="kP" type="button" style="margin-top:16px;width:100%">Paket inklusive Druck zusammenstellen lassen</button><div class="note" style="color:#bbb;margin-top:6px">Wir kümmern uns um Flächen, Druck und Montage. Festpreis vorab, unverbindlich.</div><button class="alt" id="kS" type="button" style="margin-top:12px;width:100%">Nichts Passendes? Suchauftrag hinterlassen</button></div>
+ <div class="res" aria-live="polite"><div class="note" style="color:#bbb">Sichtkontakte pro Monat (Anbieterangaben, geschätzt)</div><div class="big" id="kR">0</div><div id="kT" style="margin-top:6px"></div><ul id="kL"></ul><p id="kBd" style="margin:10px 0 0;font-weight:700"></p><button class="co" id="kP" type="button" style="margin-top:16px;width:100%">Paket inklusive Druck zusammenstellen lassen</button><div class="note" style="color:#bbb;margin-top:6px">Wir kümmern uns um Flächen, Druck und Montage. Festpreis vorab, unverbindlich. Beim Paket ist Flächenwerk Ihr Vertragspartner: ein Angebot, eine Rechnung.</div><button class="alt" id="kS" type="button" style="margin-top:12px;width:100%">Nichts Passendes? Suchauftrag hinterlassen</button></div>
 </div></section>
 
 <section class="band cmp" id="inserieren"><div class="in">
@@ -225,6 +226,7 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or);
     <label><input type="checkbox" value="miete"> Mietobjekt oder Eigentümergemeinschaft (Zustimmung nötig)</label></fieldset>
    <label id="aGen"><input type="checkbox" id="aGenX" required> Nötige Genehmigungen (z. B. Baugenehmigung für Außenwerbung, Sondernutzung) liegen vor oder kläre ich vor der Buchung.</label>
    <label><input type="checkbox" required> <span>Ich handle als Unternehmer, Verein oder Selbstständiger. Ich akzeptiere die <a href="recht.html#nutzungsbedingungen" target="_blank" rel="noopener">Nutzungsbedingungen</a> und die <a href="recht.html#datenschutz" target="_blank" rel="noopener">Datenschutzhinweise</a>.</span></label>
+   <label><input type="checkbox" id="aFo"> Flächenwerk darf die Fläche von öffentlichem Grund fotografieren und das Foto im Inserat zeigen. (freiwillig)</label>
   </div>
   <div class="w"><button class="co" type="submit">Inserat zur Prüfung senden</button><div id="aMsg" role="status"></div></div>
  </form>
@@ -245,6 +247,8 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or);
   <div><h3>Werbetreibende vergleichen</h3><p>Nach Ort, Art und Budget filtern, den Preis je 1.000 Blicke vergleichen und mit einem Klick unverbindlich anfragen.</p></div>
   <div><h3>Direkt vereinbart</h3><p>Der Vertrag kommt zwischen Anbieter und Werbetreibendem zustande. Flächenwerk vermittelt und erhält bei erfolgreicher Buchung eine Provision vom Anbieter.</p></div>
  </div>
+ <!-- Beide Vertragswege offen benennen: Inserat = Vermittlung, Paket = Flächenwerk ist Vertragspartner. -->
+ <p style="max-width:62em"><b>Zwei Wege:</b> Bei Inseraten auf der Anschlagwand vermittelt Flächenwerk, der Vertrag kommt direkt mit dem Anbieter zustande. Beim Paket mit Druck und Montage ist Flächenwerk selbst Ihr Vertragspartner: ein Angebot, eine Rechnung.</p>
  <p class="note">Nicht erlaubt: Werbung für Tabak und E-Zigaretten im Außenbereich, Glücksspiel ohne Erlaubnis, politische Werbung, rechts- oder sittenwidrige Inhalte. Reihenfolge der Anschlagwand: nach der gewählten Sortierung, ohne bezahlte Platzierung. Melden Sie ein fragwürdiges Inserat über den Knopf „Melden“ am Inserat.</p>
 </div></section>
 
@@ -278,6 +282,7 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or);
 </main>
 
 <footer class="band"><div class="in"><div id="foot">Flächenwerk – Werbeflächen-Marktplatz für Trier und Umgebung. Prototyp.</div>
+ <p style="margin:10px 0 0;font-weight:700">Nur für Gewerbetreibende. Preise der Anbieter, Umsatzsteuer nach Angabe des Anbieters.</p>
  <div class="fl" style="margin-top:8px"><a href="recht.html#impressum">Impressum</a><a href="recht.html#datenschutz">Datenschutz</a><a href="recht.html#nutzungsbedingungen">Nutzungsbedingungen</a></div></div></footer>
 
 <!-- Vergleichsleiste: erscheint, sobald etwas ausgewählt ist. -->
@@ -323,7 +328,14 @@ const DEMO=[
 ["Bauzaun Wohnprojekt Grenze","bauzaun","Grevenmacher (LU)","Route du Vin",129,6500,"3,4 × 1,7 m",3]
 ].map((r,i)=>({id:"demo"+i,titel:r[0],art:r[1],ort:r[2],lage:r[3],preis:r[4],kontakte:r[5],format:r[6],laufzeit:r[7],demo:1}));
 
-let F=DEMO,sel=[],db=null,usingDb=false,pinOrt="",curr=null;
+// SEED: beim Veröffentlichen eingebettete Daten. Öffentliche Besucher bekommen keine db, also ist das ihr
+// einziger Weg zu echten Flächen und Kontaktdaten. Kaputtes JSON darf die Seite nie stoppen.
+let SEED={};try{SEED=JSON.parse(document.getElementById("seed").textContent||"{}")||{}}catch(e){SEED={}}
+const ok1=f=>f&&f.status!=="pausiert"&&TYP[f.art]&&ORTE[f.ort]&&f.preis>0&&f.kontakte>0;
+const SEEDF=(Array.isArray(SEED.flaechen)?SEED.flaechen:[]).filter(ok1).map((f,i)=>({...f,id:f.id||"s"+i,demo:0}));
+// usingDb heißt hier "echte Flächen" (aus SEED oder db), egal woher. Nur dann zählen die Zahlen oben.
+let F=SEEDF.length?SEEDF:DEMO,sel=[],db=null,usingDb=SEEDF.length>0,pinOrt="",curr=null;
+let KON=(SEED.kontakt&&typeof SEED.kontakt==="object")?SEED.kontakt:{};
 const URL0="https://claude.ai/artifact/3TUUaUp42xUhsG2XfwNVGG",sid=id=>String(id).replace(/[^A-Za-z0-9-]/g,"").slice(0,40);
 const $=s=>document.querySelector(s),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const eur=n=>Number(n).toLocaleString("de-DE",{maximumFractionDigits:0})+" €",num=n=>Math.round(n).toLocaleString("de-DE");
@@ -332,6 +344,38 @@ const fill=(s,o,first)=>{s.innerHTML=(first||"")+Object.entries(o).map(([k,v])=>
 fill($("#qOrt"),ORTE,'<option value="">Ganze Region</option>');fill($("#kO"),ORTE,'<option value="">Ganze Region</option>');fill($("#aO"),ORTE);
 fill($("#qTyp"),TYP,'<option value="">Alle</option>');fill($("#aA"),TYP);fill($("#wA"),TYP);fill($("#wO"),ORTE);fill($("#tO"),ORTE);fill($("#tA"),TYP,'<option value="">Weiß nicht</option>');
 
+// Kontakt: Nur geprüfte Formen landen in Links (tel:, wa.me, mailto:). Die Werte tippt nur der Betreiber ein,
+// trotzdem wird alles escaped, denn sie stehen im öffentlichen SEED und in der db.
+const kTel=()=>String(KON.telefon||"").replace(/[^\d+]/g,""),kWa=()=>String(KON.whatsapp||"").replace(/\D/g,""),
+ kMail=()=>{const m=String(KON.email||"").trim();return/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(m)?m:""};
+const hasTel=()=>kTel().replace(/\D/g,"").length>=6,hasWa=()=>kWa().length>=8;
+const mailHref=(subj,body)=>"mailto:"+kMail()+(subj?"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body||""):"");
+const waHref=text=>"https://wa.me/"+kWa()+(text?"?text="+encodeURIComponent(text):"");
+function drawKontakt(){
+ const L=[];if(hasTel())L.push(`<a href="tel:${esc(kTel())}">${esc(KON.telefon)}</a>`);if(hasWa())L.push(`<a href="${esc(waHref())}" target="_blank" rel="noopener">WhatsApp</a>`);if(kMail())L.push(`<a href="${esc(mailHref())}">E-Mail</a>`);
+ for(const [id,pre] of [["#ctcH",hasTel()?"Lieber anrufen?":"Lieber direkt schreiben?"],["#ctcD",hasTel()?"Lieber anrufen?":"Lieber direkt schreiben?"]]){const el=$(id);el.hidden=!L.length;el.innerHTML=L.length?pre+" "+L.join(" · "):""}
+ // Fußzeile mit Anbieterangaben nur, wenn es wirklich einen Anbieter gibt. Sonst bleibt der Prototyp-Hinweis.
+ if(KON.name&&(KON.adresse||hasTel()||kMail()))$("#foot").innerHTML=`<div class="fk"><p><b>${esc(KON.name)}</b>${KON.adresse?"<br>"+esc(KON.adresse).replace(/\n/g,"<br>"):""}${KON.ustid?"<br>USt-IdNr. "+esc(KON.ustid):""}</p><p>${hasTel()?`Telefon <a href="tel:${esc(kTel())}">${esc(KON.telefon)}</a><br>`:""}${kMail()?`E-Mail <a href="${esc(mailHref())}">${esc(kMail())}</a>`:""}</p><p>Flächenwerk – Werbeflächen-Marktplatz für Trier und Umgebung.</p></div>`;
+ else $("#foot").textContent="Flächenwerk – Werbeflächen-Marktplatz für Trier und Umgebung. Prototyp.";
+}
+const lines=o=>Object.entries(o).filter(([,v])=>v!==""&&v!=null&&v!==undefined).map(([k,v])=>k+": "+v).join("\r\n");
+// Ohne Schreibrecht (öffentlicher Link, nicht angemeldet) ist das der Normalfall: Die Angaben gehen als
+// vorbefüllte E-Mail raus. Es öffnet sich das Mailprogramm; der Knopf daneben ist der Weg, falls nicht.
+// Gibt es keine Kontaktdaten, bleibt der Vorschau-Hinweis. Rückgabe: ob ein Weg angeboten wurde.
+function direkt(el,subj,body){
+ if(!kMail()&&!hasWa()&&!hasTel()){el.innerHTML='<div class="msg">In dieser Vorschau wird nichts gespeichert. Im Live-Betrieb gehen Ihre Angaben jetzt an Flächenwerk.</div>';return false}
+ const text=subj+"\r\n\r\n"+body,b=[];
+ if(kMail())b.push(`<a class="btn" style="background:#2140e8" href="${esc(mailHref(subj,body))}">E-Mail öffnen</a>`);
+ if(hasWa())b.push(`<a class="btn alt" href="${esc(waHref(text))}" target="_blank" rel="noopener">Lieber per WhatsApp</a>`);
+ if(hasTel())b.push(`<a class="btn alt" href="tel:${esc(kTel())}">Anrufen: ${esc(KON.telefon)}</a>`);
+ el.innerHTML=`<div class="ok"><b>${kMail()?"Ihr E-Mail-Programm hat sich geöffnet. Bitte dort noch auf Senden tippen.":"Bitte schicken Sie uns Ihre Angaben direkt."}</b> Ihre Eingaben sind noch da.${kMail()?" Hat sich nichts geöffnet? Dann über den Knopf.":""}<div class="ways" style="margin-top:10px">${b.join("")}</div></div>`;
+ if(kMail()){const a=document.createElement("a");a.href=mailHref(subj,body);a.rel="noopener";document.body.append(a);try{a.click()}catch(e){}a.remove()}
+ return true}
+
+// Anzeige-Position: Die drei Trierer Stadtteile liegen auf der Karte fast übereinander. Leicht auseinandergezogen
+// und mit Stadtteil beschriftet, sind sie einzeln antippbar; ihre Trefferkreise (r=22) überlappen nicht.
+const DISP={"Trier-Mitte":[220,252],"Trier-Nord":[242,210],"Trier-West":[172,246],"Konz":[156,294]};
+let mapI=0; // Roving tabindex: nur dieser Pin ist ein Tab-Stopp, Pfeiltasten wandern weiter.
 function proj([la,lo]){return[40+(lo-6.40)/(7.0-6.40)*420,30+(50.03-la)/(50.03-49.58)*340]}
 function drawMap(){
  const cnt={};F.forEach(f=>cnt[f.ort]=(cnt[f.ort]||0)+1);
@@ -342,33 +386,53 @@ function drawMap(){
  <path d="${path(mosel)}" fill="none" stroke="#2140e8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
  <path d="${path(saar)}" fill="none" stroke="#2140e8" stroke-width="5" stroke-linecap="round" opacity=".8"/>
  <text x="300" y="150" font-size="13" fill="#2140e8" font-style="italic" transform="rotate(32 300 150)">Mosel</text><text x="166" y="392" font-size="12" fill="#2140e8" font-style="italic">Saar</text>`;
- const seen=new Set();let k=0;
- for(const [o,c] of Object.entries(ORTE)){const[x,y]=proj(c),n=cnt[o]||0,main=o.startsWith("Trier");
-  const lbl=main?(seen.has("T")?"":"Trier"):o;seen.add("T");
-  h+=`<g class="pin${pinOrt===o?" on":""}" style="--i:${k++ + (o.startsWith("Trier")?0:2)}" data-o="${esc(o)}" tabindex="0" role="button" aria-label="${esc(o)}: ${n} Flächen"><ellipse cx="${x}" cy="${y+4}" rx="${10+n*1.5}" ry="4" fill="#0003"/><circle cx="${x}" cy="${y-6}" r="${main?9:7+Math.min(n,4)}" fill="#141414" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y-2}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${n||""}</text>${lbl?(()=>{const t=esc(lbl.replace(" (LU)","")),below=o.startsWith("Grevenmacher"),left=x>400;return`<text x="${below?x:left?x-14:main?x+26:x+14}" y="${below?y+20:y-2}" text-anchor="${below?"middle":left?"end":"start"}" font-size="14" font-weight="800" fill="#141414" paint-order="stroke" stroke="#ffe3d3" stroke-width="4">${t}</text>`})():""}</g>`}
+ const keys=Object.keys(ORTE);if(pinOrt&&keys.includes(pinOrt))mapI=keys.indexOf(pinOrt);
+ const refocus=!!document.activeElement?.closest?.("#map .pin");
+ keys.forEach((o,i)=>{const[x,y]=DISP[o]||proj(ORTE[o]),n=cnt[o]||0,main=o.startsWith("Trier"),r=main?9:7+Math.min(n,4);
+  const t=esc(o.replace(" (LU)","")),below=o.startsWith("Grevenmacher"),left=x>400||o==="Trier-West";
+  h+=`<g class="pin${pinOrt===o?" on":""}" style="--i:${i+(main?0:2)}" data-o="${esc(o)}" tabindex="${i===mapI?0:-1}" role="button" aria-pressed="${pinOrt===o}" aria-label="${esc(o)}: ${n} Flächen"><circle class="hitc" cx="${x}" cy="${y-6}" r="22"/><ellipse cx="${x}" cy="${y+4}" rx="${10+n*1.5}" ry="4" fill="#0003"/><circle class="ring" cx="${x}" cy="${y-6}" r="${r+5}"/><circle class="dot" cx="${x}" cy="${y-6}" r="${r}" fill="#141414" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y-2}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${n||""}</text><text x="${below?x:left?x-14:x+14}" y="${below?y+20:y-2}" text-anchor="${below?"middle":left?"end":"start"}" font-size="${main?13:14}" font-weight="800" fill="#141414" paint-order="stroke" stroke="#ffe3d3" stroke-width="4">${t}</text></g>`});
  $("#map").innerHTML=h;
  if(!drawMap.done){drawMap.done=1;const m=$("#map");m.classList.add("intro");setTimeout(()=>m.classList.remove("intro"),1400)}
- $("#map").querySelectorAll(".pin").forEach(g=>{const go=()=>{pinOrt=pinOrt===g.dataset.o?"":g.dataset.o;$("#qOrt").value=pinOrt;render()};g.onclick=go;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+ const pins=[...$("#map").querySelectorAll(".pin")];
+ pins.forEach((g,i)=>{const go=()=>{mapI=i;pinOrt=pinOrt===g.dataset.o?"":g.dataset.o;$("#qOrt").value=pinOrt;render()};g.onclick=go;
+  g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();return}
+   const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d==null&&e.key!=="Home"&&e.key!=="End")return;e.preventDefault();
+   const j=e.key==="Home"?0:e.key==="End"?pins.length-1:(i+d+pins.length)%pins.length;pins[i].tabIndex=-1;pins[j].tabIndex=0;mapI=j;pins[j].focus()}});
+ if(refocus)pins[mapI]?.focus({preventScroll:true});
 }
 function list(){
  const o=$("#qOrt").value,t=$("#qTyp").value,m=+$("#qMax").value||Infinity,s=$("#sort").value;
  return F.filter(f=>(!o||f.ort===o)&&(!t||f.art===t)&&f.preis<=m).sort((a,b)=>s==="preis"?a.preis-b.preis:s==="reich"?b.kontakte-a.kontakte:tkp(a)-tkp(b));
 }
+const de2=n=>n.toFixed(2).replace(".",",")+" €";
 function render(){
  pinOrt=$("#qOrt").value;drawMap();
  $("#chips").innerHTML=`<button class="chip${$("#qTyp").value?"":" on"}" data-t="">Alle</button>`+Object.entries(TYP).map(([k,v])=>`<button class="chip${$("#qTyp").value===k?" on":""}" data-t="${k}">${esc(v)}</button>`).join("");
  $("#chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("#qTyp").value=b.dataset.t;render()});
  const L=list();
+ // Leerzustand nennt die aktiven Filter: sonst weiß niemand, welcher davon alles weggefiltert hat.
+ const fl=[$("#qOrt").value&&"Ort: "+$("#qOrt").value,$("#qTyp").value&&"Art: "+TYP[$("#qTyp").value],$("#qMax").value&&"Budget bis "+eur(+$("#qMax").value)].filter(Boolean);
  $("#wall").innerHTML=L.length?L.map(f=>`<article class="card" id="f-${esc(sid(f.id))}"><div class="typ">${esc(TYP[f.art]||f.art)}${f.demo?' <span class="tag">Beispiel</span>':""}</div><h3>${esc(f.titel)}</h3><div class="ort">${esc(f.ort)}${f.lage?" · "+esc(f.lage):""}</div>
- <div class="price">${eur(f.preis)} <small>/ Monat</small></div>
- <div class="kv"><span>Kontakte / Tag*</span><span>${num(f.kontakte)}</span><span>Preis je 1.000 Kontakte</span><span>${tkp(f).toFixed(2).replace(".",",")} €</span><span>Format</span><span>${esc(f.format||"–")}</span><span>Mindestlaufzeit</span><span>${esc(f.laufzeit||1)} Mon.</span></div>
- <div class="acts"><button data-r="${esc(f.id)}">Anfragen</button><button class="alt" data-c="${esc(f.id)}">${sel.includes(f.id)?"✓ Im Vergleich":"Vergleichen"}</button></div>
- <div style="display:flex;justify-content:space-between"><button class="alt" data-l="${esc(sid(f.id))}" style="min-height:32px;padding:2px 8px;font-size:13px;border:0;text-decoration:underline">Link kopieren</button><button class="alt" data-m="${esc(f.id)}" style="min-height:32px;padding:2px 8px;font-size:13px;border:0;text-decoration:underline">Melden</button></div></article>`).join(""):`<div><p>Keine Fläche passt zu diesen Filtern. Budget erhöhen oder Ort auf „Ganze Region“ stellen.</p><button class="co" type="button" onclick="document.getElementById('kS').click()">Suchauftrag hinterlassen: wir suchen für Sie</button></div>`;
+ <div class="price">${eur(f.preis)} <small>/ Monat</small></div>${(+f.laufzeit||1)>1?`<div class="tot">${eur(f.preis*f.laufzeit)} gesamt (${esc(f.laufzeit)} Mon.)</div>`:""}
+ <div class="kv"><span>Kontakte / Tag*</span><span>${num(f.kontakte)}</span><span>Preis je 1.000 Blicke</span><span>${de2(tkp(f))}</span><span>Format</span><span>${esc(f.format||"–")}</span><span>Mindestlaufzeit</span><span>${esc(f.laufzeit||1)} Mon.</span></div>
+ <div class="acts"><button type="button" data-r="${esc(f.id)}">Anfragen</button><button type="button" class="alt" data-c="${esc(f.id)}" aria-pressed="${sel.includes(f.id)}">${sel.includes(f.id)?"✓ Im Vergleich":"Vergleichen"}</button></div>
+ <div class="cf"><button type="button" data-l="${esc(sid(f.id))}">Link kopieren</button><button type="button" data-m="${esc(f.id)}">Melden</button></div></article>`).join(""):`<div style="grid-column:1/-1;max-width:46em"><p><b>Keine Fläche passt zu diesen Filtern${fl.length?" ("+esc(fl.join(" · "))+")":""}.</b> Filter lockern oder einen Suchauftrag hinterlassen: Wir suchen für Sie.</p><div class="bar"><button type="button" id="fR">Filter zurücksetzen</button><button class="co" type="button" id="fS">Suchauftrag hinterlassen</button></div></div>`;
+ if(!L.length){$("#fR").onclick=()=>{$("#qOrt").value="";$("#qTyp").value="";$("#qMax").value="";render()};$("#fS").onclick=()=>suche(true)}
  $("#wall").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>ask(b.dataset.r));
- $("#wall").querySelectorAll("[data-l]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(URL0+"#f-"+b.dataset.l);b.textContent="Kopiert";setTimeout(()=>b.textContent="Link kopieren",1600)}catch(e){b.textContent=URL0+"#f-"+b.dataset.l}});
+ // Kopieren klappt im Artifact-Rahmen nicht immer. Dann ein markiertes Feld statt der URL im Knopf.
+ $("#wall").querySelectorAll("[data-l]").forEach(b=>b.onclick=async()=>{const u=URL0+"#f-"+b.dataset.l;try{await navigator.clipboard.writeText(u);b.textContent="Kopiert";setTimeout(()=>b.textContent="Link kopieren",1600)}
+  catch(e){const c=b.closest(".card");let i=c.querySelector(".cpy");if(!i){i=document.createElement("input");i.className="cpy";i.readOnly=true;i.setAttribute("aria-label","Link zu dieser Fläche, markiert zum Kopieren");c.insertBefore(i,c.querySelector(".cf"))}i.value=u;i.focus();i.select()}});
  $("#wall").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>ask(b.dataset.m,true));
- $("#wall").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const id=b.dataset.c;sel=sel.includes(id)?sel.filter(x=>x!==id):[...sel.slice(-2),id];render();document.querySelector(`[data-c="${CSS.escape(id)}"]`)?.focus({preventScroll:true})});
- $("#sN").textContent=F.length;$("#sO").textContent=new Set(F.map(f=>f.ort)).size;$("#sP").textContent=F.length?Math.min(...F.map(f=>f.preis))+" €":"–";
+ $("#wall").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const id=b.dataset.c;
+  if(sel.includes(id))sel=sel.filter(x=>x!==id);
+  else if(sel.length>=3){$("#cbW").textContent="Höchstens drei Flächen im Vergleich. Entfernen Sie zuerst eine.";return}
+  else sel=[...sel,id];
+  $("#cbW").textContent="";render();document.querySelector(`[data-c="${CSS.escape(id)}"]`)?.focus({preventScroll:true})});
+ // Zähler nur aus echten Inseraten: Beispiele als Bestand auszugeben, wäre eine falsche Behauptung.
+ const filt=fl.length>0;
+ if(!usingDb){$("#sN").textContent="Beispiele";$("#sNl").textContent="zur Vorschau";$("#sOw").hidden=$("#sPw").hidden=true}
+ else{$("#sN").textContent=L.length;$("#sNl").textContent=filt?`Treffer von ${F.length} Flächen`:(L.length===1?"Fläche":"Flächen");$("#sOw").hidden=$("#sPw").hidden=false;
+  $("#sO").textContent=new Set(L.map(f=>f.ort)).size;$("#sP").textContent=L.length?Math.min(...L.map(f=>f.preis))+" €":"–"}
  $("#srcNote").textContent=(usingDb?"":"Beispielflächen zur Vorschau. ")+"* Kontakte pro Tag sind Angaben der Anbieter, keine gemessene Reichweite.";
  cmp();plan();hit();
 }
@@ -376,51 +440,95 @@ function render(){
 function hit(){const h=location.hash;if(!h.startsWith("#f-"))return;const c=document.getElementById(h.slice(1));if(!c)return;document.querySelectorAll(".card.hit").forEach(x=>x.classList.remove("hit"));c.classList.add("hit");c.scrollIntoView({block:"center"})}
 function cmp(){
  const C=sel.map(id=>F.find(f=>f.id===id)).filter(Boolean);
- if(!C.length){$("#cmp").innerHTML='<p class="note">Noch nichts ausgewählt.</p>';return}
- const minT=Math.min(...C.map(tkp)),maxK=Math.max(...C.map(f=>f.kontakte)),minP=Math.min(...C.map(f=>f.preis));
- const row=(l,fn,b)=>`<tr><th>${l}</th>${C.map(f=>`<td class="n${b&&b(f)?" best":""}">${fn(f)}</td>`).join("")}</tr>`;
- $("#cmp").innerHTML=`<table><thead><tr><th></th>${C.map(f=>`<th class="n">${esc(f.titel)}</th>`).join("")}</tr></thead><tbody>
- ${row("Art",f=>esc(TYP[f.art]))}${row("Ort",f=>esc(f.ort))}${row("Preis / Monat",f=>eur(f.preis),f=>f.preis===minP)}
- ${row("Kontakte / Tag",f=>num(f.kontakte),f=>f.kontakte===maxK)}${row("Kontakte / Monat",f=>num(f.kontakte*30))}
- ${row("Preis je 1.000 Kontakte",f=>tkp(f).toFixed(2).replace(".",",")+" €",f=>tkp(f)===minT)}${row("Mindestlaufzeit",f=>esc(f.laufzeit)+" Mon.")}
- ${row("Mindestumsatz",f=>eur(f.preis*(f.laufzeit||1)))}</tbody></table><p class="note">Gelb = bester Wert in der Zeile.</p>`;
+ // Abschnitt und Leiste nur, wenn etwas ausgewählt ist: ein leerer Vergleich ist nur Scrollweg.
+ $("#vergleich").hidden=!C.length;$("#cbar").hidden=!C.length;document.body.classList.toggle("hascmp",!!C.length);
+ if(!C.length){$("#cmp").innerHTML="";$("#cbW").textContent="";return}
+ $("#cbN").textContent=`${C.length} im Vergleich`;
+ const minT=Math.min(...C.map(tkp)),maxK=Math.max(...C.map(f=>f.kontakte)),minP=Math.min(...C.map(f=>f.preis)),minG=Math.min(...C.map(f=>f.preis*(f.laufzeit||1)));
+ const R=[["Art",f=>esc(TYP[f.art])],["Ort",f=>esc(f.ort)],["Preis / Monat",f=>eur(f.preis),f=>f.preis===minP],["Kontakte / Tag*",f=>num(f.kontakte),f=>f.kontakte===maxK],["Kontakte / Monat*",f=>num(f.kontakte*30)],
+  ["Preis je 1.000 Blicke",f=>de2(tkp(f)),f=>tkp(f)===minT],["Mindestlaufzeit",f=>esc(f.laufzeit||1)+" Mon."],["Mindestkosten gesamt",f=>eur(f.preis*(f.laufzeit||1)),f=>f.preis*(f.laufzeit||1)===minG]];
+ // "bester" zusätzlich zur Farbe, damit es auch ohne Farbsehen und im Dunkelmodus lesbar ist. Bei einer Fläche gibt es nichts zu küren.
+ const best=(r,f)=>C.length>1&&r[2]&&r[2](f),B=' <span class="bst">bester</span>';
+ $("#cmp").innerHTML=`<table class="cmpT"><thead><tr><th></th>${C.map(f=>`<th class="n" scope="col">${esc(f.titel)}</th>`).join("")}</tr></thead><tbody>
+ ${R.map(r=>`<tr><th scope="row">${r[0]}</th>${C.map(f=>`<td class="n${best(r,f)?" best":""}">${r[1](f)}${best(r,f)?B:""}</td>`).join("")}</tr>`).join("")}</tbody></table>
+ <div class="cmpC">${C.map(f=>`<article><h3>${esc(f.titel)}</h3><dl>${R.map(r=>`<dt>${r[0]}</dt><dd${best(r,f)?' class="best"':""}>${r[1](f)}${best(r,f)?B:""}</dd>`).join("")}</dl></article>`).join("")}</div>
+ <p class="note">Gelb mit „bester“ = bester Wert in der Zeile. * Angaben der Anbieter, geschätzt.</p>`;
 }
+const rund=n=>n>=10000?Math.round(n/1000)*1000:n>=1000?Math.round(n/100)*100:Math.round(n/10)*10;
 function plan(){
- const B=+$("#kB").value||0,z=$("#kZ").value,o=$("#kO").value;
- let pool=F.filter(f=>(!o||f.ort===o)&&(!z||ZIEL[z].includes(f.art))).sort((a,b)=>tkp(a)-tkp(b));
+ const B=+$("#kB").value||0,z=$("#kZ").value,o=$("#kO").value,lu=f=>/\(LU\)$/.test(f.ort);
+ // Luxemburg nur, wenn die Region ausdrücklich gewählt ist: anderes Recht, andere Genehmigungen.
+ let pool=F.filter(f=>(o?f.ort===o:!lu(f))&&(!z||ZIEL[z].includes(f.art))).sort((a,b)=>tkp(a)-tkp(b));
  let rest=B,pick=[];for(const f of pool){if(f.preis<=rest){pick.push(f);rest-=f.preis}}
- const K=pick.reduce((s,f)=>s+f.kontakte*30,0);
- $("#kR").textContent=num(K);
- $("#kT").textContent=pick.length?`${pick.length} Flächen für ${eur(B-rest)} im Monat, ${eur(rest)} übrig.`:"Mit diesem Budget passt noch keine Fläche. Budget erhöhen oder Ziel weiter fassen.";
- $("#kL").innerHTML=pick.map(f=>`<li><span>${esc(f.titel)} <span style="opacity:.7">· ${esc(f.ort)}</span></span><b style="white-space:nowrap">${eur(f.preis)}</b></li>`).join("");
+ const S=pick.reduce((s,f)=>s+f.kontakte*30,0),bind=pick.reduce((s,f)=>s+f.preis*(f.laufzeit||1),0),maxL=Math.max(1,...pick.map(f=>+f.laufzeit||1));
+ const luEx=!o&&F.some(f=>lu(f)&&(!z||ZIEL[z].includes(f.art)));
+ // "bis zu ~": Summe aus Schätzungen der Anbieter, keine gemessene Reichweite.
+ $("#kR").innerHTML=S?`<small style="font-size:.4em;font-stretch:85%;font-weight:800">bis zu ~</small>${num(rund(S))}`:"0";
+ $("#kT").textContent=(pick.length?`${pick.length} Flächen für ${eur(B-rest)} im Monat, ${eur(rest)} übrig.`:"Mit diesem Budget passt noch keine Fläche. Budget erhöhen oder Ziel weiter fassen.")+(luEx?" Ohne Luxemburg: dafür die Region ausdrücklich wählen.":"");
+ $("#kL").innerHTML=pick.map(f=>`<li><span>${esc(f.titel)} <span style="opacity:.7">· ${esc(f.ort)}</span>${(+f.laufzeit||1)>1?`<br><span style="opacity:.75;font-size:14px">Bindung ${esc(f.laufzeit)} Mon. = ${eur(f.preis*f.laufzeit)}</span>`:""}</span><b style="white-space:nowrap">${eur(f.preis)}</b></li>`).join("");
+ $("#kBd").textContent=pick.length?`Bindung gesamt: ${eur(bind)} über ${maxL} ${maxL===1?"Monat":"Monate"}`:"";
+}
+const PZ=id=>id==="paket"||id==="suche";
+// Melden braucht einen Grund, aber keinen Namen: Hürde niedrig, damit Hinweise ankommen (Meldeverfahren nach DSA).
+function mode(melden){
+ $("#rMl").textContent=melden?"Grund der Meldung *":"Was wollen Sie bewerben?";$("#rM").required=!!melden;
+ $("#rNl").textContent=melden?"Name / Firma (freiwillig)":"Name / Firma *";$("#rN").required=!melden;
+ $("#rEl").textContent=melden?"E-Mail oder Telefon (freiwillig, für Rückfragen)":"E-Mail oder Telefon *";$("#rE").required=!melden;
+ $("#rGo").textContent=melden?"Meldung senden":"Unverbindlich anfragen";
 }
 function ask(id,melden){
- curr=F.find(f=>f.id===id);if(!curr)return;$("#rOk").innerHTML="";
+ curr=F.find(f=>f.id===id);if(!curr)return;$("#rOk").innerHTML="";$("#rf").classList.remove("sent");$("#rGo").disabled=false;
  $("#dT").textContent=melden?"Inserat melden":"Anfrage: "+curr.titel;
  $("#dS").textContent=melden?"Warum ist dieses Inserat problematisch? Wir prüfen jede Meldung.":`${TYP[curr.art]} in ${curr.ort} · ${eur(curr.preis)} pro Monat`;
- $("#rf").dataset.mode=melden?"melden":"anfrage";
+ $("#rf").dataset.mode=melden?"melden":"anfrage";mode(melden);
  ["rV","rD"].forEach(i=>{$("#"+i).required=!melden;$("#"+i).parentElement.style.display=melden?"none":""});$("#rBx").required=!melden;$("#rB").style.display=melden?"none":"";$("#rC").style.display=id==="suche"?"":"none";$("#rCx").checked=false;
  const d=new Date();$("#rV").value=`${d.getFullYear()}-${String(d.getMonth()+2>12?1:d.getMonth()+2).padStart(2,"0")}`;if(d.getMonth()===11)$("#rV").value=`${d.getFullYear()+1}-01`;
- $("#rD").value=Math.max(3,curr.laufzeit||1);$("#rM").placeholder=melden?"Grund der Meldung":"z. B. Eröffnung meines Friseursalons";
- sum();$("#dlg").showModal();
+ // Mindestlaufzeit als Untergrenze im Feld, nicht erst als Überraschung in der Summe.
+ const lz=PZ(id)?1:(+curr.laufzeit||1);$("#rD").min=lz;$("#rDh").textContent=lz>1?`mindestens ${lz} Monate`:"";
+ $("#rD").value=Math.max(3,lz);$("#rM").placeholder=melden?"Was stimmt nicht? z. B. verbotener Inhalt, falsche Angaben":"z. B. Eröffnung meines Friseursalons";
+ chk($("#rE"));sum();$("#dlg").showModal();
 }
-function sum(){if(!curr||$("#rf").dataset.mode==="melden"){$("#rSum").textContent="";return}const m=Math.max(+$("#rD").value||1,curr.laufzeit||1);$("#rSum").textContent=`Voraussichtlich ${eur(curr.preis*m)} für ${m} Monate, direkt an den Anbieter. Der Vertrag kommt direkt mit dem Anbieter zustande, Flächenwerk vermittelt nur. Die Anfrage ist kostenlos und unverbindlich.`}
-function pseudo(id,titel,info,text){const b=+$("#kB").value||0;F.push({id,titel,art:"",ort:$("#kO").value||$("#qOrt").value||"Ganze Region",preis:b,kontakte:1,laufzeit:3,ziel:$("#kZ").selectedOptions[0].text});ask(id);curr=F.find(f=>f.id===id);F=F.filter(f=>f.id!==id);$("#dT").textContent=titel;$("#dS").textContent=info(b);$("#rSum").textContent=text}
-$("#kP").onclick=()=>pseudo("paket","Kampagnenpaket nach Wunsch",b=>`Budget ${eur(b)} pro Monat · Ziel: ${$("#kZ").selectedOptions[0].text}`,"Sie erhalten ein Festpreis-Angebot für Flächen, Druck und Montage. Kostenlos und unverbindlich.");
-$("#kS").onclick=()=>pseudo("suche","Suchauftrag: wir suchen für Sie",b=>`Region: ${$("#kO").value||$("#qOrt").value||"ganze Region"} · bis ${eur(b)} pro Monat · Ziel: ${$("#kZ").selectedOptions[0].text}. Budget und Region oben im Planer einstellen.`,"Sobald eine passende Fläche frei wird oder wir eine finden, melden wir uns. Kostenlos und unverbindlich. Anbietern zeigen wir nur Ort und Zahl der Suchaufträge, nie Ihren Namen.");
+// Paket und Suchauftrag haben ihren eigenen Text (aus pseudo()); den überschreibt die Monatsrechnung nicht.
+function sum(){if(!curr||$("#rf").dataset.mode==="melden"){$("#rSum").textContent="";return}if(PZ(curr.id))return;const m=Math.max(+$("#rD").value||1,curr.laufzeit||1);$("#rSum").textContent=`Voraussichtlich ${eur(curr.preis*m)} für ${m} Monate, direkt an den Anbieter. Der Vertrag kommt direkt mit dem Anbieter zustande, Flächenwerk vermittelt nur. Die Anfrage ist kostenlos und unverbindlich.`}
+function pseudo(id,titel,info,text,ov){const b=ov&&ov.budget!=null?ov.budget:(+$("#kB").value||0),ort=(ov&&ov.ort)||$("#kO").value||$("#qOrt").value||"Ganze Region";
+ F.push({id,titel,art:"",ort,preis:b,kontakte:1,laufzeit:3,ziel:$("#kZ").selectedOptions[0].text});ask(id);curr=F.find(f=>f.id===id);F=F.filter(f=>f.id!==id);$("#dT").textContent=titel;$("#dS").textContent=info(b,ort);$("#rSum").textContent=text}
+$("#kP").onclick=()=>pseudo("paket","Kampagnenpaket nach Wunsch",b=>`Budget ${eur(b)} pro Monat · Ziel: ${$("#kZ").selectedOptions[0].text}`,"Beim Paket ist Flächenwerk Ihr Vertragspartner: ein Angebot, eine Rechnung. Sie erhalten ein Festpreis-Angebot für Flächen, Druck und Montage. Kostenlos und unverbindlich.");
+// Suchauftrag aus dem Leerzustand der Wand übernimmt Ort und Budget der Filter, aus dem Planer dessen Werte.
+const suche=wall=>pseudo("suche","Suchauftrag: wir suchen für Sie",(b,ort)=>`Region: ${ort} · bis ${eur(b)} pro Monat · Ziel: ${$("#kZ").selectedOptions[0].text}. ${wall?"Übernommen aus Ihren Filtern.":"Budget und Region oben im Planer einstellen."}`,"Sobald eine passende Fläche frei wird oder wir eine finden, melden wir uns. Kostenlos und unverbindlich. Anbietern zeigen wir nur Ort und Zahl der Suchaufträge, nie Ihren Namen.",
+ wall?{ort:$("#qOrt").value||"Ganze Region",budget:+$("#qMax").value||(+$("#kB").value||0)}:null);
+$("#kS").onclick=()=>suche(false);$("#hP").onclick=()=>$("#kP").click();
 $("#rD").oninput=sum;$("#rX").onclick=()=>$("#dlg").close();
+// Grobe Prüfung, kein Formalismus: Hauptsache, man kann zurückschreiben oder anrufen.
+const kOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||v.replace(/\D/g,"").length>=6;
+function chk(el){const v=el.value.trim();el.setCustomValidity(!v||kOk(v)?"":"Bitte eine E-Mail-Adresse (mit @ und Punkt) oder eine Telefonnummer mit mindestens 6 Ziffern angeben.")}
+["rE","aE"].forEach(i=>{$("#"+i).addEventListener("input",e=>chk(e.target));$("#"+i).addEventListener("change",e=>{chk(e.target);if(!e.target.validity.valid)e.target.reportValidity()})});
+const NEXT={anfrage:["Wir geben Ihre Anfrage an den Anbieter weiter und klären, ob die Fläche im gewünschten Zeitraum frei ist.","Sie hören innerhalb von zwei Werktagen von uns.","Erst wenn Sie zusagen, schließen Sie den Vertrag direkt mit dem Anbieter. Bis dahin ist alles unverbindlich."],
+ paket:["Wir stellen passende Flächen zusammen und klären Druck und Montage.","Sie hören innerhalb von zwei Werktagen von uns, mit einem Festpreis-Angebot oder Rückfragen.","Gebucht wird erst, wenn Sie zusagen."],
+ suche:["Wir merken Ihren Suchauftrag vor.","Sobald eine passende Fläche frei wird oder wir eine finden, melden wir uns.","Anbieter sehen nur Ort und Zahl der Suchaufträge, nie Ihren Namen."],
+ melden:["Wir prüfen das Inserat.","Verstößt es gegen Recht oder unsere Regeln, nehmen wir es offline.","Haben Sie einen Kontakt angegeben, sagen wir Ihnen, wie wir entschieden haben."]};
+// Nach dem Absenden bleibt der Dialog offen: Wer gerade eine Anfrage geschickt hat, will wissen, wie es weitergeht.
+function sent(html){$("#rf").classList.add("sent");$("#rOk").innerHTML=html+'<div class="bar" style="margin-top:12px"><button type="button" class="co" id="rClose">Schließen</button></div>';$("#rClose").onclick=()=>$("#dlg").close();$("#rClose").focus()}
 $("#rf").onsubmit=async e=>{e.preventDefault();
- const pz=curr.id==="paket"||curr.id==="suche";const doc=JSON.parse(JSON.stringify({typ:pz?curr.id:$("#rf").dataset.mode,budget:pz?curr.preis:undefined,ort:curr.ort,ziel:pz?curr.ziel:undefined,anzeigen:curr.id==="suche"?$("#rCx").checked:undefined,flaeche:curr.id,titel:curr.titel,start:$("#rV").value,monate:+$("#rD").value,name:$("#rN").value.trim(),kontakt:$("#rE").value.trim(),text:$("#rM").value.trim(),status:"neu",erstellt:new Date().toISOString()}));
- if(!db){$("#rOk").innerHTML='<div class="ok">In dieser Vorschau wird nichts gespeichert. Im Live-Betrieb geht die Anfrage jetzt an den Anbieter.</div>';return}
- try{await push("anfragen",doc);$("#rOk").innerHTML='<div class="ok">Danke! Ihre Anfrage ist eingegangen. Sie hören innerhalb von zwei Werktagen von uns.</div>';$("#rGo").disabled=true;setTimeout(()=>{$("#dlg").close();$("#rGo").disabled=false},2500)}
- catch(err){$("#rOk").innerHTML='<div class="ok" style="background:#fde2e2;color:#600">Senden ging nicht. Sie haben für diese Seite vermutlich nur Leserechte.</div>'}
+ const pz=PZ(curr.id),mel=$("#rf").dataset.mode==="melden",typ=pz?curr.id:$("#rf").dataset.mode;
+ const doc=JSON.parse(JSON.stringify({typ,budget:pz?curr.preis:undefined,ort:curr.ort,ziel:pz?curr.ziel:undefined,anzeigen:curr.id==="suche"?$("#rCx").checked:undefined,flaeche:curr.id,titel:curr.titel,start:$("#rV").value,monate:+$("#rD").value,name:$("#rN").value.trim(),kontakt:$("#rE").value.trim(),text:$("#rM").value.trim(),status:"neu",erstellt:new Date().toISOString()}));
+ const subj="Flächenwerk: "+(mel?"Meldung zu "+curr.titel:"Anfrage zu "+curr.titel);
+ const body=lines({"Art":{anfrage:"Anfrage",melden:"Meldung",paket:"Kampagnenpaket",suche:"Suchauftrag"}[typ],"Fläche":pz?"":curr.titel+(curr.id&&!pz?" (Nr. "+sid(curr.id)+")":""),"Ort":curr.ort,"Budget pro Monat":pz?eur(curr.preis):"","Ziel":pz?curr.ziel:"","Start ab":mel?"":doc.start,"Monate":mel?"":doc.monate,"Name / Firma":doc.name,"Kontakt":doc.kontakt,[mel?"Grund":"Was beworben wird"]:doc.text,"Anonym zählen":curr.id==="suche"?($("#rCx").checked?"ja":"nein"):""});
+ const viaMail=()=>{const el=document.createElement("div");if(direkt(el,subj,body))sent(el.innerHTML);else $("#rOk").innerHTML=el.innerHTML};
+ if(!db){viaMail();return}
+ $("#rGo").disabled=true;
+ try{await push("anfragen",doc);sent(`<div class="ok"><b>${mel?"Danke für Ihre Meldung.":"Danke! Ihre Anfrage ist eingegangen."}</b><h4>Was jetzt passiert</h4><ol>${NEXT[typ].map(x=>`<li>${x}</li>`).join("")}</ol></div>`)}
+ catch(err){$("#rGo").disabled=false;viaMail()}
 };
+// Genehmigungs-Häkchen nur, wo eine Genehmigung in Frage kommt: Ein Schaufenster braucht keine, das Häkchen verunsicherte nur.
+function gen(){const on=["wand","bauzaun"].includes($("#aA").value)||[...$("#aG").querySelectorAll("input:checked")].some(i=>i.value!=="miete");$("#aGen").hidden=!on;$("#aGenX").required=on;if(!on)$("#aGenX").checked=false}
+$("#aA").addEventListener("input",gen);$("#aG").addEventListener("change",gen);gen();
 $("#af").onsubmit=async e=>{e.preventDefault();
  const v=i=>$("#"+i).value.trim();
- const doc={titel:v("aT"),art:v("aA"),ort:v("aO"),lage:v("aL"),preis:+v("aP"),kontakte:+v("aK"),format:v("aM"),laufzeit:+v("aD")||1,hinweise:[...$("#aG").selectedOptions].map(o=>o.value),beschreibung:v("aB"),anbieter:v("aN"),kontakt:v("aE"),status:"pruefung",erstellt:new Date().toISOString()};
- if(!db){$("#aMsg").textContent="Vorschau: nichts gespeichert.";return}
- try{await push("einreichungen",doc);$("#af").reset();$("#aMsg").textContent="Danke! Ihr Inserat wird geprüft und erscheint in der Regel innerhalb von 24 Stunden."}
- catch(err){$("#aMsg").textContent="Speichern ging nicht. Sie haben für diese Seite vermutlich nur Leserechte."}
+ const doc={titel:v("aT"),art:v("aA"),ort:v("aO"),lage:v("aL"),preis:+v("aP"),kontakte:+v("aK"),format:v("aM"),laufzeit:+v("aD")||1,hinweise:[...$("#aG").querySelectorAll("input:checked")].map(i=>i.value),beschreibung:v("aB"),foto:$("#aFo").checked,anbieter:v("aN"),kontakt:v("aE"),status:"pruefung",erstellt:new Date().toISOString()};
+ const body=lines({"Titel":doc.titel,"Art":TYP[doc.art],"Ort":doc.ort,"Lage":doc.lage,"Preis pro Monat":eur(doc.preis),"Kontakte pro Tag (Schätzung)":num(doc.kontakte),"Format":doc.format,"Mindestlaufzeit (Monate)":doc.laufzeit,"Trifft zu":doc.hinweise.join(", "),"Beschreibung":doc.beschreibung,"Foto erlaubt":doc.foto?"ja":"nein","Anbieter":doc.anbieter,"Kontakt":doc.kontakt,"Bestätigt":"Vermietrecht, Genehmigungen (falls nötig), Unternehmer, Nutzungsbedingungen"});
+ if(!db){direkt($("#aMsg"),"Flächenwerk: Neues Inserat",body);return}
+ try{await push("einreichungen",doc);$("#af").reset();gen();$("#aMsg").innerHTML='<div class="ok">Danke! Ihr Inserat wird geprüft und erscheint in der Regel innerhalb von 24 Stunden.</div>'}
+ catch(err){direkt($("#aMsg"),"Flächenwerk: Neues Inserat",body)}
 };
 // Richtwerte: Preis je 1.000 Kontakte (von, bis) und Untergrenze je Art. Abgeleitet aus Marktpreisen
 // (Bandenpreise Amateurvereine, Fahrzeugwerbung, Plakat/City-Light), siehe KONZEPT.md. Keine Zusage.
@@ -430,14 +538,17 @@ function wert(){const a=$("#wA").value,k=+$("#wK").value||0,[lo,hi,fl]=RW[a]||[.
  const L=Math.max(fl,Math.round(m*lo*f/5)*5),H=Math.max(L+10,Math.round(m*hi*f/5)*5);wMid=Math.round((L+H)/2/5)*5;
  $("#wR").textContent=k?`${L}–${H} €`:"–";$("#wT").textContent=k?`Unverbindliche Schätzung aus Art, Kontakten und Lage, abgeleitet aus üblichen Marktpreisen für ${TYP[a]}. Keine Zusage eines Erlöses. Den Preis legen Sie selbst fest.`:""}
 ["wA","wO","wK"].forEach(i=>$("#"+i).addEventListener("input",wert));wert();
-$("#wGo").onclick=()=>{$("#aA").value=$("#wA").value;$("#aO").value=$("#wO").value;$("#aK").value=$("#wK").value;$("#aP").value=wMid;$("#aT").focus()};
+$("#wGo").onclick=()=>{$("#aA").value=$("#wA").value;$("#aO").value=$("#wO").value;$("#aK").value=$("#wK").value;$("#aP").value=wMid;gen();$("#aT").focus()};
 $("#tf").onsubmit=async e=>{e.preventDefault();const doc={typ:"tipp",titel:"Flächen-Tipp: "+(TYP[$("#tA").value]||"Fläche")+" in "+$("#tO").value,ort:$("#tO").value,text:$("#tB").value.trim(),name:"",kontakt:$("#tK").value.trim(),status:"neu",erstellt:new Date().toISOString()};
- if(!db){$("#tMsg").textContent="Vorschau: nichts gespeichert.";return}
- try{await push("anfragen",doc);$("#tf").reset();$("#tMsg").textContent="Danke! Wir schauen uns die Fläche an."}catch(err){$("#tMsg").textContent="Senden ging nicht. Sie haben für diese Seite vermutlich nur Leserechte."}};
+ const body=lines({"Ort":doc.ort,"Art":TYP[$("#tA").value]||"weiß nicht","Wo genau":doc.text,"Kontakt":doc.kontakt});
+ if(!db){direkt($("#tMsg"),"Flächenwerk: Flächen-Tipp",body);return}
+ try{await push("anfragen",doc);$("#tf").reset();$("#tMsg").innerHTML='<div class="ok">Danke! Wir schauen uns die Fläche an.</div>'}catch(err){direkt($("#tMsg"),"Flächenwerk: Flächen-Tipp",body)}};
 ["qOrt","qTyp","qMax","sort"].forEach(i=>$("#"+i).addEventListener("input",render));
 ["kB","kZ","kO"].forEach(i=>$("#"+i).addEventListener("input",plan));
 $("#sf").onsubmit=e=>e.preventDefault();
-render();
+$("#cbGo").onclick=()=>{const v=$("#vergleich");v.scrollIntoView();const h=v.querySelector("h2");h.tabIndex=-1;h.focus({preventScroll:true})};
+$("#cbX").onclick=()=>{sel=[];render()};
+drawKontakt();render();
 
 // Jeder Besucher schreibt nur in sein eigenes Dokument (einreichungen/<id>, anfragen/<id>):
 // So sieht kein Besucher die Kontaktdaten anderer, nur der Betreiber liest alle.
@@ -480,15 +591,19 @@ function drawL(){
  if(!db||!user){db=null;return}
  const owner=(await user.isOwner().catch(()=>false))??false;
  const t=setTimeout(()=>{},10000);
- db.collection("flaechen").onSnapshot(s=>{clearTimeout(t);const rows=s.docs.map(d=>({id:d.id,...d.data()})).filter(f=>f.status!=="pausiert"&&TYP[f.art]&&ORTE[f.ort]&&f.preis>0&&f.kontakte>0);
-  usingDb=rows.length>0;F=usingDb?rows:DEMO;sel=sel.filter(id=>F.some(f=>f.id===id));render()},()=>clearTimeout(t));
+ db.collection("flaechen").onSnapshot(s=>{clearTimeout(t);const rows=s.docs.map(d=>({id:d.id,...d.data()})).filter(ok1);
+  // Reihenfolge: db (aktuell) vor SEED (Stand der Veröffentlichung) vor Beispielen.
+  F=rows.length?rows:SEEDF.length?SEEDF:DEMO;usingDb=F!==DEMO;sel=sel.filter(id=>F.some(f=>f.id===id));render()},()=>clearTimeout(t));
  // Nachfrage: echte offene Suchaufträge je Ort. Schreibt nur die Verwaltung, aus den Anfragen gezählt.
  db.doc("nachfrage/stand").onSnapshot(g=>{const d=g&&(typeof g.data==="function"?g.data():g);const o=(d&&d.orte)||{},n=Object.values(o).reduce((a,b)=>a+(+b||0),0);
   $("#nach").textContent=n?`Stand ${d.aktualisiert?new Date(d.aktualisiert).toLocaleDateString("de-DE"):""}: ${n} offene ${n===1?"Suchauftrag":"Suchaufträge"} von Firmen: ${Object.entries(o).filter(x=>x[1]>0).map(([k,v])=>k+" ("+v+")").join(", ")}. Haben Sie dort eine Fläche?`:""},()=>{});
+ // Kontakt: info/kontakt (öffentlich lesbar, nur Besitzer schreibt) überschreibt den SEED, sobald er da ist.
+ let kFilled=false;
+ db.doc("info/kontakt").onSnapshot(g=>{const d=g&&(typeof g.data==="function"?g.data():g);if(d&&typeof d==="object"&&d.name){KON=d;drawKontakt()}if(owner&&!kFilled){kFilled=true;fillK()}},()=>{if(owner&&!kFilled){kFilled=true;fillK()}});
  // Verwaltung: nur für den Betreiber.
  if(!owner)return;document.body.classList.add("owner");
  let E=[],A=[];
- const drawE=()=>{$("#vE").innerHTML=table(E,[["Titel",r=>r.titel],["Art",r=>TYP[r.art]||r.art],["Ort",r=>r.ort],["€/Mon.",r=>r.preis],["Kontakte",r=>r.kontakte],["Hinweise",r=>(r.hinweise||[]).join(", ")],["Anbieter",r=>r.anbieter+" · "+r.kontakt]],r=>`<button data-ok="${esc(r.id)}">Freischalten</button> <button class="alt" data-no="${esc(r.id)}">Ablehnen</button>`);
+ const drawE=()=>{$("#vE").innerHTML=table(E,[["Titel",r=>r.titel],["Art",r=>TYP[r.art]||r.art],["Ort",r=>r.ort],["€/Mon.",r=>r.preis],["Kontakte",r=>r.kontakte],["Hinweise",r=>(r.hinweise||[]).join(", ")+(r.foto?" · Foto erlaubt":"")],["Anbieter",r=>r.anbieter+" · "+r.kontakt]],r=>`<button data-ok="${esc(r.id)}">Freischalten</button> <button class="alt" data-no="${esc(r.id)}">Ablehnen</button>`);
   $("#vE").querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const r=E.find(x=>x.id===b.dataset.ok);b.disabled=true;const {id,status,kontakt,...pub}=r;
    await db.collection("flaechen").doc(id).set({...pub,status:"aktiv",freigegeben:new Date().toISOString()});await markDone(id)});
   $("#vE").querySelectorAll("[data-no]").forEach(b=>b.onclick=()=>markDone(b.dataset.no))};
@@ -503,7 +618,18 @@ function drawL(){
  db.collection("einreichungen").onSnapshot(s=>{sE=s;redraw()},()=>{$("#vE").textContent="Kein Zugriff."});
  db.collection("anfragen").onSnapshot(s=>{sA=s;redraw()},()=>{$("#vA").textContent="Kein Zugriff."});
 })();
-const nav=()=>{const h=location.hash||"#suchen";document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")===h));hit()};addEventListener("hashchange",nav);nav();
+// Formular "Kontakt und Impressum": schreibt info/kontakt mit genau diesen Feldern. Persönliches steht nie im Code.
+const KF={cN:"name",cT:"telefon",cW:"whatsapp",cE:"email",cA:"adresse",cU:"ustid"};
+function fillK(){for(const[i,k] of Object.entries(KF))$("#"+i).value=KON[k]||"";$("#cDet").open=!KON.name}
+$("#kof").onsubmit=async e=>{e.preventDefault();if(!db)return;const d={};for(const[i,k] of Object.entries(KF))d[k]=$("#"+i).value.trim();d.whatsapp=d.whatsapp.replace(/\D/g,"");d.geaendert=new Date().toISOString();
+ try{await db.doc("info/kontakt").set(d);KON=d;drawKontakt();$("#cMsg").innerHTML='<div class="ok">Gespeichert. Fuß, Kopfband und Dialog zeigen jetzt diese Angaben.</div>'}
+ catch(err){$("#cMsg").innerHTML='<div class="err" role="alert">Speichern hat nicht geklappt. Eingaben sind noch da. Bitte die Datenbank-Regel für info prüfen und erneut speichern.</div>'}};
+// Aktiver Menüpunkt folgt dem Abschnitt, der gerade auf Höhe der oberen Bildschirmhälfte liegt (dünne Linie bei 40 %).
+const NAVSEC={suchen:"#suchen",wand:"#suchen",vergleich:"#suchen",kampagne:"#kampagne",inserieren:"#inserieren",verwaltung:"#verwaltung"};
+const navOn=h=>document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")===h));
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)navOn(NAVSEC[e.target.id])},{rootMargin:"-40% 0px -59% 0px"});
+ Object.keys(NAVSEC).forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)})}
+addEventListener("hashchange",hit);
 }
 </script>
 </body>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impressum, Datenschutz, Nutzungsbedingungen – Flächenwerk Trier</title>
+<!-- Platzhalter für die Kontaktdaten des Betreibers. Bleibt im Repo leer; das Veröffentlichungsskript
+     füllt ihn beim Veröffentlichen, damit auch Besucher ohne claude.ai-Anmeldung das Impressum sehen. -->
+<script id="seed" type="application/json">{}</script>
+<style>
+/* Schrift liegt neben der Seite: Es wird kein fremder Server angefragt (siehe Datenschutz, Abschnitt 2). */
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f0ea);--mut:light-dark(#5b5b5b,#a9a59c);
+--or:#ff5a1f;--co:light-dark(#2140e8,#7d92ff);--line:light-dark(#e3e0d8,#333);--soft:light-dark(#f4f2ed,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+::selection{background:#ffe600;color:#141414}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+nav{position:sticky;top:0;z-index:20;background:#141414;color:#f2f0ea}
+nav .in{display:flex;gap:6px;align-items:center;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;flex-wrap:wrap}
+nav b{font-stretch:70%;font-weight:900;font-size:22px;margin-right:auto;letter-spacing:.5px}nav b i{color:var(--or);font-style:normal}
+nav a{color:inherit;text-decoration:underline 3px transparent;text-underline-offset:7px;padding:10px 12px;border-radius:6px;font-weight:600;white-space:nowrap;transition:text-decoration-color 150ms ease}
+nav a:hover,nav a.on{text-decoration-color:var(--or)}
+.hero{background:var(--or);color:#141414;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.hero .in,main{max-width:780px;margin:0 auto}
+main{padding:8px max(5vw,16px) 64px}
+h1,h2,h3{font-stretch:75%;font-weight:850;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-top:64px;padding-top:20px;border-top:6px solid var(--ink)}
+h3{font-size:21px;font-stretch:85%;margin-top:32px}
+h4{font-size:17px;margin:20px 0 4px}
+p,li{max-width:68ch}
+ul,ol{padding-left:1.3em}li{margin:.25em 0}
+a{color:var(--co);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:8px;font-weight:800;text-decoration:none;background:#141414;color:#fff;box-shadow:0 5px 0 #0006;margin-top:14px}
+.box{background:var(--soft);border-left:6px solid var(--or);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0}
+.box p{margin:.3em 0}
+.kat{border:1.5px solid var(--line);border-radius:10px;padding:4px 18px 10px;margin:16px 0}
+.kat dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:4px 16px;margin:8px 0}
+.kat dt{font-weight:700}.kat dd{margin:0}
+@media(max-width:560px){.kat dl{grid-template-columns:1fr}.kat dd{margin-bottom:8px}}
+.addr{white-space:pre-line}
+.leer{background:#ffe600;color:#141414;padding:0 4px;border-radius:3px;font-weight:700}
+.note{color:var(--mut);font-size:15px}
+footer{border-top:1.5px solid var(--line);padding:24px max(5vw,16px);color:var(--mut);font-size:15px}
+footer .in{max-width:780px;margin:0 auto}
+@media print{nav,.back{display:none}.hero{background:none;padding:0}h2{break-before:page}}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>Flächen<i>werk</i></b>
+ <a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#nutzungsbedingungen">Nutzungsbedingungen</a><a href="index.html">Zur Plattform</a>
+</div></nav>
+
+<header class="hero"><div class="in">
+ <h1>Impressum, Datenschutz und Nutzungsbedingungen</h1>
+ <p>Flächenwerk ist ein Marktplatz für Werbeflächen in Trier und Umgebung. Er richtet sich nur an Unternehmen, Vereine, Selbstständige und öffentliche Stellen.</p>
+ <a class="back" href="index.html">← Zurück zur Plattform</a>
+</div></header>
+
+<main>
+
+<!-- ============================ IMPRESSUM ============================ -->
+<section id="impressum">
+<h2>Impressum</h2>
+<h3>Angaben nach § 5 Digitale-Dienste-Gesetz (DDG)</h3>
+<p>Flächenwerk<br>
+Inhaber: <span data-k="name"></span><br>
+<span class="addr" data-k="adresse"></span></p>
+
+<h3>Kontakt</h3>
+<p>Telefon: <span data-k="telefon"></span><br>
+E-Mail: <span data-k="email"></span>
+<span data-opt="whatsapp"><br>WhatsApp: <span data-k="whatsapp"></span></span></p>
+
+<p data-opt="ustid">Umsatzsteuer-Identifikationsnummer nach § 27a Umsatzsteuergesetz: <span data-k="ustid"></span></p>
+
+<h3>Kontaktstelle nach Art. 11 und 12 Digital Services Act</h3>
+<p>Behörden, die EU-Kommission, das Gremium für digitale Dienste und Nutzer erreichen uns direkt und elektronisch unter der E-Mail-Adresse <span data-k="email"></span>. Wir kommunizieren auf Deutsch und Englisch.</p>
+
+<h3>Streitbeilegung</h3>
+<p>Flächenwerk richtet sich ausschließlich an Unternehmer. Wir nehmen nicht an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil.</p>
+</section>
+
+<!-- ============================ DATENSCHUTZ ============================ -->
+<section id="datenschutz">
+<h2>Datenschutzerklärung</h2>
+<p>Hier steht, welche personenbezogenen Daten wir verarbeiten, wozu, auf welcher Rechtsgrundlage, wie lange und wer sie bekommt. Rechtsgrundlage ist die Datenschutz-Grundverordnung (DSGVO).</p>
+
+<h3>1. Verantwortlicher</h3>
+<p>Flächenwerk, Inhaber: <span data-k="name"></span><br>
+<span class="addr" data-k="adresse"></span><br>
+E-Mail: <span data-k="email"></span> · Telefon: <span data-k="telefon"></span></p>
+<p>Wir sind nicht verpflichtet, einen Datenschutzbeauftragten zu benennen. Fragen zum Datenschutz richten Sie an die E-Mail-Adresse oben.</p>
+
+<h3>2. Das Wichtigste in Kürze</h3>
+<div class="box">
+<p><strong>Kein Tracking, keine Analyse, keine Werbe-Cookies.</strong> Wir selbst setzen keine Cookies und messen nicht, wer die Seite besucht.</p>
+<p><strong>Keine fremden Dienste.</strong> Die Seite lädt keine externen Schriften, Karten, Videos, Skripte oder Werbenetzwerke. Die Schrift liegt auf demselben Server wie die Seite. Einzige Ausnahme ist das Hosting durch Anthropic (Abschnitt 3).</p>
+<p><strong>Kein Verkauf von Daten.</strong> Wir geben Daten nur weiter, wenn das für Ihre Anfrage nötig ist, und sagen hier, an wen.</p>
+</div>
+
+<h3>3. Hosting und Datenbank: Anthropic (claude.ai)</h3>
+<p>Flächenwerk läuft als Anwendung (Artifact) auf claude.ai. Den Server, die Auslieferung der Seite und die Datenbank stellt Anthropic.</p>
+<div class="kat"><dl>
+ <dt>Daten</dt><dd>Beim Aufruf: technische Zugriffsdaten wie IP-Adresse, Zeitpunkt, Browser und Gerät. Wenn Sie bei claude.ai angemeldet sind: eine Kennung Ihres Claude-Kontos. Außerdem alles, was Sie in Formulare der Plattform eingeben (Abschnitt 4).</dd>
+ <dt>Zweck</dt><dd>Auslieferung der Seite, Speicherung der Eingaben, Sicherheit des Betriebs. Die Kontokennung nutzt die Plattform, damit jeder Besucher nur seine eigenen Eingaben speichern kann und nur der Betreiber alle Eingaben sieht.</dd>
+ <dt>Rechtsgrundlage</dt><dd>Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist ein sicherer und günstiger Betrieb ohne eigenen Server. Soweit Eingaben für eine Anfrage oder ein Inserat nötig sind, zusätzlich Art. 6 Abs. 1 lit. b DSGVO.</dd>
+ <dt>Rolle von Anthropic</dt><dd>Die Inhalte der Datenbank speichert Anthropic als Dienstleister für uns. Zugriffsdaten und Daten Ihres Claude-Kontos verarbeitet Anthropic außerdem in eigener Verantwortung, nach der <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Datenschutzerklärung von Anthropic</a>. Für Nutzer im Europäischen Wirtschaftsraum ist dort Anthropic Ireland, Limited, Dublin, Irland, Verantwortlicher.</dd>
+ <dt>Drittland</dt><dd>Anthropic hat seinen Hauptsitz in den USA (Anthropic, PBC). Eine Übermittlung in die USA ist möglich. Für Unternehmen, die nach dem EU-US Data Privacy Framework zertifiziert sind, besteht ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Ob Anthropic zertifiziert ist, können Sie unter <a href="https://www.dataprivacyframework.gov/list" rel="noopener">dataprivacyframework.gov</a> prüfen. Nach den uns vorliegenden Angaben stützt Anthropic Übermittlungen auf Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO). Ein Restrisiko, dass US-Behörden auf Daten zugreifen, lässt sich nicht ausschließen.</dd>
+ <dt>Cookies von claude.ai</dt><dd>Für Anmeldung und Betrieb von claude.ai setzt Anthropic eigene Cookies oder ähnliche Techniken. Darauf haben wir keinen Einfluss; Einzelheiten stehen in den Richtlinien von Anthropic.</dd>
+ <dt>Speicherdauer</dt><dd>Zugriffsdaten nach den Fristen von Anthropic. Eingaben wie in Abschnitt 4 beschrieben.</dd>
+</dl></div>
+
+<h3>4. Welche Daten wir wofür verarbeiten</h3>
+
+<div class="kat"><h4>4.1 Inserate von Anbietern</h4><dl>
+ <dt>Daten</dt><dd>Name oder Firma, Kontakt (E-Mail oder Telefon), Angaben zur Fläche (Titel, Art, Ort, Lage, Preis, Kontakte pro Tag, Format, Laufzeit, Beschreibung, Hinweise zu Berechtigung und Genehmigung).</dd>
+ <dt>Zweck</dt><dd>Prüfung und Veröffentlichung des Inserats, Weiterleitung von Anfragen, Rückfragen, später Abrechnung einer Provision.</dd>
+ <dt>Rechtsgrundlage</dt><dd>Art. 6 Abs. 1 lit. b DSGVO (Nutzungsvertrag mit Flächenwerk).</dd>
+ <dt>Öffentlich</dt><dd>Veröffentlicht werden nur die Angaben zur Fläche. Name und Kontakt des Anbieters veröffentlichen wir nicht; Werbekunden erhalten sie erst, wenn der Anbieter auf eine Anfrage antwortet oder wir die Anfrage weiterleiten.</dd>
+ <dt>Speicherdauer</dt><dd>Solange das Inserat besteht. Nach Löschung oder Ablehnung 6 Monate, um Rückfragen und Einsprüche zu klären. Kommt über das Inserat ein provisionspflichtiger Vertrag zustande, bewahren wir die dafür nötigen Unterlagen nach den gesetzlichen Fristen auf (Abschnitt 4.7).</dd>
+ <dt>Empfänger</dt><dd>Anthropic als Hoster (Abschnitt 3). Werbekunden, die anfragen, sehen nur die Angaben zur Fläche.</dd>
+</dl></div>
+
+<div class="kat"><h4>4.2 Anfragen, Suchaufträge und Paketanfragen von Werbetreibenden</h4><dl>
+ <dt>Daten</dt><dd>Name oder Firma, E-Mail oder Telefon, Ihr Text, gewünschte Fläche, Start, Laufzeit, Budget, Ort und Ziel.</dd>
+ <dt>Zweck</dt><dd>Anfrage zu einer Fläche: Weiterleitung an den Anbieter, damit er Ihnen ein Angebot macht. Suchauftrag: Suche nach einer passenden Fläche und Benachrichtigung. Paketanfrage: unser eigenes Angebot (Nutzungsbedingungen § 9).</dd>
+ <dt>Rechtsgrundlage</dt><dd>Art. 6 Abs. 1 lit. b DSGVO (Vermittlung auf Ihre Anfrage, vorvertragliche Maßnahmen). Die Anzeige der Zahl offener Suchaufträge je Ort beruht auf Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO); dabei zeigen wir nur Ort und Anzahl, nie Ihren Namen. Die Einwilligung können Sie jederzeit per E-Mail widerrufen.</dd>
+ <dt>Speicherdauer</dt><dd>Ohne Vertragsschluss 6 Monate nach dem letzten Kontakt. Suchaufträge zählen wir höchstens 90 Tage und löschen sie spätestens 6 Monate nach dem letzten Kontakt. Bei Vertragsschluss nach Abschnitt 4.7.</dd>
+ <dt>Empfänger</dt><dd>Bei einer Anfrage zu einer Fläche: der Anbieter dieser Fläche (Name oder Firma, Kontakt, Ihr Text und Ihre Wünsche). Bei einem Paket: die Anbieter der gebuchten Flächen und eine Druckerei, jeweils nur mit den Angaben, die sie für die Durchführung brauchen. Anthropic als Hoster.</dd>
+</dl></div>
+
+<div class="kat"><h4>4.3 Flächen-Tipps</h4><dl>
+ <dt>Daten</dt><dd>Art und Ort der Fläche, Ihr Hinweistext, freiwillig Ihr Kontakt.</dd>
+ <dt>Zweck</dt><dd>Wir prüfen die Fläche und sprechen den Inhaber an. Ihren Kontakt nutzen wir nur für Rückfragen zum Tipp.</dd>
+ <dt>Rechtsgrundlage</dt><dd>Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist es, freie Flächen zu finden. Enthält ein Tipp Daten über den Inhaber der Fläche, informieren wir ihn bei der ersten Kontaktaufnahme nach Art. 14 DSGVO.</dd>
+ <dt>Speicherdauer</dt><dd>6 Monate nach Eingang, länger nur, wenn daraus ein Inserat entsteht.</dd>
+ <dt>Empfänger</dt><dd>Anthropic als Hoster. Wir nennen dem Inhaber der Fläche nicht, wer den Tipp gegeben hat.</dd>
+</dl></div>
+
+<div class="kat"><h4>4.4 Meldungen von Inseraten</h4><dl>
+ <dt>Daten</dt><dd>Das gemeldete Inserat, Ihre Begründung, falls angegeben Name und E-Mail.</dd>
+ <dt>Zweck</dt><dd>Prüfung, ob ein Inserat rechtswidrig ist oder gegen unsere Nutzungsbedingungen verstößt, Information über die Entscheidung.</dd>
+ <dt>Rechtsgrundlage</dt><dd>Art. 6 Abs. 1 lit. c DSGVO in Verbindung mit Art. 16 und 17 Digital Services Act; im Übrigen Art. 6 Abs. 1 lit. f DSGVO (sichere Plattform).</dd>
+ <dt>Speicherdauer</dt><dd>12 Monate nach der Entscheidung, damit Einsprüche geprüft werden können.</dd>
+ <dt>Empfänger</dt><dd>Der betroffene Anbieter erfährt Inhalt und Grund der Meldung. Ihren Namen geben wir nur weiter, wenn es für die Klärung unbedingt nötig ist. Bei Hinweisen auf eine Straftat, die Leben oder Sicherheit bedroht, die zuständigen Behörden (Art. 18 Digital Services Act). Anthropic als Hoster.</dd>
+</dl></div>
+
+<div class="kat"><h4>4.5 Kontakt per E-Mail, Telefon oder WhatsApp</h4><dl>
+ <dt>Daten</dt><dd>Ihre Nachricht, Ihre Absenderadresse oder Telefonnummer, Zeitpunkt. Wer ohne claude.ai-Anmeldung anfragt, schickt eine von der Seite vorbefüllte E-Mail oder WhatsApp-Nachricht ab. Gesendet wird erst, wenn Sie selbst auf Senden tippen.</dd>
+ <dt>Zweck</dt><dd>Bearbeitung Ihres Anliegens wie in 4.1 bis 4.4.</dd>
+ <dt>Rechtsgrundlage</dt><dd>Art. 6 Abs. 1 lit. b DSGVO, bei allgemeinen Fragen Art. 6 Abs. 1 lit. f DSGVO (Beantwortung von Anfragen).</dd>
+ <dt>E-Mail</dt><dd>E-Mails empfangen und speichern wir über unseren E-Mail-Anbieter<span data-opt="mailanbieter"> (<span data-k="mailanbieter"></span>)</span>, der sie als Dienstleister für uns verarbeitet.</dd>
+ <dt>WhatsApp</dt><dd>WhatsApp ist ein freiwilliger Weg; E-Mail und Telefon stehen immer zur Wahl. Wenn Sie WhatsApp nutzen, verarbeitet WhatsApp Ireland Limited, Dublin, Irland, Ihre Nachricht und Verbindungsdaten in eigener Verantwortung nach der <a href="https://www.whatsapp.com/legal/privacy-policy-eea" rel="noopener">Datenschutzrichtlinie von WhatsApp</a>. Dabei können Daten an Meta Platforms, Inc. in den USA übermittelt werden. Meta stützt solche Übermittlungen nach eigenen Angaben auf das EU-US Data Privacy Framework und auf Standardvertragsklauseln. Inhalte sind Ende-zu-Ende verschlüsselt, Verbindungsdaten nicht.</dd>
+ <dt>Speicherdauer</dt><dd>Wie beim jeweiligen Anliegen in 4.1 bis 4.4, sonst 6 Monate nach Abschluss.</dd>
+</dl></div>
+
+<div class="kat" id="akquise"><h4>4.6 Kontaktdaten von Firmen und Vereinen aus öffentlichen Quellen (Art. 14 DSGVO)</h4><dl>
+ <dt>Daten</dt><dd>Name der Firma oder des Vereins, öffentlich genannte Ansprechpartner, geschäftliche Anschrift, Telefon und E-Mail, Branche, Ort, die Quelle, unser Grund für die Ansprache und Notizen zum Gesprächsverlauf (zum Beispiel Datum, Ergebnis, nächster Termin).</dd>
+ <dt>Quelle</dt><dd>Öffentlich zugängliche Angaben: eigene Internetseiten und Impressen der Firmen und Vereine, Branchen- und Vereinsverzeichnisse, Seiten von Kammern, Gewerbevereinen und Kommunen, Neueröffnungsmeldungen, Stellen- und Sponsoringseiten.</dd>
+ <dt>Zweck</dt><dd>Wir sprechen Firmen und Vereine an, die eine Werbefläche anbieten oder Werbung schalten könnten, oder die als Verband viele solche Mitglieder haben.</dd>
+ <dt>Rechtsgrundlage</dt><dd>Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist die geschäftliche Ansprache (Direktwerbung, Erwägungsgrund 47 DSGVO). Wir sprechen per Brief oder persönlich an, telefonisch nur bei einem konkreten Anlass, per E-Mail erst nach Ihrem Einverständnis.</dd>
+ <dt>Speicherdauer</dt><dd>Ohne Reaktion löschen wir die Daten 12 Monate nach der letzten Ansprache. Wenn Sie widersprechen, löschen wir sofort und behalten nur Name und Datum auf einer Sperrliste, damit wir Sie nicht erneut ansprechen.</dd>
+ <dt>Empfänger</dt><dd>Nur Anthropic als Hoster (Abschnitt 3).</dd>
+</dl>
+<p><strong>Sie können dieser Verarbeitung jederzeit ohne Begründung widersprechen</strong> (Art. 21 Abs. 2 DSGVO), formlos an <span data-k="email"></span> oder per Brief. Dann sprechen wir Sie nicht mehr an.</p></div>
+
+<div class="kat"><h4>4.7 Verträge, Rechnungen und Provision</h4><dl>
+ <dt>Daten</dt><dd>Name oder Firma, Anschrift, Vertragsdaten, Entgelt, Rechnungen, Zahlungseingänge, Schriftverkehr.</dd>
+ <dt>Zweck</dt><dd>Abrechnung der Provision und unserer Kampagnenpakete, Buchhaltung, Steuern.</dd>
+ <dt>Rechtsgrundlage</dt><dd>Art. 6 Abs. 1 lit. b DSGVO (Vertrag) und Art. 6 Abs. 1 lit. c DSGVO (steuer- und handelsrechtliche Aufbewahrungspflichten).</dd>
+ <dt>Speicherdauer</dt><dd>Bis zum Ablauf der gesetzlichen Aufbewahrungsfristen, insbesondere nach § 147 Abgabenordnung und § 257 Handelsgesetzbuch (je nach Unterlage 6 bis 10 Jahre).</dd>
+ <dt>Empfänger</dt><dd>Steuerberatung und Finanzbehörden, soweit gesetzlich vorgeschrieben; die Bank bei Zahlungen.</dd>
+</dl></div>
+
+<h3>5. Pflicht zur Angabe, keine automatisierte Entscheidung</h3>
+<p>Sie müssen uns keine Daten geben. Ohne Kontaktangabe können wir eine Anfrage aber nicht weiterleiten und ein Inserat nicht veröffentlichen. Wir treffen keine Entscheidungen, die allein auf automatisierter Verarbeitung beruhen (Art. 22 DSGVO). Jedes Inserat und jede Meldung prüft ein Mensch.</p>
+
+<h3>6. Ihre Rechte</h3>
+<p>Sie haben gegenüber uns das Recht auf</p>
+<ul>
+ <li>Auskunft über Ihre Daten (Art. 15 DSGVO),</li>
+ <li>Berichtigung (Art. 16 DSGVO),</li>
+ <li>Löschung (Art. 17 DSGVO),</li>
+ <li>Einschränkung der Verarbeitung (Art. 18 DSGVO),</li>
+ <li>Datenübertragbarkeit (Art. 20 DSGVO),</li>
+ <li>Widerruf einer Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO).</li>
+</ul>
+<div class="box">
+<p><strong>Widerspruchsrecht (Art. 21 DSGVO).</strong> Verarbeiten wir Daten auf Grundlage berechtigter Interessen (Art. 6 Abs. 1 lit. f DSGVO), können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen. Der Verarbeitung zu Zwecken der Direktwerbung können Sie jederzeit ohne Begründung widersprechen; danach verwenden wir Ihre Daten dafür nicht mehr.</p>
+</div>
+<p>Schreiben Sie dazu an <span data-k="email"></span>.</p>
+
+<h3>7. Beschwerde bei der Aufsichtsbehörde</h3>
+<p>Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO). Für uns zuständig ist:</p>
+<p>Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz<br>
+Hintere Bleiche 34, 55116 Mainz<br>
+Postanschrift: Postfach 30 40, 55020 Mainz<br>
+E-Mail: poststelle@datenschutz.rlp.de · <a href="https://www.datenschutz.rlp.de" rel="noopener">www.datenschutz.rlp.de</a></p>
+
+<h3>8. Sicherheit</h3>
+<p>Die Seite wird verschlüsselt übertragen (HTTPS). Eingaben eines Besuchers sind für andere Besucher nicht lesbar; alle Eingaben sieht nur der Betreiber.</p>
+
+<h3>9. Änderungen</h3>
+<p>Wir passen diese Erklärung an, wenn sich die Plattform oder die Rechtslage ändert. Es gilt die hier veröffentlichte Fassung.</p>
+</section>
+
+<!-- ============================ NUTZUNGSBEDINGUNGEN ============================ -->
+<section id="nutzungsbedingungen">
+<h2>Nutzungsbedingungen</h2>
+<p class="note">Für Anbieter von Werbeflächen und für Werbetreibende. Stand: 07.12.2026.</p>
+
+<h3>§ 1 Geltungsbereich und Nutzerkreis</h3>
+<ol>
+ <li>Diese Bedingungen gelten für die Nutzung der Plattform Flächenwerk (im Folgenden „Flächenwerk“, „wir“), betrieben von dem im <a href="#impressum">Impressum</a> genannten Inhaber.</li>
+ <li>Flächenwerk richtet sich ausschließlich an Unternehmer im Sinne von § 14 BGB, eingetragene und nicht eingetragene Vereine, die ihre Fläche im Rahmen ihrer Tätigkeit anbieten, sowie juristische Personen des öffentlichen Rechts. Verbraucher dürfen die Plattform nicht nutzen. Mit dem Absenden eines Inserats oder einer Anfrage bestätigen Sie, dass Sie in diesem Sinn handeln.</li>
+ <li>Abweichende Geschäftsbedingungen der Nutzer gelten nicht, auch wenn wir ihnen nicht ausdrücklich widersprechen.</li>
+</ol>
+
+<h3>§ 2 Rolle von Flächenwerk: Vermittlung</h3>
+<ol>
+ <li>Flächenwerk stellt eine Plattform bereit, auf der Anbieter Werbeflächen inserieren und Werbetreibende („Werbekunden“) sie finden und anfragen können.</li>
+ <li><strong>Der Vertrag über eine Werbefläche kommt direkt zwischen Anbieter und Werbekunde zustande.</strong> Flächenwerk ist nicht Vertragspartei, nicht Vertreter einer Seite und schuldet weder die Bereitstellung der Fläche noch die Zahlung. Preise, Laufzeit, Montage und alle weiteren Bedingungen vereinbaren Anbieter und Werbekunde selbst.</li>
+ <li>Zahlungen fließen direkt zwischen Anbieter und Werbekunde. Flächenwerk nimmt kein Geld für Dritte entgegen.</li>
+ <li>Die Angaben in Inseraten stammen von den Anbietern. Wir prüfen sie vor der Freischaltung nur auf Plausibilität und auf erkennbare Verstöße (§ 7), nicht auf Richtigkeit. Insbesondere sind „Kontakte pro Tag“ Angaben der Anbieter und keine gemessene Reichweite. Ein freigeschaltetes Inserat ist nicht „geprüft“ oder „zertifiziert“.</li>
+ <li>Eine Ausnahme gilt nur für Kampagnenpakete, die wir ausdrücklich im eigenen Namen anbieten (§ 9).</li>
+</ol>
+
+<h3>§ 3 Nutzung</h3>
+<ol>
+ <li>Die Plattform läuft auf claude.ai. Inserate, Anfragen und Meldungen direkt über die Seite setzen eine Anmeldung bei claude.ai voraus; dafür gelten zusätzlich die Bedingungen von Anthropic. Ohne Anmeldung erreichen Sie uns per E-Mail, Telefon oder auf Wunsch per WhatsApp.</li>
+ <li>Die Nutzung der Plattform, das Inserieren und das Anfragen sind kostenlos. Eine Provision fällt nur nach § 11 an.</li>
+</ol>
+
+<h3>§ 4 Pflichten der Anbieter</h3>
+<ol>
+ <li><strong>Berechtigung.</strong> Sie dürfen nur Flächen inserieren, über die Sie verfügen dürfen. Sind Sie nicht Eigentümer, brauchen Sie die Zustimmung des Berechtigten, etwa des Vermieters, Eigentümers, der Eigentümergemeinschaft, des Vereinsvorstands oder des Fahrzeughalters.</li>
+ <li><strong>Genehmigungen.</strong> Sie sind dafür verantwortlich, dass Werbung an der Fläche zulässig ist und alle nötigen Genehmigungen vorliegen, insbesondere nach Bauordnungsrecht (Werbeanlagen), Denkmalschutzrecht, Straßenrecht (Sondernutzung im öffentlichen Straßenraum), Straßenverkehrsrecht (§ 33 StVO) und nach Ihrem Miet- oder Pachtvertrag. Sie geben im Inserat wahrheitsgemäß an, was davon geklärt ist.</li>
+ <li><strong>Wahre und aktuelle Angaben.</strong> Ihre Angaben zu Lage, Größe, Format, Preis, Laufzeit und Kontakten pro Tag müssen zutreffen und nachvollziehbar sein. Schätzungen kennzeichnen Sie als solche. Ist eine Fläche belegt oder nicht mehr verfügbar, teilen Sie uns das unverzüglich mit, damit wir das Inserat pausieren.</li>
+ <li><strong>Rechte an Inhalten.</strong> Fotos und Texte, die Sie einstellen, dürfen Sie verwenden. Auf Fotos erkennbare Personen haben eingewilligt.</li>
+ <li><strong>Erreichbarkeit.</strong> Sie beantworten Anfragen, die wir weiterleiten, in angemessener Zeit, auch mit einer Absage.</li>
+</ol>
+
+<h3>§ 5 Pflichten der Werbekunden</h3>
+<ol>
+ <li>Sie sind für den Inhalt Ihrer Werbung allein verantwortlich und stellen sicher, dass er rechtmäßig ist und § 6 entspricht.</li>
+ <li>Anfragen stellen Sie nur mit ernsthaftem Interesse und mit zutreffenden Kontaktangaben.</li>
+</ol>
+
+<h3>§ 6 Verbotene Inhalte</h3>
+<p>Über Flächenwerk dürfen weder Flächen noch Werbung angeboten oder vermittelt werden für:</p>
+<ol>
+ <li>Tabakerzeugnisse, elektronische Zigaretten, Nachfüllbehälter und pflanzliche Raucherzeugnisse auf Außenwerbeflächen (§ 20b Tabakerzeugnisgesetz);</li>
+ <li>öffentliches Glücksspiel ohne Erlaubnis der zuständigen deutschen Behörde (Glücksspielstaatsvertrag 2021);</li>
+ <li>politische Werbung im Sinne der Verordnung (EU) 2024/900, also Werbung von oder für Parteien, Kandidaten, Wahlen, Abstimmungen oder Gesetzgebungsverfahren;</li>
+ <li>Inhalte, die gegen Strafgesetze, den Jugendschutz, Persönlichkeitsrechte, Marken-, Urheber- oder Wettbewerbsrecht verstoßen;</li>
+ <li>Inhalte, die Menschen wegen Herkunft, Religion, Geschlecht, Behinderung, Alter oder sexueller Identität herabsetzen, sowie sexuell anstößige oder gewaltverherrlichende Darstellungen;</li>
+ <li>Flächen, für die die Berechtigung oder eine nötige Genehmigung fehlt (§ 4).</li>
+</ol>
+
+<h3>§ 7 Freischaltung, Ablehnung und Einschränkung</h3>
+<ol>
+ <li>Neue Inserate prüfen wir vor der Veröffentlichung. Die Prüfung macht ein Mensch, kein automatisches System. Ein Anspruch auf Freischaltung besteht nicht.</li>
+ <li>Wir lehnen ein Inserat ab, schränken seine Sichtbarkeit ein, pausieren oder entfernen es, wenn konkrete Anhaltspunkte bestehen, dass
+  <ul>
+   <li>es gegen § 6 verstößt oder rechtswidrig ist,</li>
+   <li>die Berechtigung oder eine nötige Genehmigung fehlt,</li>
+   <li>die Angaben offensichtlich falsch, unvollständig oder irreführend sind,</li>
+   <li>die Fläche außerhalb des Einzugsgebiets (Trier und Umgebung) liegt oder keine Werbefläche ist,</li>
+   <li>der Anbieter Anfragen wiederholt nicht beantwortet oder die Fläche nicht mehr verfügbar ist.</li>
+  </ul></li>
+ <li><strong>Begründung.</strong> Lehnen wir ein Inserat ab oder schränken wir es ein, teilen wir Ihnen das spätestens mit Wirksamwerden in Textform (zum Beispiel per E-Mail) mit. Die Mitteilung nennt die Maßnahme, die Tatsachen und Umstände, auf denen sie beruht, den Grund (Rechtsvorschrift oder Klausel dieser Bedingungen), ob sie auf eine Meldung zurückgeht, und Ihre Möglichkeiten, dagegen vorzugehen (Art. 4 Verordnung (EU) 2019/1150, Art. 17 Verordnung (EU) 2022/2065).</li>
+ <li><strong>Einspruch.</strong> Sie können innerhalb von 6 Monaten nach der Mitteilung per E-Mail Einspruch einlegen und den Sachverhalt klarstellen. Ein Mensch prüft den Einspruch erneut. Ergibt sich, dass die Maßnahme unbegründet war, heben wir sie unverzüglich auf. Der Weg zu den ordentlichen Gerichten bleibt offen.</li>
+ <li><strong>Beendigung.</strong> Wollen wir die Zusammenarbeit mit einem Anbieter insgesamt beenden, kündigen wir mit einer Frist von 30 Tagen und begründen die Kündigung. Ohne Frist kündigen wir nur, wenn wir gesetzlich oder behördlich dazu verpflichtet sind, aus einem zwingenden Grund des Gesetzes, oder wenn der Anbieter wiederholt gegen diese Bedingungen verstößt; auch dann erhalten Sie unverzüglich eine Begründung.</li>
+</ol>
+
+<h3>§ 8 Reihenfolge der Inserate (Ranking)</h3>
+<ol>
+ <li>Die Anschlagwand zeigt Inserate standardmäßig nach dem <strong>Preis je 1.000 Kontakte</strong>, aufsteigend. Dieser Wert wird aus dem Monatspreis und den Kontakten pro Tag berechnet, die der Anbieter angibt. Er ist das Hauptkriterium, weil er Flächen unterschiedlicher Art vergleichbar macht.</li>
+ <li>Nutzer können stattdessen nach Preis oder nach Kontakten sortieren und nach Ort, Art der Fläche und Höchstbudget filtern. Die Karte zeigt die Zahl der Flächen je Ort.</li>
+ <li>Der Kampagnenplaner wählt innerhalb des eingegebenen Budgets, Ziels und Orts die Flächen mit dem niedrigsten Preis je 1.000 Kontakte aus.</li>
+ <li>Es gibt derzeit <strong>keine bezahlte Platzierung</strong>. Provision, Startangebot oder eine Geschäftsbeziehung mit uns haben keinen Einfluss auf die Reihenfolge. Führen wir später bezahlte Hervorhebungen ein, kennzeichnen wir sie sichtbar und ändern diese Bedingungen vorher nach § 16.</li>
+ <li>Beispielflächen zur Vorschau sind als „Beispiel“ gekennzeichnet.</li>
+</ol>
+
+<h3>§ 9 Kampagnenpakete im eigenen Namen</h3>
+<ol>
+ <li>Neben der Vermittlung bieten wir auf Anfrage Kampagnenpakete zum Festpreis an, zum Beispiel mehrere Flächen einschließlich Druck und Montage. Dafür erhalten Sie ein eigenes Angebot. Bei einem Paket ist Flächenwerk Ihr Vertragspartner; es gelten die Bedingungen des Angebots.</li>
+ <li>Für Pakete buchen wir Flächen bei Anbietern als Werbekunde. Für diese Buchungen fällt keine Provision an.</li>
+ <li>Pakete erscheinen getrennt von den Inseraten und werden in der Reihenfolge der Anschlagwand nicht bevorzugt.</li>
+</ol>
+
+<h3>§ 10 Melden rechtswidriger Inhalte</h3>
+<ol>
+ <li>Jeder kann ein Inserat melden, das er für rechtswidrig oder unzulässig hält: über den Knopf „Melden“ am Inserat oder per E-Mail an die Kontaktstelle im <a href="#impressum">Impressum</a>.</li>
+ <li>Eine Meldung sollte enthalten: welches Inserat gemeint ist (Titel oder Direktlink), warum es rechtswidrig oder unzulässig ist, Ihren Namen und Ihre E-Mail-Adresse sowie die Erklärung, dass die Angaben nach Ihrer Überzeugung richtig und vollständig sind (Art. 16 Verordnung (EU) 2022/2065).</li>
+ <li>Haben Sie eine Kontaktangabe gemacht, bestätigen wir den Eingang. Wir prüfen jede Meldung zeitnah, sorgfältig und ohne automatische Entscheidung und teilen Ihnen das Ergebnis mit, einschließlich Ihrer Möglichkeiten, dagegen vorzugehen.</li>
+ <li>Der betroffene Anbieter erhält bei einer Maßnahme eine Begründung nach § 7 Abs. 3.</li>
+ <li>Wer wiederholt offensichtlich unbegründete Meldungen schickt, dessen Meldungen können wir nach vorheriger Warnung für eine angemessene Zeit nicht mehr bearbeiten.</li>
+</ol>
+
+<h3>§ 11 Provision und Startangebot</h3>
+<ol>
+ <li><strong>Startangebot.</strong> Für Verträge zwischen Anbieter und Werbekunde, die über Flächenwerk zustande kommen und <strong>bis einschließlich 30.06.2027</strong> geschlossen werden, fällt <strong>keine Provision</strong> an, und zwar für die gesamte darin vereinbarte Laufzeit.</li>
+ <li><strong>Ab 01.07.2027.</strong> Für Verträge, die ab dem 01.07.2027 über Flächenwerk zustande kommen, zahlt der Anbieter eine Provision von <strong>15 % des Nettoentgelts</strong>, das der Werbekunde für die Fläche zahlt, zuzüglich Umsatzsteuer, soweit diese anfällt. Das gilt auch für Verlängerungen eines Vertrags, die ab dem 01.07.2027 vereinbart werden. Werbekunden zahlen keine Provision.</li>
+ <li><strong>„Über Flächenwerk zustande gekommen“</strong> ist ein Vertrag, wenn der Werbekunde den Anbieter über die Plattform, eine von uns weitergeleitete Anfrage oder einen von uns hergestellten Kontakt kennengelernt hat und der Vertrag innerhalb von 12 Monaten nach diesem ersten Kontakt geschlossen wird, auch wenn er außerhalb der Plattform geschlossen wird. Diese Regel schützt die Vermittlungsleistung davor, umgangen zu werden. Bestand zwischen beiden schon vorher nachweislich eine Geschäftsbeziehung über Werbeflächen, fällt keine Provision an.</li>
+ <li><strong>Entstehen und Fälligkeit.</strong> Die Provision entsteht nur, soweit der Werbekunde das Entgelt tatsächlich an den Anbieter zahlt. Der Anbieter teilt uns einen provisionspflichtigen Vertragsschluss und das vereinbarte Entgelt innerhalb von 14 Tagen in Textform mit. Wir stellen die Provision in Rechnung; sie ist 14 Tage nach Rechnungsstellung fällig.</li>
+ <li><strong>Vorankündigung.</strong> Wir erinnern alle Anbieter spätestens 30 Tage vor dem 01.07.2027 in Textform an das Ende des Startangebots. Wer danach keine Provision zahlen will, kann sein Inserat jederzeit kostenlos pausieren oder löschen.</li>
+</ol>
+
+<h3>§ 12 Haftung</h3>
+<ol>
+ <li>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit, nach dem Produkthaftungsgesetz und soweit wir eine Garantie übernommen haben.</li>
+ <li>Bei leicht fahrlässiger Verletzung einer wesentlichen Vertragspflicht, also einer Pflicht, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags erst ermöglicht und auf deren Einhaltung der Nutzer regelmäßig vertrauen darf, ist unsere Haftung auf den bei Vertragsschluss vorhersehbaren, vertragstypischen Schaden begrenzt.</li>
+ <li>Im Übrigen ist die Haftung für leichte Fahrlässigkeit ausgeschlossen.</li>
+ <li>Wir haften nicht für die Richtigkeit der Angaben in Inseraten, für die Erfüllung der zwischen Anbieter und Werbekunde geschlossenen Verträge oder für deren Zahlungsfähigkeit; dies sind keine Pflichten von Flächenwerk (§ 2).</li>
+ <li>Die Plattform läuft auf der Infrastruktur eines Dritten. Eine bestimmte Verfügbarkeit schulden wir nicht.</li>
+ <li>Diese Beschränkungen gelten auch zugunsten unserer Erfüllungsgehilfen.</li>
+</ol>
+
+<h3>§ 13 Freistellung</h3>
+<p>Der Anbieter stellt Flächenwerk von Ansprüchen Dritter und Bußgeldern frei, die darauf beruhen, dass er gegen § 4 oder § 6 verstoßen hat, insbesondere weil ihm die Berechtigung oder eine Genehmigung fehlt oder seine Angaben falsch sind, einschließlich angemessener Kosten der Rechtsverteidigung. Das gilt nicht, soweit der Anbieter den Verstoß nicht zu vertreten hat.</p>
+
+<h3>§ 14 Nutzungsrechte und weitere Werbewege</h3>
+<ol>
+ <li>Der Anbieter räumt uns für die Dauer des Inserats das einfache, unentgeltliche Recht ein, die Angaben und Fotos seines Inserats auf der Plattform zu zeigen.</li>
+ <li>Wir dürfen freigeschaltete Inserate zusätzlich bewerben: in Angeboten an Werbekunden und in Kampagnenpaketen, auf Aushängen und Flyern mit Direktlink oder QR-Code und in eigenen Beiträgen in sozialen Netzwerken. Dabei zeigen wir nur die Angaben zur Fläche, nie Name oder Kontakt des Anbieters. Wer das nicht möchte, teilt es uns formlos mit.</li>
+ <li>Die Daten eines Inserats und die dazu eingegangenen Anfragen stellen wir dem Anbieter auf Wunsch zur Verfügung. Anderen Anbietern oder sonstigen Dritten geben wir sie nicht, außer wie in der <a href="#datenschutz">Datenschutzerklärung</a> beschrieben. Zahlen über Suchaufträge zeigen wir nur zusammengefasst je Ort.</li>
+</ol>
+
+<h3>§ 15 Laufzeit und Kündigung</h3>
+<ol>
+ <li>Das Nutzungsverhältnis beginnt mit dem Absenden eines Inserats oder einer Anfrage und läuft auf unbestimmte Zeit.</li>
+ <li>Nutzer können es jederzeit ohne Frist beenden, indem sie ihr Inserat löschen lassen oder uns das in Textform mitteilen.</li>
+ <li>Wir können es mit einer Frist von 30 Tagen in Textform kündigen. Das Recht zur Kündigung aus wichtigem Grund und die Regeln in § 7 Abs. 5 bleiben unberührt.</li>
+ <li>Provisionsansprüche für Verträge, die vor dem Ende des Nutzungsverhältnisses über Flächenwerk zustande gekommen sind, bleiben bestehen.</li>
+</ol>
+
+<h3>§ 16 Änderungen dieser Bedingungen</h3>
+<ol>
+ <li>Wir kündigen Änderungen mindestens 15 Tage vor ihrem Inkrafttreten in Textform an. Betreffen sie die Provision oder erfordern sie technische oder geschäftliche Anpassungen beim Anbieter, gilt eine längere, angemessene Frist.</li>
+ <li>Sie können das Nutzungsverhältnis bis zum Inkrafttreten fristlos kündigen. Änderungen gelten nie rückwirkend.</li>
+</ol>
+
+<h3>§ 17 Schlussbestimmungen</h3>
+<ol>
+ <li>Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts.</li>
+ <li>Ist der Nutzer Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-rechtliches Sondervermögen, ist ausschließlicher Gerichtsstand für alle Streitigkeiten aus diesem Nutzungsverhältnis Trier. Wir dürfen auch am Sitz des Nutzers klagen.</li>
+ <li>Zu einer Mediation sind wir nicht verpflichtet, zeigen uns im Einzelfall aber offen dafür.</li>
+ <li>Ist eine Bestimmung unwirksam, bleibt der Rest wirksam. An die Stelle der unwirksamen Bestimmung tritt die gesetzliche Regelung.</li>
+</ol>
+<p class="note">Stand dieser Nutzungsbedingungen und der Datenschutzerklärung: 07.12.2026.</p>
+<a class="back" href="index.html">← Zurück zur Plattform</a>
+</section>
+</main>
+
+<footer><div class="in">Flächenwerk – Werbeflächen-Marktplatz für Trier und Umgebung · <a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#nutzungsbedingungen">Nutzungsbedingungen</a> · <a href="index.html">Zur Plattform</a></div></footer>
+
+<script>
+// Kontaktdaten kommen nie aus dieser Datei: zuerst aus dem Seed, den das Veröffentlichungsskript füllt,
+// danach, falls verfügbar, aus der Datenbank (info/kontakt). Fehlt ein Pflichtwert, steht ein sichtbarer
+// Platzhalter da, damit eine Lücke im Impressum vor dem Start auffällt.
+(()=>{
+ const FELDER=["name","adresse","telefon","whatsapp","email","ustid","mailanbieter"];
+ const LEER="[wird vor dem Start eingetragen]";
+ const K={};
+ const merge=src=>{if(!src||typeof src!=="object")return;for(const f of FELDER){const v=src[f];if(typeof v==="string"&&v.trim())K[f]=v.trim()}};
+ try{merge((JSON.parse(document.getElementById("seed").textContent||"{}")||{}).kontakt)}catch(e){}
+ function fill(){
+  document.querySelectorAll("[data-k]").forEach(el=>{
+   const f=el.dataset.k,v=K[f];el.textContent="";el.classList.remove("leer");
+   if(!v){el.textContent=LEER;el.classList.add("leer");return}
+   if(f==="email"){const a=document.createElement("a");a.href="mailto:"+v;a.textContent=v;el.append(a)}
+   else if(f==="telefon"){const a=document.createElement("a");a.href="tel:"+v.replace(/[^\d+]/g,"");a.textContent=v;el.append(a)}
+   else el.textContent=v;
+  });
+  // Freiwillige Angaben (USt-IdNr., WhatsApp, Mail-Anbieter) werden ausgeblendet, wenn sie fehlen.
+  document.querySelectorAll("[data-opt]").forEach(el=>{el.hidden=!K[el.dataset.opt]});
+ }
+ fill();
+ (async()=>{
+  try{
+   const db=await claude.use("db");if(!db)return;
+   const g=await db.doc("info/kontakt").get();
+   const d=g&&(typeof g.data==="function"?g.data():g);
+   merge(d);fill();
+  }catch(e){}
+ })();
+ const nav=()=>{const h=location.hash;document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")===h))};
+ addEventListener("hashchange",nav);nav();
+})();
+</script>
+</body>
+</html>
