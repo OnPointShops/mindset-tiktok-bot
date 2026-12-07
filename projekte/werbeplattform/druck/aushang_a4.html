@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<title>Aushang A4 – Diese Fläche ist frei</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Schrift: Archivo (SIL Open Font License 1.1, gewerbliche Nutzung erlaubt), über Google Fonts. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* Markenfarben wie auf der Seite (app/index.html). Gelb nur für Preise und Hinweise. */
+:root{--or:#ff5a1f;--ink:#141414;--co:#2140e8;--ge:#ffe600;--paper:#f4f2ed;--mut:#5b5b5b}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:Archivo,"Arial Narrow",sans-serif;color:var(--ink);background:#8a877f}
+.marke{font-weight:900;font-stretch:68%;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}
+.marke i{font-style:normal;color:var(--or)}
+.auf-or .marke i{color:#fff}
+/* Platzhalter: gelb, gestrichelt, anklickbar. Bleibt im Druck sichtbar, damit kein Feld vergessen wird. */
+.ph{background:var(--ge);color:var(--ink);outline:1.5px dashed var(--ink);outline-offset:-1px;padding:0 .2em;border-radius:2px}
+[contenteditable]{cursor:text}
+[contenteditable]:focus{outline:2px solid var(--co);background:#fff}
+.hinweis{font:14px/1.45 Archivo,sans-serif;background:var(--ink);color:#f2f0ea;padding:12px 16px;max-width:900px;margin:16px auto;border-radius:8px}
+.hinweis b{color:var(--ge)}.hinweis code{background:#333;padding:1px 5px;border-radius:3px}
+@media print{body{background:none}.hinweis{display:none}}
+</style>
+
+<style>
+/* A4 für den Bürodrucker: 7 mm weißer Rand, weil Heimdrucker nicht bis an die Kante drucken. */
+@page{size:210mm 297mm;margin:0}
+.blatt{width:210mm;height:297mm;background:#fff;padding:7mm;margin:0 auto;overflow:hidden}
+.plakat{height:100%;display:grid;grid-template-rows:136mm 36mm minmax(0,1fr);border:1.2mm solid var(--ink)}
+.oben{background:var(--or);padding:9mm 11mm 0;position:relative;overflow:hidden}
+.oben .marke{font-size:9mm;line-height:1}
+.oben .stempel{position:absolute;right:10mm;top:8mm;background:var(--ink);color:#fff;font-weight:800;font-stretch:75%;font-size:4.2mm;letter-spacing:.06em;text-transform:uppercase;padding:1.6mm 3mm;transform:rotate(3deg)}
+h1{margin:8mm 0 0;font-weight:900;font-stretch:62%;font-size:35mm;line-height:.95;letter-spacing:-.005em;text-transform:uppercase}
+.preis{background:var(--ink);color:#fff;display:flex;align-items:baseline;gap:4mm;padding:0 11mm;white-space:nowrap}
+.preis span{font-weight:700;font-stretch:80%;font-size:9mm}
+.preis b{font-weight:900;font-stretch:62%;font-size:27mm;line-height:36mm;color:var(--ge)}
+.unten{display:grid;grid-template-columns:1fr 58mm;grid-template-rows:auto 1fr;height:100%;gap:8mm;padding:7mm 11mm 5mm;align-items:start}
+.titel{font-weight:900;font-stretch:70%;font-size:13mm;line-height:.95;text-transform:uppercase;margin:0 0 3mm}
+.info{font-size:5mm;line-height:1.3;margin:0 0 5mm}
+.tel{font-size:5.4mm;font-weight:700;margin:0}
+.qr{width:58mm}.qr svg{display:block;width:58mm;height:58mm}
+.qr p{margin:1.5mm 0 0;font-weight:800;font-size:4.2mm;text-align:center;line-height:1.2}
+.fuss{grid-column:1/-1;align-self:end;font-size:2.9mm;line-height:1.35;color:var(--mut);border-top:.3mm solid #ccc;padding-top:2mm}
+.adr{font-size:2.6mm;word-break:break-all;color:var(--mut);margin-top:1mm}
+</style>
+</head>
+<body>
+<div class="hinweis"><b>So benutzt du die Vorlage:</b> Daten über die Adresse setzen, z.&nbsp;B.
+<code>aushang_a4.html?id=demo0&amp;preis=89&amp;titel=Schaufenster&amp;info=80 × 120 cm, Fußgängerzone</code>
+(optional <code>&amp;passanten=1500</code> = Schätzung des Anbieters). Gelbe Felder anklicken und ausfüllen.
+Drucken: Strg+P bzw. Cmd+P, Papier A4, Ränder „Keine“, Skalierung 100&nbsp;%. Nur innen an der Fläche aufhängen, mit Zustimmung des Anbieters.</div>
+<div class="blatt"><div class="plakat">
+ <div class="oben auf-or">
+  <div class="marke"></div><div class="stempel">Werbefläche</div>
+  <h1>Diese<br>Fläche<br>ist frei.</h1>
+ </div>
+ <div class="preis"><span>Werbung hier ab</span><b id="preis">89&nbsp;€</b><span>/Monat*</span></div>
+ <div class="unten">
+  <div>
+   <p class="titel" id="titel">Schaufenster</p>
+   <p class="info" id="info"></p>
+   <p class="tel">Oder anrufen: <span data-feld="telefon">Telefon</span></p>
+  </div>
+  <div class="qr"><div id="qr"></div><p>Scannen – Fläche ansehen – anfragen.</p></div>
+  <div class="fuss">*Preis legt der Anbieter fest, nur für Gewerbetreibende.<span id="fn2"></span><br>
+   <span class="name"></span> · Kai <span data-feld="nachname">Nachname</span> · <span data-feld="strasse">Straße Hausnummer</span> · <span data-feld="plz">PLZ</span> Trier
+   <div class="adr" id="adr"></div></div>
+ </div>
+</div></div>
+<script>
+/* ===== HIER TAUSCHEN =====
+   MARKE: Name der Plattform. Der Teil nach | wird farbig gesetzt.
+   Gilt für Wortmarke und Pflichtangaben. Alternativ ohne Bearbeiten: ?marke=Neu|name an die Adresse hängen. */
+const MARKE="Flächen|werk";
+const LINK="https://claude.ai/artifact/3TUUaUp42xUhsG2XfwNVGG";
+/* ======================== */
+const P=new URLSearchParams(location.search);
+const marke=(P.get("marke")||MARKE).split("|");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+document.querySelectorAll(".marke").forEach(e=>e.innerHTML=esc(marke[0])+(marke[1]?"<i>"+esc(marke[1])+"</i>":""));
+document.querySelectorAll(".name").forEach(e=>e.textContent=marke.join(""));
+/* Gelbe Felder: anklicken, tippen, fertig. Der Browser merkt sich die Eingabe (nur auf diesem Gerät),
+   gleichnamige Felder in allen Vorlagen füllen sich mit. Leeren = Platzhalter kommt zurück. */
+document.querySelectorAll("[data-feld]").forEach(e=>{
+ const k="fw_"+e.dataset.feld;e.dataset.leer=e.textContent;e.contentEditable="true";e.spellcheck=false;
+ let w=null;try{w=localStorage.getItem(k)}catch(_){}
+ const urlWert=P.get(e.dataset.feld);if(urlWert!==null)w=urlWert;
+ if(w){e.textContent=w;e.classList.remove("ph")}else e.classList.add("ph");
+ e.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();e.blur()}});
+ e.addEventListener("blur",()=>{const t=e.textContent.trim();
+  try{t?localStorage.setItem(k,t):localStorage.removeItem(k)}catch(_){}
+  document.querySelectorAll(`[data-feld="${e.dataset.feld}"]`).forEach(o=>{o.textContent=t||o.dataset.leer;o.classList.toggle("ph",!t)})});
+});
+/* QR-Code-Erzeuger, eingebettet statt aus dem Netz geladen: Die Vorlage soll auch
+   offline und ohne fremde Server funktionieren. Byte-Modus, Fehlerkorrektur M
+   (15 % der Fläche dürfen verschmutzt sein), Versionen 1–6 (bis 106 Zeichen).
+   Eigener Code nach der Norm ISO/IEC 18004, keine fremde Bibliothek. */
+const QR=(()=>{
+const ECC=[0,10,16,26,18,24,16],BLK=[0,1,1,1,2,2,4],AL=[0,0,18,22,26,30,34];
+const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11d);z^=((y>>>i)&1)*x}return z&255};
+function rsDiv(n){const d=new Array(n).fill(0);d[n-1]=1;let r=1;for(let i=0;i<n;i++){for(let j=0;j<n;j++){d[j]=mul(d[j],r);if(j+1<n)d[j]^=d[j+1]}r=mul(r,2)}return d}
+function rsRem(data,div){const res=new Array(div.length).fill(0);for(const b of data){const f=b^res.shift();res.push(0);div.forEach((c,i)=>res[i]^=mul(c,f))}return res}
+const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const a=Math.floor(v/7)+2;r-=(25*a-10)*a-55}return r};
+function make(text){
+ const bytes=[...new TextEncoder().encode(text)];let v=1;
+ for(;v<=6;v++){const cap=Math.floor(raw(v)/8)-ECC[v]*BLK[v];if(4+8+bytes.length*8<=cap*8)break}
+ if(v>6)throw new Error("Adresse zu lang für den QR-Code");
+ const total=Math.floor(raw(v)/8),dataCap=total-ECC[v]*BLK[v];
+ const bits=[];const put=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>>i)&1)};
+ put(4,4);put(bytes.length,8);bytes.forEach(b=>put(b,8));
+ put(0,Math.min(4,dataCap*8-bits.length));while(bits.length%8)bits.push(0);
+ const cw=[];for(let i=0;i<bits.length;i+=8)cw.push(parseInt(bits.slice(i,i+8).join(""),2));
+ for(let p=0xec;cw.length<dataCap;p^=0xec^0x11)cw.push(p);
+ const nb=BLK[v],short=Math.floor(total/nb),nShort=nb-total%nb,div=rsDiv(ECC[v]),blocks=[];
+ for(let i=0,k=0;i<nb;i++){const len=short-ECC[v]+(i<nShort?0:1),d=cw.slice(k,k+len);k+=len;blocks.push([d,rsRem(d,div)])}
+ const out=[];const mx=Math.max(...blocks.map(b=>b[0].length));
+ for(let i=0;i<mx;i++)for(const b of blocks)if(i<b[0].length)out.push(b[0][i]);
+ for(let i=0;i<ECC[v];i++)for(const b of blocks)out.push(b[1][i]);
+ const n=17+4*v,M=[...Array(n)].map(()=>new Array(n).fill(false)),F=[...Array(n)].map(()=>new Array(n).fill(false));
+ const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true};
+ for(let i=0;i<n;i++){set(6,i,i%2==0);set(i,6,i%2==0)}
+ const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const x=cx+dx,y=cy+dy,d=Math.max(Math.abs(dx),Math.abs(dy));if(x>=0&&x<n&&y>=0&&y<n)set(x,y,d!=2&&d!=4)}};
+ finder(3,3);finder(n-4,3);finder(3,n-4);
+ if(v>=2){const a=AL[v];for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(a+dx,a+dy,Math.max(Math.abs(dx),Math.abs(dy))!=1)}
+ const fmt=mask=>{const data=(0<<3)|mask;let r=data;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((data<<10)|r)^0x5412;
+  const g=i=>((b>>>i)&1)==1;
+  for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+  for(let i=0;i<8;i++)set(n-1-i,8,g(i));for(let i=8;i<15;i++)set(8,n-15+i,g(i));set(8,n-8,true)};
+ fmt(0);
+ let i=0;for(let right=n-1;right>=1;right-=2){if(right==6)right=5;for(let vert=0;vert<n;vert++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)==0,y=up?n-1-vert:vert;
+  if(!F[y][x]&&i<out.length*8){M[y][x]=((out[i>>>3]>>>(7-(i&7)))&1)==1;i++}}}
+ const conds=[(x,y)=>(x+y)%2==0,(x,y)=>y%2==0,(x,y)=>x%3==0,(x,y)=>(x+y)%3==0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2==0,(x,y)=>x*y%2+x*y%3==0,(x,y)=>(x*y%2+x*y%3)%2==0,(x,y)=>((x+y)%2+x*y%3)%2==0];
+ const applyMask=m=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!F[y][x]&&conds[m](x,y))M[y][x]=!M[y][x]};
+ const penalty=()=>{let p=0;const line=get=>{let run=1;const s=[];for(let k=0;k<n;k++){if(k>0&&get(k)==get(k-1)){run++}else{if(k>0&&run>=5)p+=run-2;run=1}s.push(get(k)?1:0)}if(run>=5)p+=run-2;
+   const str="0000"+s.join("")+"0000";for(const pat of["10111010000","00001011101"]){let at=str.indexOf(pat);while(at>=0){p+=40;at=str.indexOf(pat,at+1)}}};
+  for(let k=0;k<n;k++){line(x=>M[k][x]);line(y=>M[y][k])}
+  for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){const c=M[y][x];if(c==M[y][x+1]&&c==M[y+1][x]&&c==M[y+1][x+1])p+=3}
+  let dark=0;M.forEach(r=>r.forEach(c=>dark+=c));p+=Math.floor(Math.abs(dark*20-n*n*10)/(n*n))*10;return p};
+ let best=0,bp=Infinity;for(let m=0;m<8;m++){applyMask(m);fmt(m);const pp=penalty();if(pp<bp){bp=pp;best=m}applyMask(m)}
+ applyMask(best);fmt(best);return M}
+/* Zeichnet den Code als Vektor-SVG: bleibt in jeder Druckgröße scharf. */
+function svg(text,dark="#141414"){const M=make(text),n=M.length,q=4;let d="";
+ M.forEach((r,y)=>r.forEach((c,x)=>{if(c)d+=`M${x+q} ${y+q}h1v1h-1z`}));
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+2*q} ${n+2*q}" shape-rendering="crispEdges" role="img" aria-label="QR-Code"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="${dark}"/></svg>`}
+return{make,svg}})();
+
+</script>
+
+<script>
+/* Fläche über die Adresse: ?id=…&preis=…&titel=…&info=…&passanten=…
+   Die id wird wie auf der Seite bereinigt (nur Buchstaben, Ziffern, Bindestrich), sonst stimmt der Sprunglink nicht. */
+const sid=id=>String(id).replace(/[^A-Za-z0-9-]/g,"").slice(0,40)||"demo0";
+const id=sid(P.get("id")||"demo0"),preis=(P.get("preis")||"89").trim(),titel=P.get("titel")||"Schaufenster";
+const info=P.get("info")||"",pass=P.get("passanten")||"";
+document.getElementById("preis").textContent=(/^\d+([.,]\d+)?$/.test(preis)?preis.replace(".",","):preis)+" €";
+document.getElementById("titel").textContent=titel;
+let it=info;if(pass)it+=(it?", ":"")+"ca. "+pass+" Passanten am Tag**";
+document.getElementById("info").textContent=it;
+if(pass)document.getElementById("fn2").textContent=" **Grobe Schätzung des Anbieters, nicht gezählt.";
+const ziel=LINK+"#f-"+id;
+document.getElementById("qr").innerHTML=QR.svg(ziel);
+document.getElementById("adr").textContent=ziel;
+document.title="Aushang "+titel+" ("+id+")";
+</script>
+</body>
+</html>
