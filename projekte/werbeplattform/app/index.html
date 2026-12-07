@@ -41,7 +41,15 @@ dialog .ctc a{color:var(--co)}
 .hero{background:var(--orD);color:#141414}
 .hg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero p.lead{font-size:18px;max-width:34em}
-.srch{background:#fff;color:#141414;border-radius:12px;padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;box-shadow:0 8px 0 #141414;margin-top:18px}
+.srch{background:#fff;color:#141414;border-radius:12px;padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;box-shadow:0 8px 0 #141414;margin-top:22px}
+.srow{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1.5px dashed #d9d4ca;padding-top:12px;margin-top:2px}
+.srow .btn{box-shadow:none;min-width:8em}
+.zettel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.zt{position:relative;display:flex;flex-direction:column;gap:4px;text-align:start;background:#fff;color:#141414;border:2px solid #141414;border-radius:4px;padding:16px 14px 14px;font:500 14px/1.4 Archivo,sans-serif;text-decoration:none;cursor:pointer;min-height:44px;transform:rotate(-.6deg)}
+.zt.y{background:#ffe600;transform:rotate(.5deg)}
+.zt b{font-size:17px;font-weight:850;font-stretch:80%}
+.zt::before{content:"";position:absolute;top:-7px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#141414}
+@media(prefers-reduced-motion:no-preference){.zt{transition:transform 200ms var(--ease-out)}}
 label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
 input,select,textarea{width:100%;font:16px Archivo,sans-serif;padding:10px 11px;min-height:44px;border:1.5px solid #bdb8ad;border-radius:8px;background:var(--card);color:var(--ink)}
 .srch input,.srch select{background:#fff;color:#141414}
@@ -59,7 +67,7 @@ button.alt{background:transparent;color:var(--ink);border:1.5px solid currentCol
 .pin .hitc{fill:transparent}
 /* Fokus sichtbar als Ring, nicht nur als Farbwechsel (Farbe allein reicht nicht für alle). */
 .pin .ring{fill:none;stroke:#2140e8;stroke-width:3;opacity:0}.pin:focus-visible .ring{opacity:1}
-.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:20px;font-size:14px}.stats strong{display:block;font-size:30px;font-stretch:70%;font-weight:900;line-height:1}
+.stats{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:baseline;font-size:14px;color:#3d3d3d}.stats strong{font-size:22px;font-stretch:70%;font-weight:900;line-height:1;color:#141414;font-variant-numeric:tabular-nums}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
 .chip{background:var(--soft);color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding:8px 14px}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
@@ -118,9 +126,9 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or);
 .scroll{overflow-x:auto}
 @media(max-width:820px){.hg,.calc{grid-template-columns:1fr}.how{grid-template-columns:1fr}}
 /* Handy: Leiste einzeilig, Links seitlich scrollbar. Zwei Zeilen Navigation fraßen ein Viertel des Bildschirms. */
-@media(max-width:600px){html{scroll-padding-top:64px}nav .in{padding:6px 0 6px 16px;gap:4px}nav b{font-size:20px}
+@media(max-width:600px){html{scroll-padding-top:64px}nav .in{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}nav .in{padding:6px 0 6px 16px;gap:4px}nav b{font-size:20px}
  nav .lk{overflow-x:auto;scrollbar-width:none;padding-right:16px;-webkit-mask:linear-gradient(90deg,#000 85%,#0000)}nav .lk::-webkit-scrollbar{display:none}
- nav a{padding:10px 9px;font-size:15px}.cmpT{display:none}.cmpC{display:block}.ways .btn{flex:1 1 100%}}
+ nav a{padding:10px 9px;font-size:15px}.cmpT{display:none}.cmpC{display:block}.zettel{grid-template-columns:1fr}.srow{flex-wrap:wrap}.srow .btn{flex:1 1 100%}}
 @media(max-width:600px){.srch,.f2{grid-template-columns:1fr}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}.stack td:empty{display:none}}
 /* Hover nur mit Maus: auf dem Handy bliebe der Zustand nach dem Tippen hängen. */
 @media(hover:hover) and (pointer:fine){nav a:hover{background:#ffffff1a}.pin:hover .dot{fill:var(--co)}
@@ -128,7 +136,7 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or);
  button:hover:not(:disabled){background:#2140e8;color:#fff}button.co:hover:not(:disabled){background:#1630c4}
  button.alt:hover:not(:disabled),.cf button:hover{background:var(--soft);color:var(--ink)}.res button.alt:hover:not(:disabled),.cbar button:hover{background:#ffffff1f;color:#f2f0ea}
  .chip:hover:not(.on){background:var(--soft);color:var(--ink)}.chip.on:hover{background:var(--ink);color:var(--bg)}.lnk:hover:not(:disabled){background:none;color:inherit;text-decoration-thickness:2px}
- .btn:hover{background:#2140e8}.btn.alt:hover{background:#ffffff40}}
+ .btn:hover{background:#2140e8}.btn.alt:hover{background:#ffffff40}.zt:hover{transform:rotate(0) translateY(-2px)}}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.card{transition:transform 200ms var(--ease-out)}.card:hover{transform:translateY(-2px)}}
 /* Ein einziger Auftritt: Nadeln fallen beim ersten Laden gestaffelt auf die Karte. Danach nie wieder. */
 @keyframes drop{from{opacity:0;transform:translateY(-10px)}}
@@ -148,18 +156,19 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or);
 <header class="hero band" id="suchen"><div class="in hg">
  <div>
   <h1>Werbeflächen in Trier und Umgebung finden, vergleichen, anfragen.</h1>
-  <p class="lead">Vom Schaufenster bis zur Hauswand, vom Taxi bis zur Vereinsbande. Alle Preise offen, alle Flächen auf einen Blick. Anbieter inserieren kostenlos.</p>
-  <!-- Zwei Wege statt einer Suchmaske: Wer wirbt, will Flächen sehen; wer eine Fläche hat, will inserieren. -->
-  <div class="ways"><a class="btn" href="#wand">Flächen ansehen</a><a class="btn alt" href="#inserieren">Ich habe eine Fläche →</a></div>
-  <!-- Weg A (Paket): Flächenwerk ist selbst Vertragspartner. Muss dort stehen, wo das Paket angeboten wird (§ 5 UWG). -->
-  <p style="margin:12px 0 0"><button class="lnk" type="button" id="hP">Alles aus einer Hand: Fläche, Druck, Montage zum Festpreis</button><br><span style="font-size:14px">Beim Paket ist Flächenwerk Ihr Vertragspartner: ein Angebot, eine Rechnung.</span></p>
-  <p class="ctc" id="ctcH" hidden></p>
+  <p class="lead">Vom Schaufenster bis zur Hauswand, vom Firmenwagen bis zur Vereinsbande. Jeder Preis steht dran, alle Flächen auf einer Karte. Anbieter inserieren kostenlos.</p>
   <form class="srch" id="sf">
    <div><label for="qOrt">Ort</label><select id="qOrt"><option value="">Ganze Region</option></select></div>
    <div><label for="qTyp">Art der Fläche</label><select id="qTyp"><option value="">Alle</option></select></div>
    <div><label for="qMax">Budget bis €/Monat</label><input id="qMax" type="number" min="0" step="10" placeholder="z. B. 150"></div>
+   <div class="srow"><div class="stats" aria-live="polite"><span><strong id="sN">–</strong> <span id="sNl">Flächen</span></span><span id="sOw"><strong id="sO">–</strong> Orte</span><span id="sPw">ab <strong id="sP">–</strong></span></div><button class="btn" type="submit">Zeigen</button></div>
   </form>
-  <div class="stats" aria-live="polite"><div><strong id="sN">–</strong><span id="sNl">Flächen</span></div><div id="sOw"><strong id="sO">–</strong>Orte</div><div id="sPw"><strong id="sP">–</strong>ab €/Monat</div></div>
+  <div class="zettel">
+   <a class="zt" href="#inserieren"><b>Sie haben eine Fläche?</b><span>Kostenlos inserieren und den Wert schätzen lassen →</span></a>
+   <!-- Weg A (Paket): Flächenwerk ist selbst Vertragspartner. Muss dort stehen, wo das Paket angeboten wird (§ 5 UWG). -->
+   <button class="zt y" type="button" id="hP"><b>Alles aus einer Hand</b><span>Fläche, Druck und Montage zum Festpreis. Hier ist Flächenwerk Ihr Vertragspartner: ein Angebot, eine Rechnung.</span></button>
+  </div>
+  <p class="ctc" id="ctcH" hidden></p>
  </div>
  <div class="map"><svg id="map" viewBox="0 0 500 400" role="group" aria-label="Karte der Region Trier mit Werbeflächen. Pfeiltasten wechseln den Ort, Enter filtert."></svg></div>
 </div></header>
@@ -169,14 +178,14 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or);
   <div class="bar" style="margin:0"><label for="sort" style="margin:0">Sortieren</label><select id="sort" style="width:auto"><option value="tkp">Günstigster Preis je 1.000 Blicke</option><option value="preis">Preis aufsteigend</option><option value="reich">Meiste Kontakte</option></select></div></div>
  <div class="bar" id="chips"></div>
  <!-- Einmal erklärt, überall gleich benannt: "Preis je 1.000 Blicke" statt TKP/Kontaktpreis. -->
- <p class="note" style="max-width:62em;margin:-6px 0 18px"><b>Preis je 1.000 Blicke</b> = Monatspreis geteilt durch die geschätzten Blicke im Monat, mal 1.000. Damit lassen sich ein Schaufenster und ein Taxi fair vergleichen. <b>Nur für Gewerbetreibende. Preise der Anbieter, Umsatzsteuer nach Angabe des Anbieters.</b></p>
+ <p class="note" style="max-width:62em;margin:-6px 0 18px"><b>Preis je 1.000 Blicke</b> = Monatspreis geteilt durch die geschätzten Blicke im Monat, mal 1.000. Damit lassen sich ein Schaufenster und eine Bauzaunplane fair vergleichen. <b>Nur für Gewerbetreibende. Preise der Anbieter, Umsatzsteuer nach Angabe des Anbieters.</b></p>
  <div class="wall" id="wall"></div>
  <p class="note" id="srcNote"></p>
 </div></section>
 
 <section class="band cmp" id="vergleich" hidden><div class="in">
  <h2>Vergleich</h2>
- <p class="note">Bis zu drei Flächen mit „Vergleichen“ auf der Anschlagwand auswählen. Der Preis je 1.000 Blicke ist die ehrlichste Zahl, um ein Schaufenster mit einem Taxi zu vergleichen.</p>
+ <p class="note">Bis zu drei Flächen mit „Vergleichen“ auf der Anschlagwand auswählen. Der Preis je 1.000 Blicke ist die ehrlichste Zahl, um ein Schaufenster mit einer Bande am Sportplatz zu vergleichen.</p>
  <div id="cmp" class="scroll"></div>
 </div></section>
 
@@ -315,7 +324,7 @@ const ZIEL={auto:["bauzaun","fahrzeug","wand"],fuss:["schaufenster","digital","i
 const DEMO=[
 ["Schaufenster-Plakat A1 nahe Hauptmarkt","schaufenster","Trier-Mitte","Simeonstraße",89,4200,"A1 Plakat, beleuchtet",1],
 ["Bauzaunbanner an der Zurmaiener Straße","bauzaun","Trier-Nord","Zurmaiener Str.",149,9000,"3 × 1 m Mesh",3],
-["Taxi-Heckscheibe, 10 Fahrzeuge","fahrzeug","Trier-Mitte","Stadtgebiet",59,2500,"Folie 90 × 30 cm, je Fahrzeug",3],
+["Heckscheibe Lieferwagen, 6 Fahrzeuge","fahrzeug","Trier-Mitte","Stadtgebiet",59,2500,"Folie 90 × 30 cm, je Fahrzeug",3],
 ["Bandenwerbung Sportplatz","verein","Konz","Sportanlage",39,120,"Bande 4 × 0,8 m",12],
 ["Screen in Bar am Viehmarkt","digital","Trier-Mitte","Viehmarkt",79,1500,"10-Sek-Spot, 6× pro Stunde",1],
 ["Giebelwand an der Bitburger Straße","wand","Trier-West","Bitburger Str.",390,18000,"6 × 4 m",6],
@@ -386,7 +395,7 @@ function drawMap(){
  let h=`<rect width="500" height="400" fill="#ffe3d3"/><path d="M0 0H70L95 140 60 260 70 400H0Z" fill="#ffd2bb"/><text x="12" y="200" font-size="13" fill="#9a4a2a" font-weight="700">Luxemburg</text>
  <path d="${path(mosel)}" fill="none" stroke="#2140e8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
  <path d="${path(saar)}" fill="none" stroke="#2140e8" stroke-width="5" stroke-linecap="round" opacity=".8"/>
- <text x="300" y="150" font-size="13" fill="#2140e8" font-style="italic" transform="rotate(32 300 150)">Mosel</text><text x="166" y="392" font-size="12" fill="#2140e8" font-style="italic">Saar</text>`;
+ <text x="274" y="124" font-size="13" fill="#2140e8" font-style="italic" transform="rotate(-30 274 124)">Mosel</text><text x="166" y="392" font-size="12" fill="#2140e8" font-style="italic">Saar</text>`;
  const keys=Object.keys(ORTE);if(pinOrt&&keys.includes(pinOrt))mapI=keys.indexOf(pinOrt);
  const refocus=!!document.activeElement?.closest?.("#map .pin");
  keys.forEach((o,i)=>{const[x,y]=DISP[o]||proj(ORTE[o]),n=cnt[o]||0,main=o.startsWith("Trier"),r=main?9:7+Math.min(n,4);
@@ -431,7 +440,7 @@ function render(){
   $("#cbW").textContent="";render();document.querySelector(`[data-c="${CSS.escape(id)}"]`)?.focus({preventScroll:true})});
  // Zähler nur aus echten Inseraten: Beispiele als Bestand auszugeben, wäre eine falsche Behauptung.
  const filt=fl.length>0;
- if(!usingDb){$("#sN").textContent="Beispiele";$("#sNl").textContent="zur Vorschau";$("#sOw").hidden=$("#sPw").hidden=true}
+ if(!usingDb){$("#sN").textContent=L.length;$("#sNl").textContent=L.length===1?"Beispielfläche":"Beispielflächen";$("#sOw").hidden=$("#sPw").hidden=true}
  else{$("#sN").textContent=L.length;$("#sNl").textContent=filt?`Treffer von ${F.length} Flächen`:(L.length===1?"Fläche":"Flächen");$("#sOw").hidden=$("#sPw").hidden=false;
   $("#sO").textContent=new Set(L.map(f=>f.ort)).size;$("#sP").textContent=L.length?Math.min(...L.map(f=>f.preis))+" €":"–"}
  $("#srcNote").textContent=(usingDb?"":"Beispielflächen zur Vorschau. ")+"* Kontakte pro Tag sind Angaben der Anbieter, keine gemessene Reichweite.";
@@ -546,7 +555,7 @@ $("#tf").onsubmit=async e=>{e.preventDefault();const doc={typ:"tipp",titel:"Flä
  try{await push("anfragen",doc);$("#tf").reset();$("#tMsg").innerHTML='<div class="ok">Danke! Wir schauen uns die Fläche an.</div>'}catch(err){direkt($("#tMsg"),"Flächenwerk: Flächen-Tipp",body)}};
 ["qOrt","qTyp","qMax","sort"].forEach(i=>$("#"+i).addEventListener("input",render));
 ["kB","kZ","kO"].forEach(i=>$("#"+i).addEventListener("input",plan));
-$("#sf").onsubmit=e=>e.preventDefault();
+$("#sf").onsubmit=e=>{e.preventDefault();document.getElementById("wand")?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
 $("#cbGo").onclick=()=>{const v=$("#vergleich");v.scrollIntoView();const h=v.querySelector("h2");h.tabIndex=-1;h.focus({preventScroll:true})};
 $("#cbX").onclick=()=>{sel=[];render()};
 drawKontakt();render();
