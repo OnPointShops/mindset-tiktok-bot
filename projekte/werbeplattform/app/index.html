@@ -17,14 +17,25 @@
 :root{--ease-out:cubic-bezier(.23,1,.32,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+/* Sprungziele landen unter der festen Leiste statt dahinter (Nav-Höhe + etwas Luft). */
+html{scroll-padding-top:76px}
+::selection{background:#ffe600;color:#141414}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
 h1,h2,h3{font-stretch:75%;font-weight:850;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
 h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:19px;font-stretch:85%}
 nav{position:sticky;top:0;z-index:20;background:#141414;color:#f2f0ea}
-nav .in{display:flex;gap:6px;align-items:center;padding:8px max(5vw,16px);flex-wrap:wrap}
-nav b{font-stretch:70%;font-weight:900;font-size:22px;margin-right:auto;letter-spacing:.5px}nav b i{color:var(--or);font-style:normal}
-nav a{transition:background-color 150ms ease,color 150ms ease;color:inherit;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600}nav a.on{background:var(--or);color:#141414}
+nav .in{display:flex;gap:6px;align-items:center;padding:8px max(5vw,16px)}
+nav b{font-stretch:70%;font-weight:900;font-size:22px;margin-right:auto;letter-spacing:.5px;flex:none}nav b i{color:var(--or);font-style:normal}
+nav .lk{display:flex;gap:2px}
+/* Aktiver Abschnitt nur unterstrichen: eine dauerhaft orange Fläche konkurrierte mit dem Orange des Kopfbands. */
+nav a{transition:background-color 150ms ease,color 150ms ease,text-decoration-color 150ms ease;color:inherit;text-decoration:underline 3px transparent;text-underline-offset:7px;padding:10px 12px;border-radius:6px;font-weight:600;white-space:nowrap}nav a.on{text-decoration-color:var(--or)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:8px;font-weight:800;text-decoration:none;background:#141414;color:#fff;box-shadow:0 5px 0 #0006}
+.btn.alt{background:transparent;color:#141414;border:2px solid #141414;box-shadow:none}
+.ways{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.lnk{background:none;border:0;padding:0;min-height:44px;color:inherit;font:600 15px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ctc{font-size:15px;margin:12px 0 0}.ctc a{color:inherit;font-weight:700;text-underline-offset:3px;display:inline-block;padding:6px 0}
+dialog .ctc a{color:var(--co)}
 .hero{background:var(--orD);color:#141414}
 .hg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero p.lead{font-size:18px;max-width:34em}
@@ -32,12 +43,20 @@ nav a{transition:background-color 150ms ease,color 150ms ease;color:inherit;text
 label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
 input,select,textarea{width:100%;font:16px Archivo,sans-serif;padding:10px 11px;min-height:44px;border:1.5px solid #bdb8ad;border-radius:8px;background:var(--card);color:var(--ink)}
 .srch input,.srch select{background:#fff;color:#141414}
+/* Platzhalter mit mindestens 4.5:1 auf der Feldfarbe, hell wie dunkel (Browser-Standard ist zu blass). */
+::placeholder{color:light-dark(#6b6b6b,#a9a59c);opacity:1}.srch ::placeholder{color:#6b6b6b}
+fieldset{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px 4px;margin:4px 0 10px}legend{font-size:13px;font-weight:700;padding:0 4px}
+.hint{margin:4px 0 0}
 input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--co);outline-offset:2px}
 button{-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out),background-color 150ms ease,color 150ms ease;font:700 16px Archivo,sans-serif;min-height:44px;padding:10px 18px;border-radius:8px;border:0;cursor:pointer;background:var(--ink);color:var(--bg)}
 button:active:not(:disabled){transform:scale(.97)}button:disabled{opacity:.6;cursor:default}
 button.alt{background:transparent;color:var(--ink);border:1.5px solid currentColor}button.co{background:#2140e8;color:#fff}
 .map{position:relative;aspect-ratio:10/8;background:#ffe3d3;border:3px solid #141414;border-radius:14px;overflow:hidden;box-shadow:10px 10px 0 #141414}
-.map svg{position:absolute;inset:0;width:100%;height:100%}.pin{cursor:pointer;outline:none}.pin circle{transition:fill 150ms ease}.pin.on circle,.pin:focus-visible circle{fill:var(--co)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}.pin{cursor:pointer;outline:none}.pin .dot{transition:fill 150ms ease}.pin.on .dot,.pin:focus-visible .dot{fill:var(--co)}
+/* Unsichtbarer Trefferkreis: die Nadel selbst ist auf dem Handy nur ~10 px groß. */
+.pin .hitc{fill:transparent}
+/* Fokus sichtbar als Ring, nicht nur als Farbwechsel (Farbe allein reicht nicht für alle). */
+.pin .ring{fill:none;stroke:#2140e8;stroke-width:3;opacity:0}.pin:focus-visible .ring{opacity:1}
 .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:20px;font-size:14px}.stats strong{display:block;font-size:30px;font-stretch:70%;font-weight:900;line-height:1}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
 .chip{background:var(--soft);color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding:8px 14px}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -48,10 +67,23 @@ button.alt{background:transparent;color:var(--ink);border:1.5px solid currentCol
 .price{font-size:28px;font-weight:900;font-stretch:70%;white-space:nowrap}.price small{font-size:14px;font-weight:600;color:var(--mut)}
 .kv{display:grid;grid-template-columns:auto auto;gap:2px 12px;font-size:14px;margin:4px 0}.kv span:nth-child(even){text-align:right;font-weight:700}
 .acts{display:flex;gap:8px;margin-top:auto;padding-top:8px}.acts button{flex:1;padding:8px 10px;font-size:15px}
+.tot{font-size:14px;color:var(--mut);margin-top:-4px}
+/* Fußzeile der Karte: zwei gleich breite Ziele mit 44 px, statt winziger Links am Rand. */
+.cf{display:grid;grid-template-columns:1fr 1fr;margin:6px -16px -16px;border-top:1px solid var(--line)}
+.cf button{background:transparent;color:var(--mut);min-height:44px;font-size:14px;font-weight:600;border-radius:0;padding:6px}.cf button+button{border-left:1px solid var(--line)}
+.cpy{font-size:13px;min-height:36px;margin-top:8px}
 .tag{display:inline-block;font-size:12px;font-weight:700;background:#ffe600;color:#141414;padding:2px 7px;border-radius:3px}
 .note{font-size:13px;color:var(--mut)}
 .cmp{background:var(--soft)}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 td.n,th.n{text-align:right;white-space:nowrap}.best{background:#ffe60055;font-weight:800}
+.bst{display:inline-block;font-size:11px;font-weight:800;background:#ffe600;color:#141414;border-radius:3px;padding:0 5px;margin-inline-start:6px;vertical-align:1px}
+.cmpC{display:none}.cmpC article{background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:12px}.cmpC h3{margin:0 0 6px}
+.cmpC dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:0;font-size:15px}.cmpC dd{margin:0;text-align:right;font-weight:700}
+/* Feste Vergleichsleiste: zeigt, was ausgewählt ist, ohne dass man suchen muss. */
+.cbar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;background:#141414;color:#f2f0ea;border-radius:12px;padding:6px 8px 6px 16px;box-shadow:0 6px 0 #ff5a1f;width:max-content;max-width:calc(100vw - 24px)}
+.cbar[hidden]{display:none}.cbar b{font-weight:800;margin-right:4px}.cbar button{background:transparent;color:#f2f0ea;padding:8px 12px}.cbar button.co{background:#2140e8;color:#fff}
+.cbar .cw{flex-basis:100%;font-size:13px;color:#ffe600;padding:0 8px 4px}.cbar .cw:empty{display:none}
+body.hascmp footer{padding-bottom:110px}
 .calc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,48px)}
 .res{background:#141414;color:#f2f0ea;border:1px solid #3a3a3a;border-radius:14px;padding:22px}.res .big{font-size:clamp(40px,7vw,64px);font-weight:900;font-stretch:65%;line-height:1}
 .res button.co{background:#2140e8;color:#fff}.res button.alt{color:#f2f0ea;border-color:#f2f0ea}.res ul{list-style:none;padding:0;margin:14px 0 0}.res li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #fff3}
@@ -62,7 +94,11 @@ dialog{border:3px solid var(--ink);border-radius:12px;max-width:min(560px,94vw);
 dialog[open]{opacity:1;transform:none;transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out)}
 @starting-style{dialog[open]{opacity:0;transform:scale(.96)}}
 dialog[open]::backdrop{transition:opacity 220ms ease}@starting-style{dialog[open]::backdrop{opacity:0}}
-.ok{transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out);background:#d9f7d9;color:#0b3d0b;padding:12px;border-radius:8px;margin-top:12px}
+.ok,.err,.msg{transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out);padding:12px 14px;border-radius:8px;margin-top:12px;font-size:15px}
+.ok{background:#d9f7d9;color:#0b3d0b}.ok h4,.err h4{margin:8px 0 4px;font-size:16px}.ok ol{margin:4px 0 0;padding-inline-start:1.3em}
+/* Fehler eigene Klasse: Rot mit Text, der sagt, was jetzt zu tun ist. Lesbar hell wie dunkel. */
+.err{background:light-dark(#fde2e2,#3a1616);color:light-dark(#5c0000,#ffd9d9);border:1.5px solid light-dark(#e9a3a3,#7a2a2a)}.err a{color:inherit;font-weight:800}
+.msg{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
 .adm{display:none}body.owner .adm{display:block}
 .wert{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:20px;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:18px;margin:0 0 26px;max-width:820px}
 .wert .big{font-size:clamp(30px,5vw,44px);font-weight:900;font-stretch:65%;line-height:1;white-space:nowrap}
@@ -73,12 +109,22 @@ dialog[open]::backdrop{transition:opacity 220ms ease}@starting-style{dialog[open
 .card.hit{outline:4px solid var(--co);outline-offset:3px}
 @starting-style{.ok{opacity:0;transform:translateY(4px)}}
 @media(max-width:700px){.wert,.ld{grid-template-columns:1fr}}
-footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or)}
+footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or);display:inline-block;padding:6px 0}
+.fk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 28px}.fk p{margin:0}.fl{display:flex;gap:18px;flex-wrap:wrap}
 .scroll{overflow-x:auto}
 @media(max-width:820px){.hg,.calc{grid-template-columns:1fr}.how{grid-template-columns:1fr}}
+/* Handy: Leiste einzeilig, Links seitlich scrollbar. Zwei Zeilen Navigation fraßen ein Viertel des Bildschirms. */
+@media(max-width:600px){html{scroll-padding-top:64px}nav .in{padding:6px 0 6px 16px;gap:4px}nav b{font-size:20px}
+ nav .lk{overflow-x:auto;scrollbar-width:none;padding-right:16px;-webkit-mask:linear-gradient(90deg,#000 85%,#0000)}nav .lk::-webkit-scrollbar{display:none}
+ nav a{padding:10px 9px;font-size:15px}.cmpT{display:none}.cmpC{display:block}.ways .btn{flex:1 1 100%}}
 @media(max-width:600px){.srch,.f2{grid-template-columns:1fr}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}.stack td:empty{display:none}}
-@media(hover:hover) and (pointer:fine){nav a:hover{background:var(--or);color:#141414}.pin:hover circle{fill:var(--co)}
- .chip:hover{border-color:var(--ink)}}
+/* Hover nur mit Maus: auf dem Handy bliebe der Zustand nach dem Tippen hängen. */
+@media(hover:hover) and (pointer:fine){nav a:hover{background:#ffffff1a}.pin:hover .dot{fill:var(--co)}
+ .chip:hover{border-color:var(--ink)}
+ button:hover:not(:disabled){background:#2140e8;color:#fff}button.co:hover:not(:disabled){background:#1630c4}
+ button.alt:hover:not(:disabled),.cf button:hover{background:var(--soft);color:var(--ink)}.res button.alt:hover:not(:disabled),.cbar button:hover{background:#ffffff1f;color:#f2f0ea}
+ .chip:hover:not(.on){background:var(--soft);color:var(--ink)}.chip.on:hover{background:var(--ink);color:var(--bg)}.lnk:hover:not(:disabled){background:none;color:inherit;text-decoration-thickness:2px}
+ .btn:hover{background:#2140e8}.btn.alt:hover{background:#ffffff40}}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.card{transition:transform 200ms var(--ease-out)}.card:hover{transform:translateY(-2px)}}
 /* Ein einziger Auftritt: Nadeln fallen beim ersten Laden gestaffelt auf die Karte. Danach nie wieder. */
 @keyframes drop{from{opacity:0;transform:translateY(-10px)}}
@@ -88,33 +134,41 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or)}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="in"><b>FLÄCHEN<i>WERK</i></b><a href="#suchen">Flächen finden</a><a href="#kampagne">Werbung planen</a><a href="#inserieren">Fläche anbieten</a><a href="#verwaltung" class="adm">Verwaltung</a></div></nav>
+<nav aria-label="Hauptnavigation"><div class="in"><b>FLÄCHEN<i>WERK</i></b><div class="lk"><a href="#suchen">Flächen finden</a><a href="#kampagne">Werbung planen</a><a href="#inserieren">Fläche anbieten</a><a href="#verwaltung" class="adm">Verwaltung</a></div></div></nav>
+
+<main>
 
 <header class="hero band" id="suchen"><div class="in hg">
  <div>
-  <h1>Werbeflächen in Trier und Umgebung finden, vergleichen, buchen.</h1>
+  <h1>Werbeflächen in Trier und Umgebung finden, vergleichen, anfragen.</h1>
   <p class="lead">Vom Schaufenster bis zur Hauswand, vom Taxi bis zur Vereinsbande. Alle Preise offen, alle Flächen auf einen Blick. Anbieter inserieren kostenlos.</p>
+  <!-- Zwei Wege statt einer Suchmaske: Wer wirbt, will Flächen sehen; wer eine Fläche hat, will inserieren. -->
+  <div class="ways"><a class="btn" href="#wand">Flächen ansehen</a><a class="btn alt" href="#inserieren">Ich habe eine Fläche →</a></div>
+  <p style="margin:12px 0 0"><button class="lnk" type="button" id="hP">Alles aus einer Hand: Fläche, Druck, Montage zum Festpreis</button></p>
+  <p class="ctc" id="ctcH" hidden></p>
   <form class="srch" id="sf">
    <div><label for="qOrt">Ort</label><select id="qOrt"><option value="">Ganze Region</option></select></div>
    <div><label for="qTyp">Art der Fläche</label><select id="qTyp"><option value="">Alle</option></select></div>
    <div><label for="qMax">Budget bis €/Monat</label><input id="qMax" type="number" min="0" step="10" placeholder="z. B. 150"></div>
   </form>
-  <div class="stats"><div><strong id="sN">0</strong>Flächen</div><div><strong id="sO">0</strong>Orte</div><div><strong id="sP">–</strong>ab €/Monat</div></div>
+  <div class="stats" aria-live="polite"><div><strong id="sN">–</strong><span id="sNl">Flächen</span></div><div id="sOw"><strong id="sO">–</strong>Orte</div><div id="sPw"><strong id="sP">–</strong>ab €/Monat</div></div>
  </div>
- <div class="map" aria-label="Karte der Region Trier mit Werbeflächen"><svg id="map" viewBox="0 0 500 400" role="img"></svg></div>
+ <div class="map"><svg id="map" viewBox="0 0 500 400" role="group" aria-label="Karte der Region Trier mit Werbeflächen. Pfeiltasten wechseln den Ort, Enter filtert."></svg></div>
 </div></header>
 
-<section class="band"><div class="in">
+<section class="band" id="wand"><div class="in">
  <div class="bar" style="justify-content:space-between"><h2 style="margin:0">Die Anschlagwand</h2>
-  <div class="bar" style="margin:0"><label for="sort" style="margin:0">Sortieren</label><select id="sort" style="width:auto"><option value="tkp">Günstigste pro 1.000 Kontakte</option><option value="preis">Preis aufsteigend</option><option value="reich">Meiste Kontakte</option></select></div></div>
+  <div class="bar" style="margin:0"><label for="sort" style="margin:0">Sortieren</label><select id="sort" style="width:auto"><option value="tkp">Günstigster Preis je 1.000 Blicke</option><option value="preis">Preis aufsteigend</option><option value="reich">Meiste Kontakte</option></select></div></div>
  <div class="bar" id="chips"></div>
+ <!-- Einmal erklärt, überall gleich benannt: "Preis je 1.000 Blicke" statt TKP/Kontaktpreis. -->
+ <p class="note" style="max-width:62em;margin:-6px 0 18px"><b>Preis je 1.000 Blicke</b> = Monatspreis geteilt durch die geschätzten Blicke im Monat, mal 1.000. Damit lassen sich ein Schaufenster und ein Taxi fair vergleichen.</p>
  <div class="wall" id="wall"></div>
  <p class="note" id="srcNote"></p>
 </div></section>
 
-<section class="band cmp" id="vergleich"><div class="in">
+<section class="band cmp" id="vergleich" hidden><div class="in">
  <h2>Vergleich</h2>
- <p class="note">Bis zu drei Flächen mit „Vergleichen“ auf der Anschlagwand auswählen. Der Kontaktpreis (TKP) zeigt, was 1.000 Blicke kosten: die ehrlichste Zahl, um ein Schaufenster mit einem Taxi zu vergleichen.</p>
+ <p class="note">Bis zu drei Flächen mit „Vergleichen“ auf der Anschlagwand auswählen. Der Preis je 1.000 Blicke ist die ehrlichste Zahl, um ein Schaufenster mit einem Taxi zu vergleichen.</p>
  <div id="cmp" class="scroll"></div>
 </div></section>
 
@@ -129,7 +183,7 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or)}
    <div class="w"><label for="kO">Region</label><select id="kO"><option value="">Ganze Region</option></select></div>
   </div>
  </div>
- <div class="res" aria-live="polite"><div class="note" style="color:#bbb">Erreichbare Kontakte pro Monat</div><div class="big" id="kR">0</div><div id="kT" style="margin-top:6px"></div><ul id="kL"></ul><button class="co" id="kP" type="button" style="margin-top:16px;width:100%">Paket inklusive Druck zusammenstellen lassen</button><div class="note" style="color:#bbb;margin-top:6px">Wir kümmern uns um Flächen, Druck und Montage. Festpreis vorab, unverbindlich.</div><button class="alt" id="kS" type="button" style="margin-top:12px;width:100%">Nichts Passendes? Suchauftrag hinterlassen</button></div>
+ <div class="res" aria-live="polite"><div class="note" style="color:#bbb">Sichtkontakte pro Monat (Anbieterangaben, geschätzt)</div><div class="big" id="kR">0</div><div id="kT" style="margin-top:6px"></div><ul id="kL"></ul><button class="co" id="kP" type="button" style="margin-top:16px;width:100%">Paket inklusive Druck zusammenstellen lassen</button><div class="note" style="color:#bbb;margin-top:6px">Wir kümmern uns um Flächen, Druck und Montage. Festpreis vorab, unverbindlich.</div><button class="alt" id="kS" type="button" style="margin-top:12px;width:100%">Nichts Passendes? Suchauftrag hinterlassen</button></div>
 </div></section>
 
 <section class="band cmp" id="inserieren"><div class="in">
@@ -140,7 +194,7 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or)}
  <div class="wert" id="wert"><div>
   <h3>Was ist meine Fläche wert?</h3>
   <div class="f2"><div><label for="wA">Art</label><select id="wA"></select></div><div><label for="wO">Ort</label><select id="wO"></select></div>
-  <div class="w"><label for="wK">Wie viele Menschen sehen sie am Tag? (Schätzung)</label><input id="wK" type="number" min="1" value="1000"></div></div>
+  <div class="w"><label for="wK">Wie viele Menschen sehen sie am Tag? (Schätzung)</label><input id="wK" type="number" min="1" value="1000" aria-describedby="wKh"><p class="note hint" id="wKh">Faustwerte: ruhige Straße ~300 · Einkaufsstraße ~3.000 · Hauptstraße ~10.000 Menschen am Tag. Zählen Sie im Zweifel 10 Minuten zur Hauptzeit und rechnen Sie hoch.</p></div></div>
  </div><div aria-live="polite"><div class="note">Orientierungswert pro Monat</div><div class="big" id="wR">–</div><p class="note" id="wT"></p><button class="alt" type="button" id="wGo">Mit diesem Preis inserieren</button></div></div>
  <form id="af" class="f2" style="max-width:820px">
   <div><label for="aT">Titel der Fläche *</label><input id="aT" required maxlength="80" placeholder="z. B. Schaufenster am Viehmarkt"></div>
@@ -148,19 +202,24 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or)}
   <div><label for="aO">Ort *</label><select id="aO" required></select></div>
   <div><label for="aL">Lage / Straße</label><input id="aL" maxlength="80" placeholder="Straße oder Nähe"></div>
   <div><label for="aP">Preis €/Monat *</label><input id="aP" type="number" min="1" required></div>
-  <div><label for="aK">Kontakte pro Tag (Schätzung) *</label><input id="aK" type="number" min="1" required></div>
+  <div><label for="aK">Kontakte pro Tag (Schätzung) *</label><input id="aK" type="number" min="1" required aria-describedby="aKh"><p class="note hint" id="aKh">Faustwerte: ruhige Straße ~300 · Einkaufsstraße ~3.000 · Hauptstraße ~10.000</p></div>
   <div><label for="aM">Format / Maße</label><input id="aM" maxlength="60" placeholder="z. B. A1, 3×1 m, 10-Sek-Spot"></div>
   <div><label for="aD">Mindestlaufzeit (Monate)</label><input id="aD" type="number" min="1" value="1"></div>
   <div class="w"><label for="aB">Beschreibung</label><textarea id="aB" rows="3" maxlength="600" placeholder="Wer kommt vorbei? Beleuchtet? Druck inklusive?"></textarea></div>
   <div><label for="aN">Ihr Name / Firma *</label><input id="aN" required maxlength="80" autocomplete="organization"></div>
-  <div><label for="aE">E-Mail oder Telefon *</label><input id="aE" required maxlength="80"></div>
+  <div><label for="aE">E-Mail oder Telefon *</label><input id="aE" required maxlength="80" autocomplete="email"></div>
   <div class="w chk">
    <label><input type="checkbox" required> Ich darf die Fläche vermieten (Eigentum, Mietvertrag oder Zustimmung des Eigentümers liegt vor).</label>
-   <div style="margin:4px 0 10px"><label for="aG">Was trifft auf die Fläche zu? (Mehrfachauswahl mit Strg/Cmd)</label><select id="aG" multiple size="4"><option value="gross">Außen und größer als 1 m² (meist Bauantrag nötig)</option><option value="denkmal">Am Kulturdenkmal oder in der Altstadt (Denkmalschutz)</option><option value="strasse">Im öffentlichen Straßenraum (Sondernutzung der Gemeinde)</option><option value="miete">Mietobjekt oder Eigentümergemeinschaft (Zustimmung nötig)</option></select></div>
-   <label><input type="checkbox" required> Nötige Genehmigungen (z. B. Baugenehmigung für Außenwerbung, Sondernutzung) liegen vor oder kläre ich vor der Buchung.</label>
-   <label><input type="checkbox" required> Ich handle als Unternehmer, Verein oder Selbstständiger. Ich akzeptiere die Nutzungsbedingungen und die Datenschutzhinweise.</label>
+   <!-- Checkboxen statt Mehrfachauswahl mit Strg/Cmd: die kennt kaum jemand, auf dem Handy gibt es sie nicht. -->
+   <fieldset id="aG"><legend>Was trifft auf die Fläche zu? (alles Zutreffende ankreuzen)</legend>
+    <label><input type="checkbox" value="gross"> Außen und größer als 1 m² (meist Bauantrag nötig)</label>
+    <label><input type="checkbox" value="denkmal"> Am Kulturdenkmal oder in der Altstadt (Denkmalschutz)</label>
+    <label><input type="checkbox" value="strasse"> Im öffentlichen Straßenraum (Sondernutzung der Gemeinde)</label>
+    <label><input type="checkbox" value="miete"> Mietobjekt oder Eigentümergemeinschaft (Zustimmung nötig)</label></fieldset>
+   <label id="aGen"><input type="checkbox" id="aGenX" required> Nötige Genehmigungen (z. B. Baugenehmigung für Außenwerbung, Sondernutzung) liegen vor oder kläre ich vor der Buchung.</label>
+   <label><input type="checkbox" required> <span>Ich handle als Unternehmer, Verein oder Selbstständiger. Ich akzeptiere die <span class="agbL">Nutzungsbedingungen und die Datenschutzhinweise</span>.</span></label>
   </div>
-  <div class="w"><button class="co" type="submit">Inserat zur Prüfung senden</button> <span class="note" id="aMsg"></span></div>
+  <div class="w"><button class="co" type="submit">Inserat zur Prüfung senden</button><div id="aMsg" role="status"></div></div>
  </form>
  <details style="max-width:820px;margin-top:26px"><summary style="cursor:pointer;font-weight:800;font-size:19px;min-height:44px;display:flex;align-items:center">Sie kennen eine freie Fläche? Tipp geben</summary>
  <form id="tf" class="f2" style="margin-top:10px">
@@ -168,7 +227,7 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or)}
   <div class="w"><label for="tB">Wo genau, was fällt auf? *</label><textarea id="tB" rows="2" required maxlength="400" placeholder="z. B. leerer Bauzaun an der Ecke …, Giebelwand neben …"></textarea></div>
   <div class="w"><label for="tK">Ihr Kontakt (freiwillig, für Rückfragen)</label><input id="tK" maxlength="80"></div>
   <p class="note w">Bitte keine Fotos von Personen oder Kennzeichen und keine Namen von Privatleuten. Wir sprechen den Inhaber selbst an.</p>
-  <div class="w"><button type="submit">Tipp senden</button> <span class="note" id="tMsg"></span></div>
+  <div class="w"><button type="submit">Tipp senden</button><div id="tMsg" role="status"></div></div>
  </form></details>
 </div></section>
 
@@ -192,26 +251,47 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or)}
  <div><label for="lK">Kategorie</label><input id="lK" maxlength="40" placeholder="z. B. Sportverein"></div><div><label for="lO">Ort</label><select id="lO"></select></div>
  <div class="w"><label for="lW">Warum diese?</label><input id="lW" maxlength="160"></div><div class="w"><label for="lQ">Quelle (https-Link)</label><input id="lQ" maxlength="200" type="url"></div>
  <div class="w"><button type="submit">Speichern</button></div></form></details>
+ <!-- Kontakt und Impressum: öffentlich lesbar (info/kontakt), nur hier vom Betreiber gepflegt.
+      Bewusst nicht im Code: persönliche Daten gehören nicht in eine Datei im Repo. -->
+ <details id="cDet" style="margin:0 0 28px"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">Kontakt und Impressum</summary>
+ <p class="note">Erscheint im Fuß der Seite, im Kopfband und im Anfrage-Dialog. Leere Felder werden nicht angezeigt. Links nur mit https.</p>
+ <form id="kof" class="f2" style="margin-top:8px">
+  <div class="w"><label for="cN">Anbietername (wie im Impressum) *</label><input id="cN" required maxlength="100"></div>
+  <div><label for="cT">Telefon</label><input id="cT" type="tel" maxlength="30" placeholder="z. B. 0651 1234567"></div>
+  <div><label for="cW">WhatsApp (nur Ziffern mit Ländervorwahl)</label><input id="cW" inputmode="numeric" pattern="[0-9]{8,15}" maxlength="15" placeholder="z. B. 491701234567"></div>
+  <div class="w"><label for="cE">E-Mail</label><input id="cE" type="email" maxlength="100"></div>
+  <div class="w"><label for="cA">Adresse</label><textarea id="cA" rows="2" maxlength="200" placeholder="Straße Nr., PLZ Ort"></textarea></div>
+  <div class="w"><label for="cI">Impressum (https-Link)</label><input id="cI" type="url" pattern="https://.+" maxlength="300"></div>
+  <div class="w"><label for="cDs">Datenschutz (https-Link)</label><input id="cDs" type="url" pattern="https://.+" maxlength="300"></div>
+  <div class="w"><label for="cG">Nutzungsbedingungen (https-Link)</label><input id="cG" type="url" pattern="https://.+" maxlength="300"></div>
+  <div class="w"><button type="submit">Kontakt speichern</button><div id="cMsg" role="status"></div></div>
+ </form></details>
  <h3>Neue Inserate</h3><div id="vE" class="scroll"></div>
  <h3 style="margin-top:24px">Anfragen und Meldungen</h3><div id="vA" class="scroll"></div>
 </div></section>
 
-<footer class="band"><div class="in">Flächenwerk – Werbeflächen-Marktplatz für Trier und Umgebung. Prototyp. Impressum, Datenschutz und Nutzungsbedingungen folgen vor dem Start.</div></footer>
+</main>
+
+<footer class="band"><div class="in" id="foot">Flächenwerk – Werbeflächen-Marktplatz für Trier und Umgebung. Prototyp. Impressum, Datenschutz und Nutzungsbedingungen folgen vor dem Start.</div></footer>
+
+<!-- Vergleichsleiste: erscheint, sobald etwas ausgewählt ist. -->
+<div class="cbar" id="cbar" hidden><b id="cbN"></b><button type="button" class="co" id="cbGo">Ansehen</button><button type="button" id="cbX">Leeren</button><div class="cw" id="cbW" role="status"></div></div>
 
 <dialog id="dlg"><form id="rf" method="dialog">
  <h3 id="dT">Anfrage</h3><p class="note" id="dS"></p>
  <div class="f2">
   <div><label for="rV">Start ab</label><input id="rV" type="month" required></div>
-  <div><label for="rD">Monate</label><input id="rD" type="number" min="1" value="3" required></div>
-  <div class="w"><label for="rN">Name / Firma *</label><input id="rN" required maxlength="80"></div>
-  <div class="w"><label for="rE">E-Mail oder Telefon *</label><input id="rE" required maxlength="80"></div>
-  <div class="w"><label for="rM">Was wollen Sie bewerben?</label><textarea id="rM" rows="3" maxlength="500"></textarea></div>
+  <div><label for="rD">Monate</label><input id="rD" type="number" min="1" value="3" required aria-describedby="rDh"><p class="note hint" id="rDh"></p></div>
+  <div class="w"><label for="rN" id="rNl">Name / Firma *</label><input id="rN" required maxlength="80" autocomplete="organization"></div>
+  <div class="w"><label for="rE" id="rEl">E-Mail oder Telefon *</label><input id="rE" required maxlength="80" autocomplete="email"></div>
+  <div class="w"><label for="rM" id="rMl">Was wollen Sie bewerben?</label><textarea id="rM" rows="3" maxlength="500"></textarea></div>
  </div>
  <div class="chk" id="rC" style="display:none"><label><input type="checkbox" id="rCx"> Mein Suchauftrag darf anonym (nur Ort und Anzahl) auf der Seite gezählt werden.</label></div>
- <div class="chk" id="rB"><label><input type="checkbox" id="rBx"> Ich frage als Unternehmer, Verein oder Selbstständiger an (§ 14 BGB).</label></div>
+ <div class="chk" id="rB"><label><input type="checkbox" id="rBx"> Ich frage für meine Firma, meinen Verein oder als Selbstständiger an.</label></div>
  <p class="note" id="rSum"></p>
- <div class="bar" style="margin-top:12px"><button class="co" type="submit" id="rGo">Unverbindlich anfragen</button><button class="alt" type="button" id="rX">Abbrechen</button></div>
- <div id="rOk"></div>
+ <div class="bar" id="rBar" style="margin-top:12px"><button class="co" type="submit" id="rGo">Unverbindlich anfragen</button><button class="alt" type="button" id="rX">Abbrechen</button></div>
+ <div id="rOk" role="status"></div>
+ <p class="ctc" id="ctcD" hidden></p>
 </form></dialog>
 
 <script>

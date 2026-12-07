@@ -47,6 +47,26 @@ wenig Pflegeaufwand. Erwartung: **5–15 digitale Anfragen in 90 Tagen** [Annahm
 kommen weiter überwiegend aus dem Kit (eigenes Netz, Besuche, Briefe). Der digitale Teil wird jetzt gebaut,
 weil er ab Monat 3 ohne Kais Zeit weiterläuft – genau das ist der Auftrag.
 
+**Befund 3: Pakete und Probemonat passen nicht zur reinen Vermittlung. [recht: 07.12.2026, vor dem ersten
+Angebot entscheiden]**
+Wer 99 € oder 590 € an Kai zahlt und dafür Fläche, Druck und Montage bekommt, hat einen Vertrag mit Kai –
+auch wenn irgendwo steht, der Vertrag komme mit dem Anbieter zustande. Nimmt Kai den Flächenanteil ein und
+leitet ihn an den Anbieter weiter, ist das entweder ein eigenes Geschäft (dann stimmt der Vermittler-Satz
+nicht, Irreführung über den Vertragspartner, § 5 Abs. 1 UWG) oder Geld-Durchleiten für Dritte, das ohne
+BaFin-Erlaubnis verboten ist (§ 1 Abs. 1 Satz 2 Nr. 6 ZAG; Konzept Abschnitt 6). Deshalb eine der zwei
+Varianten wählen und nie mischen:
+- **Weg A (empfohlen für Probemonat und Pakete):** Kai ist Vertragspartner des Werbekunden („Werbepaket von
+  [Name]“). Er mietet jede Fläche **in eigenem Namen** beim Anbieter (schriftlich, mit Erlaubnis, sie dem
+  Werbekunden zu überlassen) und bezahlt sie selbst. Festpreis, „Zahlung nach Foto“ und Ausfallregel
+  funktionieren nur so. Folgen: Kai haftet für die Leistung, der volle Paketpreis ist sein Umsatz [steuern],
+  Kai trägt Ausfälle. Der Satz „Der Vertrag kommt direkt mit dem Anbieter zustande“ gilt dann **nur für
+  Einzelflächen aus dem Katalog**, nie für Pakete.
+- **Weg B (reine Vermittlung):** Der Werbekunde schließt den Flächenvertrag mit dem Anbieter und bezahlt ihn
+  direkt an diesen. Kai berechnet nur eigene Leistungen (Druck, Montage, Fotonachweis, Organisation) und ggf.
+  Provision an den Anbieter. Dann gibt es keinen Gesamtpreis „inkl. Fläche“ von Kai und keinen Probemonat zu
+  einem Einheitspreis.
+- **In beiden Wegen:** Kai nimmt nie Geld an, das dem Anbieter zusteht.
+
 ---
 
 ## 1. Positionierung und Angebotsarchitektur
@@ -54,7 +74,8 @@ weil er ab Monat 3 ohne Kais Zeit weiterläuft – genau das ist der Auftrag.
 ### Positionierung in einem Satz
 
 > **Werbung in Trier für kleine Budgets: ein Ansprechpartner sucht die Fläche, lässt drucken, hängt auf und
-> schickt das Foto. Ab 99 €.** [recht prüfen]
+> schickt das Foto. Ab 99 € [USt-Zusatz nach `steuern`].** [recht: zulässig, wenn der Probemonat zu 99 €
+> tatsächlich buchbar ist und die Preisregel unten eingehalten wird]
 
 Wofür Flächenwerk steht (in dieser Reihenfolge, so auch auf der Seite):
 1. **Klein und lokal:** Flächen im Viertel, am Arbeitsweg, am Sportplatz – nicht das Großplakat für Tausende.
@@ -76,15 +97,15 @@ Für wen (Reihenfolge nach Kaufwahrscheinlichkeit [Annahme]):
 
 | Stufe | Angebot | Inhalt | Preis | Zweck |
 |---|---|---|---|---|
-| **Einstieg** | **Trier-Test (Probemonat)** | 4 Wochen, **eine** Fläche nach Wahl: Plakat A1 innen in einem Schaufenster **oder** Spot auf 2–3 Bildschirmen in Gastro/Kiosk eines Viertels. Druck bzw. Spot aus Logo und Text inklusive. Fotonachweis zu Beginn und am Ende, eigener QR-Code mit Scanzahl. | **99 €** [Beispiel] [recht prüfen] [steuern] | Kaufhürde senken. Aus Fremden werden Kunden, die Kai kennen. |
+| **Einstieg** | **Trier-Test (Probemonat)** | 4 Wochen, **eine** Fläche nach Wahl: Plakat A1 innen in einem Schaufenster **oder** Spot auf 2–3 Bildschirmen in Gastro/Kiosk eines Viertels. Druck bzw. Spot aus Logo und Text inklusive. Fotonachweis zu Beginn und am Ende, eigener QR-Code mit Scanzahl. | **99 €** [Beispiel] [steuern] [recht: als Festpreis zulässig unter Weg A (Befund 3); nur veröffentlichen, wenn kalkuliert und buchbar] | Kaufhürde senken. Aus Fremden werden Kunden, die Kai kennen. |
 | Kern 1 | Viertel-Paket (im Kit: Neueröffnung-Paket) | 2 Schaufenster + Spot auf 3 Bildschirmen im selben Viertel, Druck inklusive | 1 Monat, z. B. 249 € [Beispiel] | häufigster Kauf [Annahme] |
-| **Kern 2 (hervorheben)** | Fachkräfte-Paket | 2 Bauzaunbanner, 2 Taxis (soweit erlaubt), 1 Bande, Druck und Montage | 3 Monate, z. B. 590 € [Beispiel] | Hauptumsatz |
+| **Kern 2 (hervorheben)** | Fachkräfte-Paket | 2 Bauzaunbanner, 1 Bande, Druck und Montage; Taxis erst nach BOKraft-Klärung dazu [recht: bis dahin nicht öffentlich nennen] | 3 Monate, z. B. 590 € [Beispiel] | Hauptumsatz |
 | Kern 3 | Pendler-Paket | 1 Wand + 2 Bauzäune an Einfallstraßen | 3 Monate, z. B. 890 € [Beispiel] | Preisanker; erst anbieten, wenn Wand mit Genehmigung vorhanden |
 | Zusatz | Motiv gestalten lassen | Logo + Text → druckfertiges Motiv (Vorlage über `grafik`) | z. B. 59 € [Beispiel] | häufigster Zusatz [Annahme] |
 | Zusatz | Motivwechsel | neues Motiv während der Laufzeit, Druck + Montage | z. B. 39 € + Druck [Beispiel] | |
 | Zusatz | Weitere Fläche | jede zusätzliche Fläche zum Paket | Preis der Fläche + Druck | |
 | Zusatz | Verlängerung | gleiche Flächen, gleiche Motive, kein neuer Druck | Flächenpreis ohne Druck [Beispiel] | billigster Folgeumsatz für Kai: keine Druckkosten, kaum Arbeit |
-| Zusatz | Fahrzeugbeschriftung, große Banner | Vermittlung an Trierer Werbetechniker | Provision vom Werbetechniker [recht prüfen] | Kai macht keine Montage selbst, die er nicht kann |
+| Zusatz | Fahrzeugbeschriftung, große Banner | Vermittlung an Trierer Werbetechniker | Provision vom Werbetechniker [recht: nur offen gegenüber dem Kunden („Ich bekomme dafür eine Provision“), schriftlich mit dem Werbetechniker; verdeckt ist sie heikel, siehe Empfehlungspartner] | Kai macht keine Montage selbst, die er nicht kann |
 
 **Wichtig zum Probemonat (für `controller`):** Der Probemonat ist ein Kundengewinnungsangebot, kein Gewinnbringer.
 Grobe Rechnung [Annahme]: Anteil Anbieter 30–50 €, Druck A1 15–25 € (Bildschirm-Spot: 0 € Druck),
@@ -93,8 +114,13 @@ Kernpaket bucht. Am günstigsten ist die Bildschirm-Variante, besonders auf **ei
 falls vorhanden (dann bleibt der ganze Preis bei Kai) – **offen: hat Kai Bildschirme im eigenen Netz? Bitte
 beantworten.**
 
-Regeln für den Probemonat [recht prüfen]:
-- Einmal je Firma. Nur Gewerbetreibende.
+Regeln für den Probemonat [recht: geprüft 07.12.2026, so zulässig; alles davon gehört schriftlich ins Angebot]:
+- Einmal je Firma. Nur Gewerbetreibende (Firmenname abfragen, im Zweifel Gewerbenachweis).
+- **Vertragspartner ist Kai (Weg A, Befund 3).** Unter Weg B gibt es keinen Probemonat zum Einheitspreis.
+- **Ausgeschlossen** (gilt für alle Angebote, steht im Angebot und auf der Seite): Tabak, E-Zigaretten,
+  Nachfüllbehälter und Tabakerhitzer auf Außenflächen und in Schaufenstern (§ 20b TabakerzG), Glücksspiel
+  ohne deutsche Erlaubnis, politische Werbung (VO (EU) 2024/900). Gestaltet Kai eine Stellenanzeige mit
+  („Motiv gestalten lassen“), dann geschlechtsneutral, z. B. „Monteur (m/w/d)“ (§ 11 AGG).
 - **Anrechnung:** Wer innerhalb von 14 Tagen nach Ende ein Kernpaket bucht, bekommt die 99 € angerechnet.
 - **Begrenzung nur, wenn sie stimmt:** „10 Probemonate bis 31.03.2027“ nur schreiben, wenn Kai wirklich nach
   10 aufhört. Künstliche Knappheit ist irreführend (UWG).
@@ -103,25 +129,37 @@ Regeln für den Probemonat [recht prüfen]:
 
 1. **Drei Pakete nebeneinander, das mittlere hervorgehoben.** Das teure Paket macht das mittlere vernünftig
    (Ankereffekt). Der Probemonat steht **darüber** als eigener Einstieg, nicht in der Reihe.
-2. **Preis pro Tag dazuschreiben:** „590 € für 3 Monate – rund 6,50 € am Tag“ [recht prüfen]. Handwerker
+2. **Preis pro Tag dazuschreiben:** „590 € für 3 Monate – rund 6,50 € am Tag“ [recht: zulässig, 590 € / 91 Tage = 6,48 €; der Gesamtpreis steht immer größer daneben, der Tagespreis nie allein; USt-Zusatz wie beim Gesamtpreis]. Handwerker
    rechnen in Tagessätzen.
 3. **Netto für Firmen:** B2B-Preise üblich netto mit „zzgl. USt.“ – oder bei Kleinunternehmerregelung
    „kein Ausweis der USt. nach § 19 UStG“. Formulierung legt `steuern` fest. [steuern]
 4. **Glatte Endziffern 9** (99, 249, 590/890 sind fein). Keine Streichpreise, solange es keinen früher
-   tatsächlich verlangten Preis gibt (§ 11 PAngV) [recht prüfen].
+   tatsächlich verlangten Preis gibt [recht: § 11 PAngV gilt nur gegenüber Verbrauchern, für Firmen gilt dasselbe über § 5 UWG (Irreführung). Ergebnis gleich: keine Streichpreise].
 5. **Keine Preisvergleiche mit Wettbewerbern** auf Seite und Anzeigen. Erlaubt ist die eigene Einordnung
-   („kein Großplakat-Budget nötig“). Jeder Vergleich mit Namen oder Zahlen anderer: [recht prüfen].
+   („kein Großplakat-Budget nötig“). Jeder Vergleich mit Namen oder Zahlen anderer: [recht: nur nach § 6 UWG – sachlich, nachprüfbar, gleicher Bedarf, nicht herabsetzend; vorher vorlegen].
+6. **Preisregel für jede veröffentlichte Zahl [recht: 07.12.2026]:** Die Preisangabenverordnung gilt nur
+   gegenüber Verbrauchern. Darauf kann Kai sich aber nur berufen, wenn das Angebot eindeutig und
+   unübersehbar auf Gewerbetreibende beschränkt ist und er das auch kontrolliert (Hinweis „Nur für
+   Gewerbetreibende“ beim Preis, Pflicht-Häkchen und Firmenname im Formular, kein Vertrag mit Privatleuten).
+   Google-, Meta-Anzeigen und Videos sehen auch Privatleute. Deshalb:
+   - **Kleinunternehmer (§ 19 UStG):** 99 € ist der Endpreis; Zusatz „kein USt-Ausweis (§ 19 UStG)“ auf Seite
+     und Angebot, in Anzeigen nicht nötig.
+   - **Mit USt.:** jeder Preis mit „netto“ oder „zzgl. USt.“ direkt am Preis und „Nur für Gewerbetreibende“
+     in derselben Anzeige. Das ist **vertretbar**, nicht sicher; sicher wäre der Bruttopreis.
+   - **„ab“-Preise** nur, wenn es zu diesem Preis tatsächlich etwas zu kaufen gibt – im genannten Ort und
+     zum Zeitpunkt der Anzeige. Preise mit [Beispiel] werden nie veröffentlicht.
 
 ### Risikoumkehr – was Kai zusagen kann, ohne zu lügen
 
 | Zusage | Formulierung | Risiko für Kai |
 |---|---|---|
-| **Zahlung nach Fotonachweis** (Probemonat) | „Sie zahlen erst, wenn das Foto Ihrer hängenden Werbung bei Ihnen ist.“ [recht prüfen] | max. Druckkosten 15–25 €, wenn jemand nicht zahlt |
+| **Zahlung nach Fotonachweis** (Probemonat) | „Sie zahlen erst, wenn das Foto Ihrer hängenden Werbung bei Ihnen ist. Die Rechnung kommt mit dem Foto.“ [recht: zulässig, ist eine Fälligkeitsregel; im Angebot Zahlungsziel nennen, z. B. 14 Tage nach Foto] | max. Druckkosten 15–25 €, wenn jemand nicht zahlt |
 | **Halbe-halbe** (Pakete) | „50 % bei Auftrag (für Druck), 50 % nach Fotonachweis.“ | deckt Druck vorab |
-| **Ausfallregel** | „Fällt eine Fläche aus (z. B. Bauzaun wird abgebaut), bekommen Sie eine gleichwertige Ersatzfläche oder den Anteil für die fehlenden Tage zurück.“ [recht prüfen] | klein, aber Ersatzflächen nötig |
+| **Ausfallregel** | „Fällt eine Fläche aus (z. B. Bauzaun wird abgebaut), bekommen Sie nach Ihrer Wahl eine gleichwertige Ersatzfläche oder den Anteil für die fehlenden Tage zurück.“ [recht: zulässig unter Weg A, Kai trägt das selbst; unter Weg B nur für Kais eigene Leistungen zusagen, nicht für das Geld des Anbieters] | klein, aber Ersatzflächen nötig |
 | **Messbar machen** | „Auf jedem Motiv ein eigener QR-Code. Am Ende bekommen Sie Fotos und die Zahl der Scans.“ | keins |
 | **Keine Laufzeitfalle** | „Endet automatisch. Kein Abo.“ | keins |
 | **Nicht zusagen** | Reichweite, Anfragen, Bewerber, Umsatz | – |
+| **Nicht schreiben** [recht] | „Garantie“, „garantiert“, „risikofrei“, „Geld-zurück“, „ohne Risiko“ | Die Zusagen oben sind Vertragsbedingungen, keine Garantie. Wer „Garantie“ schreibt, haftet nach deren Inhalt (§ 443 BGB) und riskiert eine Irreführung (§ 5 UWG), wenn Bedingungen fehlen. |
 
 Pflichtsatz auf Seite und Angebot: **„Die Kontaktzahlen sind Schätzungen der Anbieter, keine gemessene
 Reichweite. Wie viele Anfragen Ihre Werbung bringt, können wir nicht versprechen.“**
@@ -156,6 +194,19 @@ Gezählt wird **nur der digitale und passive Teil** (das Kit hat seine eigenen Z
   („Hallo, ich komme über Google [gads] …“). Nichts wird im Browser gespeichert.
 - Pflichtfeld im Formular: „Wie haben Sie uns gefunden?“
 - Jeden Freitag 10 Minuten: Anfragen je Kanal in Kais Liste (Verwaltung) übertragen.
+- **Damit es wirklich ohne Banner geht [recht: § 25 TDDDG erfasst nicht nur Cookies, sondern jedes Speichern
+  und Auslesen im Gerät, auch durch eingebundene Dienste]:**
+  - In Google Ads die **automatische Tag-Kennzeichnung (gclid) ausschalten**; kein Google-Tag, kein
+    Meta-Pixel, keine Conversion-Messung. Der Kanal-Zusatz `?k=` ist für alle gleich und kennzeichnet keine
+    Person: vertretbar ohne Einwilligung, in der Datenschutzerklärung nennen.
+  - **YouTube-Videos** auf den Landingpages nur als Vorschaubild mit Klick zum Laden (Zwei-Klick-Lösung) oder
+    als Link; auch der Modus „youtube-nocookie“ speichert im Browser. Ebenso Karten (Google Maps).
+  - Schriften und Skripte selbst hosten, nicht von Google-Servern laden.
+  - Besucherstatistik nur aus den Server-Protokollen des Hosters, kein Statistik-Skript im Browser.
+  - **QR-Code mit Scanzahl:** Die Weiterleitung verarbeitet IP-Adressen der Scannenden. Nur einen Dienst ohne
+    Cookies mit EU-Server und Auftragsverarbeitungsvertrag nehmen, nur die Zahl behalten, in der
+    Datenschutzerklärung nennen. Der Werbekunde bekommt nur die Zahl, nie Einzeldaten.
+  - Wer etwas davon ändert, braucht vorher eine Einwilligungsabfrage.
 
 ### Zubringer ohne Kais Zeit: Empfehlungspartner (passiv, nicht digital, aber hoher Ertrag je Stunde)
 
@@ -165,7 +216,19 @@ Zwei Gruppen in Trier bekommen genau die Frage gestellt, die Flächenwerk beantw
    und verweist Kunden ohne Fläche an ihn. Kein Geld, nur Gegenseitigkeit (einfach, keine Prüfung nötig).
 2. **Kleine Werbeagenturen und Webdesigner:** haben Firmenkunden, die „mal was Lokales“ wollen, aber keine
    Flächen kennen. Deal: Agentur verkauft das Paket unter eigenem Namen oder empfiehlt, bekommt
-   z. B. 10 % [Beispiel] [recht prüfen] [steuern].
+   z. B. 10 % [Beispiel] [steuern].
+   [recht: 07.12.2026, vertretbar unter diesen Bedingungen:]
+   - **Schriftliche Tippgeber-Vereinbarung**, keine Vollmacht, für Kai abzuschließen, kein fester Auftrag zur
+     laufenden Vermittlung. Sonst wird der Partner Handelsvertreter (§ 84 HGB) mit Ausgleichsanspruch bei
+     Vertragsende (§ 89b HGB).
+   - **Provision nur auf bezahlte Rechnungen**, fester Prozentsatz, Rechnung des Partners.
+   - **Offenlegung:** Empfiehlt die Agentur Kai ihrem eigenen Kunden, muss sie die Provision diesem Kunden
+     offenlegen. Eine verdeckte Provision an jemanden, der im Auftrag seines Kunden auswählt, kann für beide
+     Seiten unter § 299 StGB (Bestechung im geschäftlichen Verkehr) fallen. Klausel: „Der Partner informiert
+     seinen Kunden vor der Empfehlung über die Provision.“ Ohne diese Klausel: keine Provision zahlen.
+   - **Weiterverkauf unter eigenem Namen:** Dann ist die Agentur Vertragspartner ihres Kunden und Kai
+     Lieferant der Agentur. Nur B2B und die Ausschlüsse (Tabak usw.) gelten vertraglich weiter.
+   - Gleiches gilt umgekehrt, wenn Kai von einem Werbetechniker Provision bekommt: offen sagen.
 
 Ansprache: persönlich oder per Brief (Kit, Teil 0 – keine Kalt-Mails). **Aufwand:** 2 Besuche à 30 Minuten.
 **Erwartung:** 0–3 Anfragen im Quartal je Partner [Annahme]. **Prüfzeichen nach 2 Wochen:** Liegt die Karte
@@ -224,28 +287,32 @@ Pflichtsatz zu Schätzungen (Abschnitt 1) und „Nur für Gewerbetreibende“.
 
 #### 1) /werbeflaeche-mieten-trier
 
-- **Titel:** `Werbefläche mieten Trier: ab 99 € inkl. Druck | [Name]` (54) [recht prüfen]
+- **Titel:** `Werbefläche mieten Trier: ab 99 € inkl. Druck | [Name]` (54) [recht: zulässig, solange der Probemonat in Trier zu 99 € buchbar ist und die Seite den USt-Hinweis direkt am Preis zeigt (Preisregel Abschnitt 1)]
 - **Beschreibung:** `Schaufenster, Bande, Bauzaun, Bildschirm: kleine Werbeflächen in Trier und Umgebung. Druck, Montage und Fotonachweis aus einer Hand.`
 - **H1:** Werbefläche in Trier mieten – ab 99 €, mit Druck und Fotonachweis
 - **Inhalt:**
   1. Einleitung (3 Sätze): Großplakate kosten schnell vierstellig. Für viele Betriebe reicht eine Fläche im
      eigenen Viertel. Flächenwerk sammelt kleine Flächen in Trier und kümmert sich um alles.
   2. Flächenarten als Kacheln mit echtem Foto (je 1 Satz + „ab X €“): Schaufenster, Bildschirm in
-     Gastro/Kiosk, Vereinsbande, Bauzaun, Taxi, Hauswand. [recht prüfen: Preisangaben]
-  3. Probemonat-Kasten: „Trier-Test: 4 Wochen, 1 Fläche, 99 €. Sie zahlen erst nach dem Foto.“
+     Gastro/Kiosk, Vereinsbande, Bauzaun, Hauswand; Taxi erst nach BOKraft-Klärung. [recht: „ab X €“ nur mit echtem, buchbarem Preis je Kachel und USt-Hinweis; Hauswand erst, wenn eine genehmigte Wand im Katalog ist]
+  3. Probemonat-Kasten: „Trier-Test: 4 Wochen, 1 Fläche, 99 € [USt-Zusatz]. Sie zahlen erst nach dem Foto. Einmal je Firma, nur für Gewerbetreibende.“ [recht: so zulässig]
   4. Drei Pakete (Abschnitt 1).
   5. So läuft es (4 Schritte, siehe Abschnitt 6).
   6. Kai mit Foto, Telefon, WhatsApp.
   7. Link: „Alle Flächen auf der Karte ansehen“ → Katalog.
 - **FAQ:**
   - *Was kostet eine Werbefläche in Trier?* – Je nach Art und Lage etwa [X–Y] € im Monat; alle Preise stehen
-    offen auf der Seite. Druck rechnen wir im Paket mit ein. [recht prüfen]
+    offen auf der Seite. Druck rechnen wir im Paket mit ein. [recht: zulässig, wenn [X–Y] echte Katalogpreise sind und der USt-Hinweis dabeisteht]
   - *Brauche ich eine Genehmigung?* – Innen im Schaufenster oder auf einem Bildschirm meist nicht. Außen,
-    größer als etwa 1 m² oder auf öffentlichem Grund oft schon. Wir klären das, bevor etwas hängt. [recht prüfen, Kit recht Punkt 7]
+    größer als etwa 1 m² oder auf öffentlichem Grund oft schon. Bevor etwas hängt, klären wir mit dem Anbieter
+    und wenn nötig mit der Stadt, ob eine Genehmigung nötig ist. [recht: allgemeine Auskunft und Klärung als Teil
+    des eigenen Auftrags sind erlaubt (§ 5 RDG); 1-m²-Faustregel LBauO RLP noch offen, Kit recht Punkt 7]
   - *Woher weiß ich, dass meine Werbung hängt?* – Sie bekommen am ersten und am letzten Tag ein Foto mit Datum.
   - *Wie viele Leute sehen das?* – Wir nennen die Schätzung des Anbieters. Garantieren können wir keine
     Zahl. Mit dem eigenen QR-Code sehen Sie, wie oft gescannt wurde.
-  - *Muss ich mich lange binden?* – Nein. Ab einem Monat, endet automatisch.
+  - *Muss ich mich lange binden?* – Nein. Die Laufzeit steht im Angebot: Probemonat und Viertel-Paket ein Monat,
+    andere Pakete drei Monate, Banden oft eine Spielzeit. Alles endet automatisch, kein Abo. [recht: korrigiert,
+    „ab einem Monat“ stimmte nicht für alle Angebote]
 
 #### 2) /bandenwerbung-trier
 
@@ -254,14 +321,17 @@ Pflichtsatz zu Schätzungen (Abschnitt 1) und „Nur für Gewerbetreibende“.
 - **H1:** Bandenwerbung in Trier: Ihre Firma am Sportplatz im Viertel
 - **Inhalt:** Warum Bande (Menschen aus dem Viertel, jede Woche, Familien, Sympathie für den Verein); welche
   Vereine/Plätze echte freie Banden haben (Liste mit Foto, nur mit Zustimmung der Vereine); Preisrahmen
-  („Vereine im Raum Trier nennen z. B. 500 € netto je Bande und Spielzeit“ – Quelle JFV Bitburg, Konzept
-  Abschnitt 10 [recht prüfen: fremde Preisangabe nur mit Quelle]); Paketidee „Bande + Bauzaun nahe
+  („Ein Jugendförderverein aus der Region (JFV Bitburg) nennt auf seiner Seite 500 € netto je Bande und
+  Spieljahr, Stand [Abrufdatum]“ – Konzept Abschnitt 10) [recht: fremde Preisangabe nur mit Quelle und
+  Abrufdatum, vor Veröffentlichung neu nachsehen; Bitburg ist nicht „Raum Trier“, daher umformuliert]; Paketidee „Bande + Bauzaun nahe
   Gewerbegebiet“ für Fachkräftesuche; Druck und Montage inklusive.
 - **FAQ:**
   - *Wie lange läuft Bandenwerbung?* – Meist eine Spielzeit; einige Vereine bieten kürzere Laufzeiten an.
   - *Wer druckt das Banner?* – Wir, über eine Druckerei aus der Region. Sie liefern Logo und Text.
-  - *Bekommt der Verein das Geld?* – Ja, den Flächenpreis bekommt der Verein. Wie Flächenwerk daran
-    verdient, steht im Angebot. [recht/steuern: hängt an Paket vs. Vermittlung]
+  - *Bekommt der Verein das Geld?* – Weg A: „Wir mieten die Bande beim Verein und bezahlen ihm den vereinbarten
+    Preis. Sie haben einen Vertrag mit uns.“ Weg B: „Sie schließen den Vertrag mit dem Verein und zahlen direkt
+    an ihn. Wir berechnen nur Druck, Montage und Fotonachweis.“ [recht: je nach Entscheidung Befund 3 genau eine
+    Fassung verwenden, nie „Ja“ ohne Erklärung]
   - *Kann ich einen bestimmten Verein wählen?* – Ja, wenn er eine freie Bande hat. Fragen Sie einfach.
 
 #### 3) /bauzaunbanner-trier
@@ -270,7 +340,7 @@ Pflichtsatz zu Schätzungen (Abschnitt 1) und „Nur für Gewerbetreibende“.
 - **Beschreibung:** `Bauzaunbanner für Trier: gedruckt, aufgehängt und fotografiert. Sie haben keine eigene Baustelle? Wir vermitteln Bauzäune an Einfallstraßen.`
 - **H1:** Bauzaunbanner in Trier – gedruckt, aufgehängt und auf Wunsch mit Fläche
 - **Inhalt:** Zwei Wege: (a) *eigene Baustelle* – Banner drucken und montieren lassen (über Partnerdruckerei
-  und Montage; Preis „ab X €“ erst nach Druckerei-Angebot) [recht prüfen]; (b) *keine eigene Baustelle* –
+  und Montage; Preis „ab X €“ erst nach Druckerei-Angebot) [recht: richtig so, kein Preis ohne Angebot]; (b) *keine eigene Baustelle* –
   Werbung auf fremden Bauzäunen an Einfallstraßen (Liste echter Zäune mit Laufzeit der Baustelle). Tipps für
   lesbare Banner: höchstens 7 Wörter, Telefonnummer groß, QR-Code mindestens 20 cm [Annahme, Faustregel].
   Hinweis Sondernutzung, wenn der Zaun auf öffentlichem Grund steht.
@@ -280,7 +350,7 @@ Pflichtsatz zu Schätzungen (Abschnitt 1) und „Nur für Gewerbetreibende“.
     für die Seite durch das Angebot der Partnerdruckerei ersetzen]. Fläche und Montage kommen dazu.
   - *Wie lange darf ein Banner hängen?* – So lange die Baustelle läuft und der Eigentümer zustimmt.
   - *Brauche ich eine Genehmigung?* – Auf privatem Grund meist nicht, auf öffentlichem Grund oft eine
-    Sondernutzungserlaubnis. Wir klären das vorher. [recht prüfen]
+    Sondernutzungserlaubnis der Stadt. Wir klären das, bevor etwas hängt. [recht: wie oben, § 5 RDG]
   - *Mesh oder PVC?* – Mesh (luftdurchlässig) bei Wind und großen Zäunen, PVC für kräftige Farben.
 
 #### 4) /taxiwerbung-trier (erst nach BOKraft-Klärung freischalten)
@@ -299,7 +369,7 @@ Pflichtsatz zu Schätzungen (Abschnitt 1) und „Nur für Gewerbetreibende“.
 |---|---|---|
 | /schaufensterwerbung-trier | `Schaufensterwerbung Trier: Fenster mieten | [Name]` (50) | Werbung im Schaufenster – mitten im Viertel Ihrer Kunden |
 | /bildschirmwerbung-trier | `Bildschirmwerbung Trier: Spots in Gastro & Kiosk | [Name]` (57) | Ihr Spot auf Bildschirmen in Trierer Cafés, Kneipen und Kiosken |
-| /werbung-konz (Muster Ortsseite) | `Werbung in Konz: lokale Werbeflächen ab 99 € | [Name]` (53) [recht prüfen] | Werbeflächen in Konz – Schaufenster, Banden, Bauzäune |
+| /werbung-konz (Muster Ortsseite) | `Werbung in Konz: lokale Werbeflächen | [Name]` (45) [recht: „ab 99 €“ gestrichen; nur wieder aufnehmen, wenn in Konz eine Probemonat-Fläche buchbar ist] | Werbeflächen in Konz – Schaufenster, Banden, Bauzäune |
 
 Technik für alle Seiten (macht der Hauptagent): eigene `<title>` und Beschreibung, eine H1, echte Fotos mit
 Alt-Text („Vereinsbande Sportplatz Trier-Euren“), Kontaktdaten als Text (nicht nur Bild), strukturierte
@@ -314,22 +384,26 @@ Bei lokalen Suchen zeigt Google zuerst die Karte mit drei Firmen. Ohne Profil is
 | Punkt | Empfehlung |
 |---|---|
 | Name | Nur der echte Name (`[Name]`), **keine Zusatzwörter** wie „Werbeflächen Trier“ – verstößt gegen die Google-Richtlinien und kann zur Sperre führen. |
-| Art | **Einzugsgebiet ohne Ladenlokal** („Service-Area-Business“): Adresse wird nicht angezeigt. Einzugsgebiet: Trier, Konz, Schweich, Saarburg, Hermeskeil, Bitburg, Wittlich. |
+| Art | **Einzugsgebiet ohne Ladenlokal** („Service-Area-Business“): Adresse wird nicht angezeigt. Einzugsgebiet: Trier, Konz, Schweich, Saarburg, Hermeskeil, Bitburg, Wittlich. [recht: zulässig nach Google-Richtlinien, weil Kai seine Kunden und Flächen vor Ort aufsucht (persönlicher Kontakt). Bedingungen: echte Adresse, von der Kai arbeitet, **kein virtuelles Büro, kein Postfach, keine reine Postanschrift**; Adresse im Profil ausblenden; Einzugsgebiet höchstens ca. 2 Stunden Fahrzeit (erfüllt); Öffnungszeiten nur, wenn Kai dann erreichbar ist. Quelle: Google-Richtlinien support.google.com/business/answer/3038177, per Suche am 07.12.2026, Seite selbst war aus dieser Sitzung nicht abrufbar] |
 | Hauptkategorie | Im Kategorienfeld „Außenwerbung“ tippen und schauen, was Google anbietet. Wenn eine Außenwerbe-Kategorie erscheint: diese. Sonst **„Werbeagentur“**. Eigene Kategorien kann man nicht anlegen [geprüft: Google-Hilfe]. Zusatzkategorien nur, was stimmt (z. B. „Marketingagentur“ nur, wenn Kai das anbietet). |
 | Bestätigung | Google verlangt meist ein kurzes Video (Arbeitsmaterial, Fahrzeug, Belege) – 15 Minuten Kai. Schon mit Flyern, Probedruck und Gewerbeschein drehen. |
-| Leistungen | Probemonat, Viertel-Paket, Fachkräfte-Paket, Bandenwerbung, Bauzaunwerbung, Schaufensterwerbung, Bildschirmwerbung – je mit 1 Satz und Preis „ab“ [recht prüfen]. |
+| Leistungen | Probemonat, Viertel-Paket, Fachkräfte-Paket, Bandenwerbung, Bauzaunwerbung, Schaufensterwerbung, Bildschirmwerbung – je mit 1 Satz und Preis „ab“ [recht: nur echte, buchbare Preise mit USt-Hinweis (Preisregel Abschnitt 1); Profil sehen auch Privatleute]. |
 | Fotos | 10 echte Fotos: Kai, Flächen, ein hängendes Motiv (sobald es eins gibt). Keine Stockfotos. |
 | Beiträge | **1 pro Woche, 10 Minuten:** das Foto der Woche aus der Serie „Flächen-Check“ (Abschnitt 5) + 2 Sätze + Knopf „Anrufen“. |
-| Website-Link | `[domain]/?k=gbp` (zählt Anfragen aus dem Profil). |
+| Website-Link | `[domain]/?k=gbp` (zählt Anfragen aus dem Profil). [recht: Profil erst veröffentlichen, wenn die verlinkte Seite ein Impressum hat] |
 | Nachrichten | Nur einschalten, wenn Kai innerhalb eines Tages antwortet – sonst lieber aus. |
 
-**Bewertungen sammeln – nur echte** [geprüft: Nr. 23b/23c Anhang zu § 3 Abs. 3 UWG; LG Hildesheim 11 O 12/21]:
+**Bewertungen sammeln – nur echte** [geprüft: Nr. 23b/23c Anhang zu § 3 Abs. 3 UWG; LG Hildesheim 11 O 12/21]
+[recht: der Anhang gilt nur gegenüber Verbrauchern; bei Firmenkunden folgt dasselbe aus § 5 UWG]:
 - Fragen nur Firmen und Anbieter, **mit denen Kai wirklich gearbeitet hat** (bezahlter Kunde, Verein, dessen
   Fläche inseriert ist). Keine Familie, keine Freunde, keine Gefälligkeitsbewertungen.
 - **Keine Gegenleistung**, kein Rabatt, kein Gutschein für eine Bewertung.
 - Wann: bei der Übergabe des Fotonachweises, persönlich, mit kleiner Karte mit QR-Code zum Bewertungslink.
-  „Wenn Sie zufrieden waren, freue ich mich über eine ehrliche Bewertung.“ Per Mail nur an Kunden, die
-  ohnehin per Mail mit Kai schreiben.
+  „Wenn Sie zufrieden waren, freue ich mich über eine ehrliche Bewertung.“
+- **Per Mail oder WhatsApp nur mit Einwilligung** oder wenn alle Bedingungen von § 7 Abs. 3 UWG erfüllt sind
+  (Adresse aus einem Kauf, beim Erheben und in jeder Nachricht Hinweis, dass man widersprechen kann). Auch
+  eine Bewertungsbitte ist Werbung (BGH, 10.07.2018, VI ZR 225/17). [recht: korrigiert, „schreibt ohnehin per
+  Mail“ reicht nicht]
 - Jede Bewertung beantworten, auch die schlechte, sachlich, innerhalb von 3 Tagen.
 - Ziel 90 Tage: **3–5 echte Bewertungen** [Annahme].
 
@@ -398,31 +472,31 @@ transporter, online marketing, seo, social media, agentur gehalt, plakat drucken
 partei. Nach einer Woche den Bericht „Suchbegriffe“ lesen und ergänzen (10 Minuten).
 
 **Anzeigentexte** (responsive Suchanzeige; Zeichen gezählt: Titel max. 30, Beschreibung max. 90)
-[recht prüfen: alle Preis- und Zusagezeilen]
+[recht: geprüft 07.12.2026, Änderungen unten markiert; keine Superlative oder Alleinstellungsbehauptungen gefunden, gut so]
 
 Titel (15):
 1. Werbefläche in Trier mieten (27)
-2. Werbung in Trier ab 99 € (24)
+2. Werbung Trier ab 99 € netto (27) [recht: „netto“ nur, wenn Kai USt berechnet; als Kleinunternehmer „Werbung in Trier ab 99 €“ (24)]
 3. Schaufenster, Bande, Bauzaun (28)
 4. Inklusive Druck und Montage (27)
 5. Fotonachweis inklusive (22)
 6. Ansprechpartner aus Trier (25)
 7. Bandenwerbung in Trier (22)
 8. Ohne Großplakat-Budget (22)
-9. Angebot in 2 Werktagen (22)
+9. Angebot in 2 Werktagen (22) [recht: nur, solange Kai das neben dem Job wirklich schafft, sonst irreführend (§ 5 UWG)]
 10. Nur für Gewerbetreibende (24)
 11. Werbung im eigenen Viertel (26)
-12. Alle Preise offen (17)
-13. Probemonat für 99 € (19)
+12. Festpreis vor dem Auftrag (25) [recht: ersetzt „Alle Preise offen“ – Druck- und Bauzaunpreise kommen erst mit dem Angebot, „alle“ stimmte nicht]
+13. Probemonat 99 € netto (21) [recht: wie Titel 2]
 14. Bauzaunbanner mit Fläche (24)
 15. Werbung auf Taxis in Trier (26) – erst nach BOKraft-Klärung
 
-Titel 1 an Position 1 anheften, Titel 10 an Position 3 (filtert Privatleute aus).
+Titel 1 an Position 1 anheften, Titel 10 an **Position 2** (filtert Privatleute aus). [recht: korrigiert – Google zeigt Position 3 nicht immer an; der B2B-Hinweis muss in jeder Anzeige mit Preis sichtbar sein]
 
 Beschreibungen (4 je Gruppe; diese 6 zur Auswahl):
 1. Kleine Werbeflächen in Trier und Umgebung. Preise offen, Druck und Montage aus einer Hand. (90)
-2. Probemonat ab 99 €. Sie zahlen erst, wenn das Foto Ihrer hängenden Werbung bei Ihnen ist. (89)
-3. Schaufenster, Vereinsbande, Bauzaun, Taxi, Bildschirm: gezielt dort, wo Ihre Kunden sind. (89)
+2. Probemonat 99 € netto: Sie zahlen erst, wenn das Foto Ihrer hängenden Werbung da ist. (85) [recht: „ab“ gestrichen, der Probemonat hat genau einen Preis; „netto“ wie Titel 2]
+3. Schaufenster, Vereinsbande, Bauzaun, Bildschirm: Werbung im Viertel Ihrer Kunden. (81) [recht: Taxi bis zur BOKraft-Klärung gestrichen]
 4. Ein Ansprechpartner aus Trier. Anfrage in 2 Minuten, Angebot in 2 Werktagen. Nur B2B. (85)
 5. Banner gedruckt, aufgehängt, fotografiert. Wir suchen die Fläche in Trier dazu. (79) – Gruppe Bauzaun
 6. Ihre Bande beim Heimatverein. Wir vermitteln freie Banden in Trier inkl. Bannerdruck. (85) – Gruppe Bande
@@ -453,20 +527,25 @@ eingeschränkt]. Deshalb **ein kurzer Test, nur mit echtem Bild, und die Ansprac
 | Motiv | Echtes Foto: Kai vor einer echten Fläche oder ein echtes hängendes Motiv (mit Einwilligung). Keine Stockfotos. Grafik über `grafik`. |
 | Kennzeichnung | Läuft als Anzeige, ist damit gekennzeichnet. |
 
-**Anzeigentexte Meta** [recht prüfen]
+**Anzeigentexte Meta** [recht: geprüft 07.12.2026, Änderungen markiert]
 
 *Variante A (Betriebe im Viertel):*
 > **Für Betriebe in Trier:** Werbung im eigenen Viertel, ohne Großplakat-Budget.
 > Schaufenster, Bildschirm im Café, Vereinsbande – wir suchen die Fläche, lassen drucken, hängen auf und
-> schicken Ihnen das Foto. Probemonat 99 €, Sie zahlen erst nach dem Foto.
+> schicken Ihnen das Foto. Probemonat 99 € [netto/USt-Zusatz nach `steuern`], Sie zahlen erst nach dem Foto.
 > Nur für Gewerbetreibende. · Knopf: „Mehr dazu“
 
 *Variante B (Handwerk, Fachkräfte):*
 > **Handwerksbetrieb in Trier und Leute gesucht?**
-> Ein Banner am Bauzaun, eine Bande am Sportplatz, zwei Taxis: Ihre Stellenanzeige dort, wo Monteure jeden
-> Tag vorbeikommen. 3 Monate, inklusive Druck und Montage. Ob es Bewerber bringt, kann niemand versprechen –
-> mit eigenem QR-Code sehen Sie, was ankommt.
-> · Knopf: „Mehr dazu“
+> Ein Banner am Bauzaun, eine Bande am Sportplatz: Ihre Stellenanzeige dort, wo Menschen aus der Region
+> jeden Tag vorbeikommen. 3 Monate, inklusive Druck und Montage. Ob es Bewerber bringt, kann niemand
+> versprechen – mit eigenem QR-Code sehen Sie, was ankommt.
+> Nur für Gewerbetreibende. · Knopf: „Mehr dazu“
+
+[recht: Taxis gestrichen (BOKraft offen); „wo Monteure vorbeikommen“ war eine unbelegte Tatsachenbehauptung;
+B2B-Hinweis ergänzt. Die Anzeige wirbt für Kais Dienst, nicht für eine Stelle – Metas Sonderkategorie
+„Beschäftigung“ ist daher nicht nötig. Zeigt das Motiv selbst eine Stellenanzeige eines Kunden, Kategorie
+wählen.]
 
 **Abbruch Meta:** Nach 40 €: Klickpreis über 1,20 € oder 0 Anfragen → beenden. Nach 70 €: Kosten je
 Anfrage > 35 € → beenden. Gewinnt eine Variante deutlich (doppelte Klickrate), nur noch diese.
@@ -484,10 +563,15 @@ bringen Flächenwerk keinen Euro. Deshalb:
 1. **Neuer lokaler Kanal** `[Name] Trier` auf Instagram + Facebook-Seite (+ YouTube Shorts, damit die Videos
    auf den Landingpages eingebettet werden können). **3 Videos pro Woche reichen** – lokal zählt
    Regelmäßigkeit, nicht Masse. Einrichtung als Konto in `content/accounts.json` macht der Hauptagent
-   (Code/Konfiguration, kein Autopilot).
+   (Code/Konfiguration, kein Autopilot). [recht: jedes geschäftliche Profil braucht ein Impressum (§ 5 DDG),
+   höchstens zwei Klicks entfernt: Link „Impressum“ in der Bio bzw. im Impressum-Feld der Facebook-Seite.
+   Kanal erst starten, wenn die Impressumsseite steht.]
 2. **Optional:** Auf dem Kanal „Nebenverdienst“ 1 Video im Monat als Werkstattbericht („Ich baue neben dem
    Vollzeitjob einen Werbeflächen-Marktplatz – Monat 1 in Zahlen“). Bringt keine Trierer Kunden, aber
    Vertrauen und später Partner für weitere Städte (Konzept Abschnitt 9). Nur echte Zahlen.
+   [recht: Auf einem Kanal, der sonst keine eigene Werbung zeigt, sichtbar „Werbung – mein eigenes Projekt“
+   einblenden (§ 5a Abs. 4 UWG, § 6 Abs. 1 Nr. 1 DDG). Vor dem ersten Video mit Euro-Zahlen kurz mit `recht`
+   abstimmen; die Gründe stehen bewusst nicht im Repo.]
 3. **Bilder liefert Kai, den Rest die Pipeline:** Bei jedem Besuch ohnehin 3 Fotos + 1 Satz → Eingang
    (`content/eingang/<id>.json` mit `bilder`). Aufwand für Kai: ca. 30 Minuten pro Woche.
 4. **Einmal im Monat Kais Gesicht** (Selfie-Video 30 Sekunden am Handy). KI-Stimme allein wirkt bei einem
@@ -497,19 +581,38 @@ bringen Flächenwerk keinen Euro. Deshalb:
 sichtbar „Beispiel“ beschriften. Keine Kundennamen, keine Vereinszahlen ohne schriftliche Zustimmung.
 Keine Personen und Kennzeichen erkennbar. Preise und Vergleiche: [recht prüfen].
 
+**Foto- und Filmregeln [recht: 07.12.2026, vertretbar, wenn alle eingehalten]:**
+1. **Von der Straße aus, in Augenhöhe.** Gebäude, Wandbilder und Skulpturen, die dauerhaft an öffentlichen
+   Straßen stehen, darf man fotografieren und gewerblich zeigen (Panoramafreiheit, § 59 UrhG) – aber nur von
+   öffentlichem Grund, ohne Leiter und ohne Drohne (BGH I ZR 192/00 „Hundertwasser-Haus“; BGH 23.10.2024,
+   I ZR 67/23: Drohnenaufnahmen nicht gedeckt).
+2. **Fremde Werbung nicht zeigen.** Plakate, Banner und Bildschirminhalte anderer hängen nur zeitweise und
+   fallen nicht unter § 59 UrhG. Leere Fläche zeigen oder fremde Motive unkenntlich machen; nur am Rand und
+   unwesentlich ist es erlaubt (§ 57 UrhG). Fremde Logos nie groß ins Bild.
+3. **Private Orte nur mit Erlaubnis.** Sportplatz, Vereinsgelände, Gastraum, Schaufenster von innen, Kiosk:
+   Hausrecht des Inhabers. In die Inserat-Checkliste aufnehmen: „Fotos und Videos der Fläche dürfen für die
+   Werbung von [Name] genutzt werden“ (Häkchen, Datum gespeichert).
+4. **Personen:** niemand erkennbar ohne schriftliche Einwilligung (§ 22 KUG, Art. 6 DSGVO). **Kinder und
+   Jugendliche am Sportplatz nie erkennbar**, auch nicht im Hintergrund. Beschäftigte von Kunden oder
+   Vereinsvorstände nur mit schriftlicher Einwilligung. Video 4 (Leute zählen): Gesichter verpixeln oder
+   von hinten filmen. Kennzeichen unkenntlich.
+5. **KI-Bilder:** Eine Montage (echte Fläche mit erfundenem Motiv) wirkt echt. Die Beschriftung „Beispiel“
+   ist deshalb Pflicht, und auf TikTok, Instagram und YouTube die Kennzeichnung für KI-Inhalte setzen
+   [Annahme: Art. 50 Abs. 4 KI-Verordnung gilt seit 02.08.2026; nicht im Wortlaut nachgesehen].
+
 ### 10 Video-Ideen (je 20–40 Sekunden)
 
 | # | Titel / Hook (erste 2 Sekunden) | Inhalt | Ziel | Hinweis |
 |---|---|---|---|---|
-| 1 | „Was kostet Werbung in Trier wirklich?“ | Preisspannen je Flächenart aus dem eigenen Katalog (Schaufenster, Bande, Bauzaun, Bildschirm), Schluss: „ab 99 € im Probemonat“ | Anfragen | [recht prüfen] keine Wettbewerber-Namen und -Preise |
+| 1 | „Was kostet Werbung in Trier wirklich?“ | Preisspannen je Flächenart aus dem eigenen Katalog (Schaufenster, Bande, Bauzaun, Bildschirm), Schluss: „Probemonat 99 € [USt-Zusatz], nur für Gewerbetreibende“ | Anfragen | [recht: zulässig mit echten Katalogpreisen und Preisregel Abschnitt 1; keine Wettbewerber-Namen und -Preise] |
 | 2 | „Dieser Bauzaun war 3 Monate leer.“ | Vorher/Nachher einer echten Fläche: leer → Banner hängt, mit Datum | Vertrauen | erst mit echtem Kunden und Einwilligung |
 | 3 | „Diese Bande bringt dem Verein … € im Jahr.“ | Vereinskassen-Story: Vorstand erzählt, wofür das Geld ist (Trikots, Jugend) | Vertrauen + Anbieter | nur mit Zustimmung und echter Zahl |
 | 4 | „Ich hab 10 Minuten gezählt, wie viele Leute hier vorbeigehen.“ | Kai zählt an einer Fläche, rechnet ehrlich hoch („Schätzung, ein Dienstag“) | Glaubwürdigkeit der Kontaktzahlen | Methode zeigen |
 | 5 | „3 Fehler, die jedes Bauzaunbanner unsichtbar machen“ | zu viel Text, Nummer zu klein, QR zu klein – mit Gegenbeispiel | Suchende „Bauzaunbanner“ | eigene Beispielmotive, keine fremden Banner zeigen |
-| 6 | „Monteure gesucht? Nicht auf Stellenportalen, sondern hier.“ | Arbeitsweg zeigen: Bauzaun, Sportplatz, Taxistand | Handwerk | keine Erfolgsversprechen |
+| 6 | „Monteure gesucht? Nicht nur auf Stellenportalen – auch hier.“ [recht: geändert, die alte Fassung behauptete, Flächen seien besser als Portale] | Arbeitsweg zeigen: Bauzaun, Sportplatz, Taxistand | Handwerk | keine Erfolgsversprechen |
 | 7 | „Was ist günstiger: Bauzaun für 100 € oder Anzeige für 50 €?“ | TKP in 30 Sekunden (Kit Post 4 als Video) | Verständnis | „Beispiel mit erfundenen Zahlen“ einblenden |
-| 8 | „Neu eröffnet in Trier? So kennt dich das Viertel in 4 Wochen.“ | 2 Schaufenster nebenan + Bildschirm im Café um die Ecke | Neueröffnungen | „kennt dich“ nicht als Zusage; [recht prüfen] |
-| 9 | „Darf ich das einfach aufhängen?“ | Genehmigung in 45 Sekunden: innen/außen, 1 m², öffentlicher Grund, Altstadt | Vertrauen | „keine Rechtsberatung“ einblenden; [recht prüfen] |
+| 8 | „Neu eröffnet in Trier? 4 Wochen Werbung im eigenen Viertel.“ [recht: geändert, „so kennt dich das Viertel“ war ein Erfolgsversprechen] | 2 Schaufenster nebenan + Bildschirm im Café um die Ecke | Neueröffnungen | keine Wirkung versprechen |
+| 9 | „Darf ich das einfach aufhängen?“ | Genehmigung in 45 Sekunden: innen/außen, 1 m², öffentlicher Grund, Altstadt | Vertrauen | [recht: allgemeine Darstellung an alle ist keine Rechtsdienstleistung (§ 2 Abs. 3 Nr. 5 RDG); „allgemeiner Überblick, im Einzelfall Bauamt fragen“ einblenden; Text vor Veröffentlichung an `recht`, 1-m²-Regel LBauO RLP ist noch offen] |
 | 10 | „So sieht dein Fotonachweis aus.“ | Ablauf vom Auftrag bis zum Foto mit Datum, Bericht mit QR-Scans | Risikoumkehr zeigen | echtes Beispiel erst nach erstem Auftrag; vorher mit eigener Fläche (z. B. eigener Kiosk) als „Beispiel“ |
 
 ### Serie: „Flächen-Check Trier“ (1 Folge pro Woche)
@@ -520,6 +623,12 @@ Keine Personen und Kennzeichen erkennbar. Preise und Vergleiche: [recht prüfen]
 - **Warum:** Jede Folge ist gleichzeitig Inserat, Google-Profil-Beitrag und Material für die Landingpage.
   Kai macht die Fotos beim Besuch ohnehin. Eine Aufnahme, vier Verwendungen.
 - **Kennzahl:** nicht Aufrufe, sondern **Anfragen mit `?k=video`** und Klicks auf den Flächenlink.
+- **Rechtlich [recht: 07.12.2026]:** Auf dem eigenen Firmenkanal ist der Werbezweck aus den Umständen
+  erkennbar; eine „Werbung“-Einblendung ist dann nicht zwingend (§ 5a Abs. 4 UWG), schadet aber nicht.
+  **Pflicht wird sie**, sobald ein Anbieter für die Folge bezahlt oder etwas dafür gibt: dann „Anzeige“ in
+  Bild und Text und die Plattform-Kennzeichnung „bezahlte Partnerschaft“. Preis im Video nach der Preisregel
+  (Abschnitt 1), Kontaktzahl als „Schätzung des Anbieters“ einblenden. Für Fotos gelten die Foto- und
+  Filmregeln oben – bei Sportplätzen vor allem Punkt 3 und 4.
 - **Prüfzeichen nach 2 Wochen (6 Videos):** Kommt mindestens eine Nachricht oder ein Profilbesuch aus Trier?
   Wenn nach 8 Wochen null Anfragen über Video: Serie auf 1 Video/Woche reduzieren, Zeit in Google-Profil und
   Partner stecken.
