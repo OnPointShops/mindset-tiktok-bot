@@ -52,9 +52,12 @@ def main() -> None:
         daten = json.dumps(seed, ensure_ascii=False).replace("<", "\\u003c")
         html = html.replace(PLATZHALTER, PLATZHALTER.replace("{}", daten))
         (aus / name).write_text(html, encoding="utf-8")
-    for name in ("archivo.woff2", "SCHRIFT_LIZENZ.txt"):
+    # Schriften und Bilder liegen neben der Seite (keine fremden Server beim Aufruf), also mit ausliefern.
+    for name in ("montserrat.woff2", "montserrat-italic.woff2", "opensans.woff2", "SCHRIFT_LIZENZ.txt"):
         if (HIER / name).exists():
             shutil.copy2(HIER / name, aus / name)
+    if (HIER / "bilder").is_dir():
+        shutil.copytree(HIER / "bilder", aus / "bilder", dirs_exist_ok=True)
     print(f"Gebaut nach {aus}: {len(seed['flaechen'])} Flächen, "
           f"Kontakt {'ja' if seed['kontakt'] else 'fehlt'}.")
 

@@ -1,3 +1,5 @@
-Archivo – Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
-Lizenz: SIL Open Font License 1.1, https://openfontlicense.org
-Lokal ausgeliefert, damit beim Seitenaufruf keine Verbindung zu Google-Servern entsteht (DSGVO).
+Montserrat (montserrat.woff2, montserrat-italic.woff2) – Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
+Open Sans (opensans.woff2) – Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans)
+Archivo (archivo.woff2, derzeit nicht verwendet) – Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+Lizenz aller drei: SIL Open Font License 1.1, https://openfontlicense.org
+Ausschnitt "latin" der variablen Schriften von Google Fonts. Lokal ausgeliefert, damit beim Seitenaufruf keine Verbindung zu Google-Servern entsteht (DSGVO).

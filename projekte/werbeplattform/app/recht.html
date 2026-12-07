@@ -3,55 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Cg transform="translate%280 9%29 skewY%28-9%29"%3E%3Cpath d="M2 15H36V18.5H6V56H2Z" fill="%23FF8A5C"/%3E%3Cpath d="M10 9H46V13H14.5V60H10Z" fill="%23FF5A1F"/%3E%3Cpath d="M30 3H61V53H34V50H58V6H30Z" fill="%23F4F1EA"/%3E%3Cpath d="M19 17H55V27H28V63H19ZM28 35H52V44H28Z" fill="%23F4F1EA"/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#17191C">
 <title>Impressum, Datenschutz, Nutzungsbedingungen – Flächenwerk Trier</title>
 <!-- Platzhalter für die Kontaktdaten des Betreibers. Bleibt im Repo leer; das Veröffentlichungsskript
      füllt ihn beim Veröffentlichen, damit auch Besucher ohne claude.ai-Anmeldung das Impressum sehen. -->
 <script id="seed" type="application/json">{}</script>
 <style>
-/* Schrift liegt neben der Seite: Es wird kein fremder Server angefragt (siehe Datenschutz, Abschnitt 2). */
-@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f0ea);--mut:light-dark(#5b5b5b,#a9a59c);
---or:#ff5a1f;--co:light-dark(#2140e8,#7d92ff);--line:light-dark(#e3e0d8,#333);--soft:light-dark(#f4f2ed,#1a1a1a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Schriften liegen neben der Seite: Es wird kein fremder Server angefragt (siehe Datenschutz, Abschnitt 2). Beide OFL 1.1. */
+@font-face{font-family:Montserrat;src:url(montserrat.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:Montserrat;src:url(montserrat-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(opensans.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap}
+/* Marke wie auf der Hauptseite: dunkler Rahmen (Leiste, Kopf, Fuß), der lange Lesetext auf Offwhite. */
+:root{color-scheme:light;--bg:#F4F1EA;--ink:#17191C;--mut:#55595F;--or:#FF5A1F;--co:#B23A0C;--line:#D6D1C6;--soft:#EAE6DC;
+--fh:Montserrat,"Arial Narrow",system-ui,sans-serif;--fb:"Open Sans",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px}
-::selection{background:#ffe600;color:#141414}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
-nav{position:sticky;top:0;z-index:20;background:#141414;color:#f2f0ea}
+html{scroll-padding-top:80px;accent-color:var(--or)}
+::selection{background:var(--or);color:#17191C}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--fb);overflow-x:clip}
+nav{position:sticky;top:0;z-index:20;background:#17191Cf2;color:#F4F1EA;border-bottom:1px solid #FF5A1F55;backdrop-filter:blur(8px)}
 nav .in{display:flex;gap:6px;align-items:center;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;flex-wrap:wrap}
-nav b{font-stretch:70%;font-weight:900;font-size:22px;margin-right:auto;letter-spacing:.5px}nav b i{color:var(--or);font-style:normal}
-nav a{color:inherit;text-decoration:underline 3px transparent;text-underline-offset:7px;padding:10px 12px;border-radius:6px;font-weight:600;white-space:nowrap;transition:text-decoration-color 150ms ease}
+nav b{margin-right:auto;display:flex;align-items:center;gap:9px;font:800 20px/1 var(--fh);text-transform:uppercase;white-space:nowrap}nav b i{color:var(--or);font-style:normal}nav b svg{width:32px;height:32px}
+nav a{color:inherit;text-decoration:underline 2px transparent;text-underline-offset:8px;padding:10px 12px;border-radius:4px;font:600 15px/24px var(--fb);flex:none;white-space:nowrap;transition:text-decoration-color 150ms ease}
 nav a:hover,nav a.on{text-decoration-color:var(--or)}
-.hero{background:var(--or);color:#141414;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.hero{position:relative;overflow:hidden;background:#17191C;color:#F4F1EA;padding:clamp(36px,5vw,72px) max(5vw,16px);border-bottom:1px solid #FF5A1F66}
+.hero::after{content:"";position:absolute;top:0;right:0;width:clamp(90px,14vw,200px);height:100%;background:repeating-linear-gradient(-55deg,var(--or) 0 9px,transparent 9px 24px);clip-path:polygon(58% 0,100% 0,100% 100%,0 100%);-webkit-mask:linear-gradient(200deg,#000 20%,#0000 80%);mask:linear-gradient(200deg,#000 20%,#0000 80%);pointer-events:none}
 .hero .in,main{max-width:780px;margin:0 auto}
+.hero .in{position:relative;z-index:1}
 main{padding:8px max(5vw,16px) 64px}
-h1,h2,h3{font-stretch:75%;font-weight:850;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(34px,5.4vw,52px)}
-h2{font-size:clamp(28px,3.6vw,40px);margin-top:64px;padding-top:20px;border-top:6px solid var(--ink)}
-h3{font-size:21px;font-stretch:85%;margin-top:32px}
-h4{font-size:17px;margin:20px 0 4px}
+h1,h2,h3{font-family:var(--fh);font-weight:800;line-height:1.12;text-wrap:balance;margin:0 0 .45em;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(28px,4.2vw,44px)}
+h2{font-size:clamp(24px,3vw,34px);margin-top:64px;padding-top:22px;border-top:2px solid var(--or)}
+h3{font-size:18px;margin-top:34px;letter-spacing:.02em}
+h4{font:700 16px/1.3 var(--fh);margin:20px 0 4px}
 p,li{max-width:68ch}
-ul,ol{padding-left:1.3em}li{margin:.25em 0}
+ul,ol{padding-left:1.3em}li{margin:.25em 0}li::marker{color:var(--co)}
 a{color:var(--co);text-underline-offset:3px}
-a:focus-visible{outline:3px solid var(--co);outline-offset:2px}
-.back{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:8px;font-weight:800;text-decoration:none;background:#141414;color:#fff;box-shadow:0 5px 0 #0006;margin-top:14px}
-.box{background:var(--soft);border-left:6px solid var(--or);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0}
+.hero a:not(.back){color:#FF7A47}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero a:focus-visible,nav a:focus-visible{outline-color:var(--or)}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:3px;font:800 15px/1.2 var(--fh);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;background:var(--or);color:#17191C;margin-top:16px}
+.back:hover{background:#FF7A47}
+.box{background:#FF5A1F14;border:1.5px solid var(--or);padding:14px 18px;border-radius:2px;margin:18px 0}
 .box p{margin:.3em 0}
-.kat{border:1.5px solid var(--line);border-radius:10px;padding:4px 18px 10px;margin:16px 0}
+.kat{border:1px solid var(--line);background:#FFFDF8;border-radius:2px;padding:4px 18px 10px;margin:16px 0}
 .kat dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:4px 16px;margin:8px 0}
 .kat dt{font-weight:700}.kat dd{margin:0}
 @media(max-width:560px){.kat dl{grid-template-columns:1fr}.kat dd{margin-bottom:8px}}
 .addr{white-space:pre-line}
-.leer{background:#ffe600;color:#141414;padding:0 4px;border-radius:3px;font-weight:700}
+.leer{background:var(--or);color:#17191C;padding:0 4px;border-radius:2px;font-weight:700}
 .note{color:var(--mut);font-size:15px}
-footer{border-top:1.5px solid var(--line);padding:24px max(5vw,16px);color:var(--mut);font-size:15px}
+footer{background:#0F1113;border-top:1px solid var(--or);padding:28px max(5vw,16px);color:#A4A8AD;font-size:15px}
+footer a{color:#FF7A47;display:inline-block;padding:8px 0}footer a:focus-visible{outline-color:var(--or)}
 footer .in{max-width:780px;margin:0 auto}
-@media print{nav,.back{display:none}.hero{background:none;padding:0}h2{break-before:page}}
+h1,h2{overflow-wrap:break-word}
+/* Handy: Leiste einzeilig wie auf der Hauptseite, Links seitlich scrollbar. Lange Wörter (Nutzungsbedingungen) passen in 390 px. */
+@media(max-width:600px){h1{font-size:22px}h2{font-size:21px}nav .in{flex-wrap:nowrap;padding:6px 0 6px 14px;gap:4px}nav b{font-size:16px;gap:6px;flex:none}nav b svg{width:26px;height:26px}
+ nav .lk{display:flex;overflow-x:auto;scrollbar-width:none;padding-right:16px;-webkit-mask:linear-gradient(90deg,#000 85%,#0000);mask:linear-gradient(90deg,#000 85%,#0000)}nav .lk::-webkit-scrollbar{display:none}nav a{padding:10px 9px}}
+nav .lk{display:flex;gap:2px}
+@media print{nav,.back{display:none}.hero{background:none;color:#000;padding:0}.hero::after{display:none}h2{break-before:page}}
 </style>
 </head>
 <body>
-<nav><div class="in"><b>Flächen<i>werk</i></b>
- <a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#nutzungsbedingungen">Nutzungsbedingungen</a><a href="index.html">Zur Plattform</a>
+<nav><div class="in"><b><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g transform="translate(0 9) skewY(-9)"><path d="M2 15H36V18.5H6V56H2Z" fill="#FF8A5C"/><path d="M10 9H46V13H14.5V60H10Z" fill="#FF5A1F"/><path d="M30 3H61V53H34V50H58V6H30Z" fill="#F4F1EA"/><path d="M19 17H55V27H28V63H19ZM28 35H52V44H28Z" fill="#F4F1EA"/></g></svg><span>Flächen<i>werk</i></span></b>
+ <div class="lk"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#nutzungsbedingungen">Nutzungsbedingungen</a><a href="index.html">Zur Plattform</a></div>
 </div></nav>
 
 <header class="hero"><div class="in">
