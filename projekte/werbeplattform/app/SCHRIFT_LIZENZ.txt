@@ -1,0 +1,3 @@
+Archivo – Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+Lizenz: SIL Open Font License 1.1, https://openfontlicense.org
+Lokal ausgeliefert, damit beim Seitenaufruf keine Verbindung zu Google-Servern entsteht (DSGVO).
