@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flächenwerk Trier</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
+/* Schrift liegt neben der Seite: keine Verbindung zu Google beim Aufruf (DSGVO). */
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
 /* VOICE: direkt, handfest, lokal – wie ein guter Plakatkleber, der weiß, wo die Leute vorbeilaufen.
    IDEA: die Plakatwand / Anschlagtafel – jede Fläche ist ein angeschlagener Zettel mit Preis.
    PICTURE: Karte der Region Trier mit Mosel, Orten und Stecknadeln für jede Fläche, anklickbar.
@@ -17,6 +17,8 @@
 :root{--ease-out:cubic-bezier(.23,1,.32,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+.cmpT th.n{white-space:normal;min-width:9em}
 /* Sprungziele landen unter der festen Leiste statt dahinter (Nav-Höhe + etwas Luft). */
 html{scroll-padding-top:76px}
 ::selection{background:#ffe600;color:#141414}
@@ -98,6 +100,8 @@ dialog[open]::backdrop{transition:opacity 220ms ease}@starting-style{dialog[open
 .ok{background:#d9f7d9;color:#0b3d0b}.ok h4,.err h4{margin:8px 0 4px;font-size:16px}.ok ol{margin:4px 0 0;padding-inline-start:1.3em}
 /* Fehler eigene Klasse: Rot mit Text, der sagt, was jetzt zu tun ist. Lesbar hell wie dunkel. */
 .err{background:light-dark(#fde2e2,#3a1616);color:light-dark(#5c0000,#ffd9d9);border:1.5px solid light-dark(#e9a3a3,#7a2a2a)}.err a{color:inherit;font-weight:800}
+#rf.sent .f2,#rf.sent .chk,#rf.sent #rSum,#rf.sent #rBar{display:none}
+.ok .bar,.err .bar{margin:10px 0 0}
 .msg{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
 .adm{display:none}body.owner .adm{display:block}
 .wert{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:20px;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:18px;margin:0 0 26px;max-width:820px}
@@ -131,6 +135,9 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or);
 @media(prefers-reduced-motion:no-preference){.intro .pin{animation:drop 320ms var(--ease-out) backwards;animation-delay:calc(var(--i)*45ms + 120ms)}}
 @media(prefers-reduced-motion:reduce){dialog[open]{transition:opacity 150ms ease;transform:none}button:active:not(:disabled){transform:none}}
 </style>
+<!-- SEED: beim Veröffentlichen mit Kontakt und freigeschalteten Flächen gefüllt. Im Repo immer leer ({}),
+     denn Besucher mit öffentlichem Link bekommen keine db und sehen sonst nur Beispiele. -->
+<script id="seed" type="application/json">{}</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -183,7 +190,7 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or);
    <div class="w"><label for="kO">Region</label><select id="kO"><option value="">Ganze Region</option></select></div>
   </div>
  </div>
- <div class="res" aria-live="polite"><div class="note" style="color:#bbb">Sichtkontakte pro Monat (Anbieterangaben, geschätzt)</div><div class="big" id="kR">0</div><div id="kT" style="margin-top:6px"></div><ul id="kL"></ul><button class="co" id="kP" type="button" style="margin-top:16px;width:100%">Paket inklusive Druck zusammenstellen lassen</button><div class="note" style="color:#bbb;margin-top:6px">Wir kümmern uns um Flächen, Druck und Montage. Festpreis vorab, unverbindlich.</div><button class="alt" id="kS" type="button" style="margin-top:12px;width:100%">Nichts Passendes? Suchauftrag hinterlassen</button></div>
+ <div class="res" aria-live="polite"><div class="note" style="color:#bbb">Sichtkontakte pro Monat (Anbieterangaben, geschätzt)</div><div class="big" id="kR">0</div><div id="kT" style="margin-top:6px"></div><ul id="kL"></ul><p id="kBd" style="margin:10px 0 0;font-weight:700"></p><button class="co" id="kP" type="button" style="margin-top:16px;width:100%">Paket inklusive Druck zusammenstellen lassen</button><div class="note" style="color:#bbb;margin-top:6px">Wir kümmern uns um Flächen, Druck und Montage. Festpreis vorab, unverbindlich.</div><button class="alt" id="kS" type="button" style="margin-top:12px;width:100%">Nichts Passendes? Suchauftrag hinterlassen</button></div>
 </div></section>
 
 <section class="band cmp" id="inserieren"><div class="in">
@@ -217,7 +224,7 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or);
     <label><input type="checkbox" value="strasse"> Im öffentlichen Straßenraum (Sondernutzung der Gemeinde)</label>
     <label><input type="checkbox" value="miete"> Mietobjekt oder Eigentümergemeinschaft (Zustimmung nötig)</label></fieldset>
    <label id="aGen"><input type="checkbox" id="aGenX" required> Nötige Genehmigungen (z. B. Baugenehmigung für Außenwerbung, Sondernutzung) liegen vor oder kläre ich vor der Buchung.</label>
-   <label><input type="checkbox" required> <span>Ich handle als Unternehmer, Verein oder Selbstständiger. Ich akzeptiere die <span class="agbL">Nutzungsbedingungen und die Datenschutzhinweise</span>.</span></label>
+   <label><input type="checkbox" required> <span>Ich handle als Unternehmer, Verein oder Selbstständiger. Ich akzeptiere die <a href="recht.html#nutzungsbedingungen" target="_blank" rel="noopener">Nutzungsbedingungen</a> und die <a href="recht.html#datenschutz" target="_blank" rel="noopener">Datenschutzhinweise</a>.</span></label>
   </div>
   <div class="w"><button class="co" type="submit">Inserat zur Prüfung senden</button><div id="aMsg" role="status"></div></div>
  </form>
@@ -235,7 +242,7 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or);
  <h2>So funktioniert Flächenwerk</h2>
  <div class="how">
   <div><h3>Anbieter inserieren</h3><p>Fläche mit Preis, Format und geschätzten Kontakten einstellen. Kostenlos. Jedes Inserat wird von Hand freigeschaltet. Die Angaben verantwortet der Anbieter.</p></div>
-  <div><h3>Werbetreibende vergleichen</h3><p>Nach Ort, Art und Budget filtern, den Kontaktpreis vergleichen und mit einem Klick unverbindlich anfragen.</p></div>
+  <div><h3>Werbetreibende vergleichen</h3><p>Nach Ort, Art und Budget filtern, den Preis je 1.000 Blicke vergleichen und mit einem Klick unverbindlich anfragen.</p></div>
   <div><h3>Direkt vereinbart</h3><p>Der Vertrag kommt zwischen Anbieter und Werbetreibendem zustande. Flächenwerk vermittelt und erhält bei erfolgreicher Buchung eine Provision vom Anbieter.</p></div>
  </div>
  <p class="note">Nicht erlaubt: Werbung für Tabak und E-Zigaretten im Außenbereich, Glücksspiel ohne Erlaubnis, politische Werbung, rechts- oder sittenwidrige Inhalte. Reihenfolge der Anschlagwand: nach der gewählten Sortierung, ohne bezahlte Platzierung. Melden Sie ein fragwürdiges Inserat über den Knopf „Melden“ am Inserat.</p>
@@ -254,16 +261,14 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or);
  <!-- Kontakt und Impressum: öffentlich lesbar (info/kontakt), nur hier vom Betreiber gepflegt.
       Bewusst nicht im Code: persönliche Daten gehören nicht in eine Datei im Repo. -->
  <details id="cDet" style="margin:0 0 28px"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">Kontakt und Impressum</summary>
- <p class="note">Erscheint im Fuß der Seite, im Kopfband und im Anfrage-Dialog. Leere Felder werden nicht angezeigt. Links nur mit https.</p>
+ <p class="note">Erscheint im Fuß der Seite, im Kopfband, im Anfrage-Dialog und ist Ziel der vorbefüllten E-Mails. Leere Felder werden nicht angezeigt. Impressum, Datenschutz und Nutzungsbedingungen stehen fest in recht.html.</p>
  <form id="kof" class="f2" style="margin-top:8px">
   <div class="w"><label for="cN">Anbietername (wie im Impressum) *</label><input id="cN" required maxlength="100"></div>
   <div><label for="cT">Telefon</label><input id="cT" type="tel" maxlength="30" placeholder="z. B. 0651 1234567"></div>
   <div><label for="cW">WhatsApp (nur Ziffern mit Ländervorwahl)</label><input id="cW" inputmode="numeric" pattern="[0-9]{8,15}" maxlength="15" placeholder="z. B. 491701234567"></div>
   <div class="w"><label for="cE">E-Mail</label><input id="cE" type="email" maxlength="100"></div>
   <div class="w"><label for="cA">Adresse</label><textarea id="cA" rows="2" maxlength="200" placeholder="Straße Nr., PLZ Ort"></textarea></div>
-  <div class="w"><label for="cI">Impressum (https-Link)</label><input id="cI" type="url" pattern="https://.+" maxlength="300"></div>
-  <div class="w"><label for="cDs">Datenschutz (https-Link)</label><input id="cDs" type="url" pattern="https://.+" maxlength="300"></div>
-  <div class="w"><label for="cG">Nutzungsbedingungen (https-Link)</label><input id="cG" type="url" pattern="https://.+" maxlength="300"></div>
+  <div class="w"><label for="cU">USt-IdNr. (falls vorhanden)</label><input id="cU" maxlength="20" placeholder="z. B. DE123456789"></div>
   <div class="w"><button type="submit">Kontakt speichern</button><div id="cMsg" role="status"></div></div>
  </form></details>
  <h3>Neue Inserate</h3><div id="vE" class="scroll"></div>
@@ -272,7 +277,8 @@ footer{background:#141414;color:#f2f0ea;font-size:14px}footer a{color:var(--or);
 
 </main>
 
-<footer class="band"><div class="in" id="foot">Flächenwerk – Werbeflächen-Marktplatz für Trier und Umgebung. Prototyp. Impressum, Datenschutz und Nutzungsbedingungen folgen vor dem Start.</div></footer>
+<footer class="band"><div class="in"><div id="foot">Flächenwerk – Werbeflächen-Marktplatz für Trier und Umgebung. Prototyp.</div>
+ <div class="fl" style="margin-top:8px"><a href="recht.html#impressum">Impressum</a><a href="recht.html#datenschutz">Datenschutz</a><a href="recht.html#nutzungsbedingungen">Nutzungsbedingungen</a></div></div></footer>
 
 <!-- Vergleichsleiste: erscheint, sobald etwas ausgewählt ist. -->
 <div class="cbar" id="cbar" hidden><b id="cbN"></b><button type="button" class="co" id="cbGo">Ansehen</button><button type="button" id="cbX">Leeren</button><div class="cw" id="cbW" role="status"></div></div>
