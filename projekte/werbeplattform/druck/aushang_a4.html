@@ -156,7 +156,7 @@ return{make,svg}})();
 const sid=id=>String(id).replace(/[^A-Za-z0-9-]/g,"").slice(0,40)||"demo0";
 const id=sid(P.get("id")||"demo0"),preis=(P.get("preis")||"89").trim(),titel=P.get("titel")||"Schaufenster";
 const info=P.get("info")||"",pass=P.get("passanten")||"";
-document.getElementById("preis").textContent=(/^\d+([.,]\d+)?$/.test(preis)?preis.replace(".",","):preis)+" €";
+document.getElementById("preis").textContent=preis+" €";
 document.getElementById("titel").textContent=titel;
 let it=info;if(pass)it+=(it?", ":"")+"ca. "+pass+" Passanten am Tag**";
 document.getElementById("info").textContent=it;
