@@ -66,6 +66,9 @@ Nur dann kann der Hauptagent bewerten, was sich lohnt.
 Neu: Design-Prüfung für Webseiten. Schreib im Chat mit Claude `/impeccable critique` und den Namen
 der Seite, zum Beispiel `/impeccable critique projekte/werbeplattform/app/index.html`. Statt
 `critique` gehen auch `polish` (letzter Schliff) oder `audit` (Technik, Lesbarkeit, Handy).
+Für Texte und Aufbau einer neuen Webseite gibt es zusätzlich `/taste` (Regeln gegen
+Seiten, die nach Vorlage oder KI aussehen; nur Textteil installiert, siehe
+`.claude/skills/taste/HINWEIS.md`).
 
 ---
 
