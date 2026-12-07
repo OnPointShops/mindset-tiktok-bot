@@ -29,13 +29,13 @@ h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-
 nav{position:sticky;top:0;z-index:20;background:#141414;color:#f2f0ea}
 nav .in{display:flex;gap:6px;align-items:center;padding:8px max(5vw,16px)}
 nav b{font-stretch:70%;font-weight:900;font-size:22px;margin-right:auto;letter-spacing:.5px;flex:none}nav b i{color:var(--or);font-style:normal}
-nav .lk{display:flex;gap:2px}
+nav .lk{display:flex;gap:2px}nav .lk a{flex:none}
 /* Aktiver Abschnitt nur unterstrichen: eine dauerhaft orange Fläche konkurrierte mit dem Orange des Kopfbands. */
 nav a{transition:background-color 150ms ease,color 150ms ease,text-decoration-color 150ms ease;color:inherit;text-decoration:underline 3px transparent;text-underline-offset:7px;padding:10px 12px;border-radius:6px;font-weight:600;white-space:nowrap}nav a.on{text-decoration-color:var(--or)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:8px;font-weight:800;text-decoration:none;background:#141414;color:#fff;box-shadow:0 5px 0 #0006}
 .btn.alt{background:transparent;color:#141414;border:2px solid #141414;box-shadow:none}
 .ways{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.lnk{background:none;border:0;padding:0;min-height:44px;color:inherit;font:600 15px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lnk{text-align:start;background:none;border:0;padding:0;min-height:44px;color:inherit;font:600 15px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .ctc{font-size:15px;margin:12px 0 0}.ctc a{color:inherit;font-weight:700;text-underline-offset:3px;display:inline-block;padding:6px 0}
 dialog .ctc a{color:var(--co)}
 .hero{background:var(--orD);color:#141414}
@@ -100,7 +100,7 @@ dialog[open]::backdrop{transition:opacity 220ms ease}@starting-style{dialog[open
 .ok{background:#d9f7d9;color:#0b3d0b}.ok h4,.err h4{margin:8px 0 4px;font-size:16px}.ok ol{margin:4px 0 0;padding-inline-start:1.3em}
 /* Fehler eigene Klasse: Rot mit Text, der sagt, was jetzt zu tun ist. Lesbar hell wie dunkel. */
 .err{background:light-dark(#fde2e2,#3a1616);color:light-dark(#5c0000,#ffd9d9);border:1.5px solid light-dark(#e9a3a3,#7a2a2a)}.err a{color:inherit;font-weight:800}
-#rf.sent .f2,#rf.sent .chk,#rf.sent #rSum,#rf.sent #rBar{display:none}
+#rf.sent .f2,#rf.sent .chk,#rf.sent #rSum,#rf.sent #rBar,#rf.sent #ctcD{display:none}
 .ok .bar,.err .bar{margin:10px 0 0}
 .msg{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
 .adm{display:none}body.owner .adm{display:block}
@@ -426,7 +426,7 @@ function render(){
  $("#wall").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>ask(b.dataset.m,true));
  $("#wall").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const id=b.dataset.c;
   if(sel.includes(id))sel=sel.filter(x=>x!==id);
-  else if(sel.length>=3){$("#cbW").textContent="Höchstens drei Flächen im Vergleich. Entfernen Sie zuerst eine.";return}
+  else if(sel.length>=3){$("#cbW").textContent="Höchstens drei Flächen im Vergleich. Entfernen Sie zuerst eine.";clearTimeout(render.cw);render.cw=setTimeout(()=>$("#cbW").textContent="",5000);return}
   else sel=[...sel,id];
   $("#cbW").textContent="";render();document.querySelector(`[data-c="${CSS.escape(id)}"]`)?.focus({preventScroll:true})});
  // Zähler nur aus echten Inseraten: Beispiele als Bestand auszugeben, wäre eine falsche Behauptung.
