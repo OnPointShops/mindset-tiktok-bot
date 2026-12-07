@@ -662,3 +662,140 @@ Google-Hilfe Unternehmenskategorie (support.google.com/business/answer/7249669);
 ostend.digital/google-ads-kosten-verstehen, shopify.com/de/blog/google-ads-kosten; Bewertungen:
 it-recht-kanzlei.de (Gegenleistung für Kundenbewertung), 123recht.de (LG Hildesheim 11 O 12/21),
 cms.law (rechtssichere Kundenbewertungen).
+
+---
+
+## Gegenrechnung controller
+
+Stand: 07.12.2026 · Grundlage: dieses Dokument, `KONZEPT.md` (Kosten, Abbruchkriterien), `AKQUISE_KIT.md`
+(Wochenplan, Zeitannahmen). **Eingegangener Umsatz Flächenwerk bisher: 0 €.** Es gibt keine gemessene Zahl:
+keine Druckpreise, keine Anbieterpreise, keine Abschlussquote, kein Suchvolumen. Jede Euro-Zahl unten ist
+deshalb eine Rechnung mit Annahmen, keine Prognose.
+
+**Was ich geprüft habe:** die Zahlen in den drei Dokumenten und ob sie zueinander passen. **Was ich annehme:**
+alles mit [Annahme]. Kais Stunden stehen getrennt; als Platzhalter rechne ich sie mit dem Mindestlohn 2027
+(14,60 €/h) [Annahme – kein Stundensatz hinterlegt, Kai legt den Wert fest].
+
+### 1. Werbebudget 300 € + Domain: Break-even in Paketen
+
+**Kosten des Tests (bar):** Google 200 € + Meta 70 € + Reserve 30 € + Domain 10–15 € + Hosting 0–15 €
+(3 Monate) = **rund 330 €**. Nur Google + Domain/Hosting: **rund 230 €**. Dazu Kais Zeit: Keyword-Planer und
+Ads-Kontrollen ca. 2 h, je Anfrage ca. 0,5 h (Rückruf, Angebot) [Annahme].
+
+**Rohertrag je Verkauf** (Preis minus Anbieteranteil und Druck, vor Kais Zeit) [Annahme, ohne Druckpreise]:
+
+| Verkauf | Rohertrag | Pakete bis Break-even bei 330 € | bei 230 € (nur Google) |
+|---|---|---|---|
+| Fachkräfte-Paket 590 €, Kai verkauft | ca. 200 € (Wert aus Abschnitt 4) | **2** | 2 |
+| Viertel-Paket 249 €, Kai verkauft | ca. 75–115 € (249 − 2 Schaufenster − 3 Bildschirme − Druck) | **3–5** | 2–4 |
+| Probemonat 99 €, Plakat | ca. 25–55 € | **6–14** | 5–10 |
+| Vermittlung 15 % auf 590 € | höchstens 88 € (Provision nur auf den Flächenanteil: eher 60–70 €) | **4–6** | 3–4 |
+| Vermittlung 15 % auf 249 € | ca. 30–37 € | **9–11** | 7–8 |
+| **Vermittlung bis 30.06.2027** | **0 €** – das Startangebot verspricht Anbietern 0 % Provision (Konzept Abschnitt 5) | **nie** | nie |
+
+**Was 200 € Google realistisch bringen** (nach den Annahmen dieses Dokuments): 100–170 Klicks × 3–5 % =
+3–8 Anfragen × 20–25 % = **0,6–2 Kunden**. Das deckt die Kosten nur, wenn die Kunden das große Paket kaufen.
+
+**Drei Fehler im Plan, die ich korrigiere [geprüft, Rechnung]:**
+1. **Die Klicks gibt es vermutlich nicht.** Geschätzt werden 100–400 Suchen im Monat für alle Begriffe in
+   Trier. Die Tag-7-Regel verlangt ≥ 20 Klicks pro Woche, also ~80 im Monat: Das wären 20–80 % aller Suchenden.
+   Üblich sind wenige Prozent. Folge: Das Budget wird wahrscheinlich gar nicht ausgegeben (geringes
+   Geldrisiko), bringt aber auch kaum Anfragen. Dasselbe gilt für das Funnel-Ziel von 300–900 Besuchen.
+2. **150 € je Neukunde ist zu hoch angesetzt.** 150 € sind 75 % des Rohertrags von 200 €, nicht 30 %. Den
+   Rest soll Folgegeschäft tragen, das es noch nicht gibt. Ohne Folgegeschäft gilt: **höchstens 60 € je
+   Neukunde, also höchstens 12–15 € je Anfrage.** Bei 1,20–2,00 € je Klick und 3–5 % Anfragequote kostet
+   eine Anfrage 24–67 €. Google Ads verfehlt die Grenze damit schon in der Rechnung.
+3. **Vermitteln bringt in den ersten 90 Tagen 0 €** wegen der 0-%-Aktion. Geld verdient Kai bis Mitte 2027 nur,
+   wenn er selbst verkauft (er ist dann Vertragspartei, der volle Preis ist sein Umsatz: an `recht` und
+   `steuern`, siehe Konzept Abschnitt 3).
+
+**Urteil Frage 1:** 300 € Werbebudget **lohnen sich jetzt nicht.** Domain und Hosting (unter 30 € im Jahr)
+schon, aber erst nach Namensprüfung. Anzeigen frühestens, wenn ein Paket aus dem eigenen Netz bezahlt ist und
+der Keyword-Planer echte Suchen zeigt (Bedingung unten).
+
+### 2. Probemonat 99 €: Was bei Kai bleibt
+
+| Variante | Rechnung [Annahme] | Bleibt bar | Kais Zeit | je Stunde |
+|---|---|---|---|---|
+| Plakat A1 im fremden Schaufenster, Kai verkauft | 99 − Anbieter 30–50 − Druck 15–25 | **24–54 €** | 1,5–2,5 h (Abstimmung, Druck holen, aufhängen, 2 Fotos, Rechnung) | 10–36 € |
+| Spot auf fremden Bildschirmen, Kai verkauft | 99 − Anbieter 30–50 | **49–69 €** | 1–1,5 h | 33–69 € |
+| Spot auf **eigenen** Bildschirmen | 99 − 0 | **ca. 99 €** | 0,5–1 h | 99–198 € |
+| Kai vermittelt nur (15 %) | 15 % von 99 € | **15 €**, bis 30.06.2027 **0 €** | 0,5–1 h | 0–30 € |
+
+Zwei Haken, die den Probemonat teurer machen als dargestellt:
+- **Anrechnung:** Bucht der Kunde danach ein Paket, werden die 99 € gutgeschrieben. Dann ist der Probemonat
+  reine Akquisekosten: 30–75 € Anbieter und Druck plus 1,5–2,5 h. Beim Fachkräfte-Paket sinkt der Rohertrag
+  so von ca. 200 € auf ca. 125–170 €. Je besser der Probemonat wirkt, desto weniger verdient er.
+- **„Zahlung nach Fotonachweis“:** Zahlt jemand nicht, trägt Kai Druck und Anbieteranteil (bis 75 €).
+- „Druck inklusive“ geht nur, wenn Kai selbst verkauft. Als reiner Vermittler kann er keinen Druck mitverkaufen.
+
+**Urteil Frage 2:** Probemonat **ja, aber nur als Bildschirm-Variante** (am besten eigene oder befreundete
+Bildschirme). Die Plakat-Variante mit Anrechnung bringt unter 20 € je Stunde und Ausfallrisiko: streichen oder
+nur mit halber Anrechnung (z. B. 50 €) anbieten [recht prüfen]. Offen bleibt Kais Antwort, ob es im eigenen
+Netz Bildschirme gibt. Davon hängt ab, ob der Probemonat überhaupt Geld bringt.
+
+### 3. Stunden: Plan gegen Kais Zeit
+
+| Posten | Plan je Woche | Quelle |
+|---|---|---|
+| Akquise-Kit (Besuche, Briefe, Angebote) | 6 h | Kit Abschnitt 7 |
+| Digitaler Teil | 1,5 h (Woche 1–4, Woche 4 eher 3 h), danach 1 h | Abschnitt 8, „geht vom Kit ab“ |
+| **Ausführung verkaufter Pakete** | **fehlt im Plan:** 3–5 h je Fachkräfte-Paket, 1,5–2,5 h je Probemonat [Annahme] | – |
+| **Summe Plan** | **6 h + Ausführung** (Woche 6–8 mit 3 Paketen: 8–11 h) | |
+| **Verfügbar für Flächenwerk** | **2–3 h** | Vorgabe |
+
+Kai hat **ein Drittel bis die Hälfte** der geplanten Zeit. Der Kit-Plan braucht 20–25 Ansprachen für 3 Pakete;
+mit 2–3 h schafft Kai bis Tag 60 etwa 8–10. Ehrliche Erwartung bis Tag 60: **ca. 1 bezahltes Paket**, nicht 3
+[Annahme, Kit-Quoten]. Wird ein Paket verkauft, frisst seine Ausführung die Woche komplett.
+
+**So passt es in 2,5 h pro Woche:**
+
+| Bleibt | Zeit | Warum |
+|---|---|---|
+| Direktverkauf an bestehende Kontakte und eigenes Netz (Kiosk, Automaten, Bekannte mit Betrieb) | 1,5 h | schnellste Ja-Antworten, ein Gespräch kann direkt Geld bringen |
+| Vereine über ein Gespräch/Rundschreiben (mehrere Banden je Gespräch) | 0,5 h | viele Flächen je Stunde |
+| Google-Profil: 1 Beitrag + Anfragen beantworten | 0,25 h | kostet nichts, wirkt dauerhaft |
+| Rest (Liste, Freigaben) | 0,25 h | |
+
+| Fliegt raus (bis Tag 60 bzw. bis zur Bedingung) | spart |
+|---|---|
+| Meta-Anzeigen (70 €) | 70 € + ca. 1 h |
+| Google Ads (200 €) | 200 € + ca. 2 h + Anfragen ohne Kauf |
+| Lokaler Video-Kanal und Serie „Flächen-Check“ (Fotos, Selfie-Videos) | ca. 0,5–1 h/Woche |
+| Verzeichnisse (2 h einmalig) | 2 h |
+| Besuch bei Werbeagenturen/Webdesignern | 1 h |
+| Einzelbesuche Altstadt-Schaufenster (1 Fläche je Besuch) | ca. 1,5 h/Woche |
+| Taxi (BOKraft offen), Ortsseiten, Landingpages über 2 hinaus | Agentenzeit und Freigaben |
+
+### 4. Empfehlung je Maßnahme, Reihenfolge, Stoppkriterium
+
+Das Dokument nennt keine eigene Top-5-Liste. Ich nehme die fünf Maßnahmen, die Geld oder Kais Zeit binden.
+
+| # | Maßnahme | Umsatz bisher | Kosten | Urteil | Begründung |
+|---|---|---|---|---|---|
+| 1 | Kontaktweg + Seite auf Werbekunden umbauen (Abschnitt 7, Prio 1–9) | 0 € | 0 €, Kai ca. 0,5 h (Telefonnummer, Foto) | **Ja, sofort** | Heute landet jeder fremde Interessent in einer Fehlermeldung; ohne Kontaktweg ist jede andere Maßnahme wertlos. |
+| 2 | Druckerei besuchen: Druckpreise + Partnerdeal | 0 € | 0 €, ca. 0,75 h | **Ja, Woche 1–2** | Ohne Druckpreise ist jeder Paketpreis und jede Zahl in dieser Rechnung geraten; der Partnerdeal kommt im selben Besuch gratis dazu. |
+| 3 | Google-Unternehmensprofil | 0 € | 0 €, ca. 1 h einmalig + 15 min/Woche | **Ja, nach Gewerbeanmeldung** | Kostenlos, dauerhaft sichtbar bei genau den Suchen, für die sonst Ads bezahlt würden. |
+| 4 | Probemonat 99 € | 0 € | je Verkauf 30–75 € Vorleistung + 1–2,5 h | **Ja, nur Bildschirm-Variante, Plakat nein** | Nur auf Bildschirmen bleibt nach Kais Zeit genug übrig; Plakat mit Anrechnung verdient unter 20 € je Stunde. |
+| 5 | Google Ads 7 €/Tag, Deckel 200 € | 0 € | bis 200 € + ca. 2 h | **Nein, vorerst** | Zu wenig Suchende in Trier und Kosten je Anfrage über der korrigierten Grenze von 12–15 €. |
+| – | Meta-Anzeigen 70 € | 0 € | 70 € + 1 h | **Nein** | Erreicht Leute, die nicht suchen; teurer Weg für ein B2B-Angebot ohne Fallbeispiel. |
+| – | Eigene Domain + Landingpages | 0 € | 10–30 €/Jahr, Agentenarbeit, Kai 0,5 h Freigabe | **Ja, klein:** Startseite + 1 Landingpage, nach Namensprüfung | Billig und Voraussetzung für Profil-Link; mehr Seiten lohnen bei diesem Suchvolumen nicht. Impressum braucht eine ladungsfähige Anschrift: Geschäftsadresse statt Privatadresse prüfen. |
+| – | Video-Serie, lokaler Kanal | 0 € | 0,5–1 h/Woche | **Nein bis Tag 60** | Kostet genau die Stunden, die für den Direktverkauf fehlen; Fotos gehen stattdessen ins Google-Profil. |
+
+**Reihenfolge:** 1 Kontaktweg (diese Woche) → 2 Druckerei (Woche 1–2) → Gewerbe/Impressum klären → 3 Google-Profil
+und kleine Domain-Seite (Woche 2–4) → 4 Probemonat als Bildschirm-Angebot ans eigene Netz (ab Freigabe `recht`
+und `steuern`) → 5 Google Ads nur, wenn die Bedingung erfüllt ist.
+
+**Bedingung für Google Ads (alle drei):** (a) mindestens 1 Paket bezahlt, Geld auf dem Konto; (b) der
+Keyword-Planer zeigt mindestens 300 passende Suchen im Monat im Gebiet; (c) eingegangener Rohertrag ≥ geplantes
+Werbebudget. Dann Test mit **höchstens 100 €**, Abbruch bei 0 Anfragen nach 50 € oder 0 Aufträgen nach 100 €.
+
+**Stoppkriterium:** Die Regel aus dem Konzept bleibt: **3 bezahlte Pakete, Geld eingegangen.** Weil Kai 2–3 h
+statt 6 h hat, ist Tag 60 dafür nicht erreichbar. Entscheidung für Kai: Frist **Tag 90** (dann ca. 30 Stunden
+Einsatz, ungefähr so viel wie das Kit bis Tag 60 vorsieht). Sind am Tag 90 weniger als 3 Pakete bezahlt:
+Werbeausgaben auf 0 €, Portal einfrieren, nur das Google-Profil bleibt stehen. Zusätzlich jederzeit: Braucht
+Flächenwerk drei Wochen in Folge mehr als 3 h pro Woche, wird gekürzt, nicht verlängert.
+
+**Die eine Entscheidung für Kai:** Kein Werbebudget jetzt. Die nächsten 2,5 h pro Woche gehen in den
+Direktverkauf an das eigene Netz, mit Kontaktweg, Druckpreisen und Google-Profil als Grundlage. Dazu eine
+Antwort: Gibt es eigene Bildschirme im Kiosk-Netz? Davon hängt ab, ob der Probemonat Geld bringt.
