@@ -9,6 +9,7 @@ Wiederholt wird hier nichts; wo das Kit schon Texte hat, steht ein Verweis.
 
 **Zeichen:**
 - **[recht prüfen]** = Preisangabe, Rabatt, Vergleich, Zusage: vor Veröffentlichung an `recht`.
+- **[recht: …]** = von `recht` am 07.12.2026 geprüft oder geändert (Vorprüfung, keine Anwaltsberatung).
 - **[steuern]** = Netto/Brutto, Kleinunternehmer, Paket vs. Vermittlung: an `steuern`.
 - **[Beispiel]** = Rechenbeispiel, kein kalkulierter Preis (Druckpreise fehlen noch, siehe Kit „Vorher klären“).
 - **[Annahme]** = nicht gemessen. **[geprüft]** = am 07.12.2026 selbst nachgesehen (Quelle steht dabei).
@@ -579,7 +580,7 @@ bringen Flächenwerk keinen Euro. Deshalb:
 
 **Regeln für alle Videos:** Nur echte Flächen und echte Zahlen. Visualisierungen mit Beispielmotiv immer
 sichtbar „Beispiel“ beschriften. Keine Kundennamen, keine Vereinszahlen ohne schriftliche Zustimmung.
-Keine Personen und Kennzeichen erkennbar. Preise und Vergleiche: [recht prüfen].
+Keine Personen und Kennzeichen erkennbar. Preise nach der Preisregel (Abschnitt 1); Vergleiche mit anderen vorher an `recht`.
 
 **Foto- und Filmregeln [recht: 07.12.2026, vertretbar, wenn alle eingehalten]:**
 1. **Von der Straße aus, in Augenhöhe.** Gebäude, Wandbilder und Skulpturen, die dauerhaft an öffentlichen
@@ -642,11 +643,11 @@ wirklich? Was kostet es? Was passiert nach der Anfrage? Was, wenn es nicht klapp
 
 | Baustein | Was genau | Stand heute [geprüft: `app/index.html`] |
 |---|---|---|
-| Impressum (§ 5 DDG) + Datenschutz | vollständige Anschrift, Telefon, E-Mail; Datenschutz für Formular und WhatsApp | fehlt („folgen vor dem Start“) |
+| Impressum (§ 5 DDG) + Datenschutz | [recht: Inhalt nach § 5 Abs. 1 DDG] Vor- und Nachname (Einzelunternehmer; „[Name]“ nur zusätzlich als Geschäftsbezeichnung), ladungsfähige Anschrift (kein Postfach, kein virtuelles Büro ohne Zustellung), E-Mail und ein zweiter schneller Weg (Telefon), USt-IdNr. bzw. Wirtschafts-IdNr. nur, wenn vorhanden. Für FAQ und redaktionelle Texte zusätzlich „Verantwortlich nach § 18 Abs. 2 MStV“ mit Name und Anschrift. **Keinen Link zur OS-Plattform** (seit 20.07.2025 abgeschaltet, ein toter Link ist selbst abmahnbar). Von jeder Seite und jedem Social-Profil in höchstens zwei Klicks erreichbar. Fehlt es: Bußgeld bis 50.000 € (§ 33 DDG) und Abmahnrisiko. Die Anschrift wird öffentlich: Kai entscheidet, welche ladungsfähige Anschrift er nennt. Datenschutz: Formular, Hosting-Protokolle, WhatsApp, QR-Weiterleitung, Google-Profil; **WhatsApp Business mit eigener Geschäftsnummer und ohne Zugriff auf das private Adressbuch** (sonst gehen Kontakte Dritter an Meta). | fehlt („folgen vor dem Start“) |
 | Ansprechpartner mit Gesicht | Foto von Kai, Name, „Unternehmer aus Trier seit [Jahren], Kioske und Automaten“, Telefon, WhatsApp, Rückrufzeiten | fehlt |
 | Echte Fotos | jede Fläche mit eigenem Foto; ein Foto von Kai vor Ort | nur Karte, Beispielflächen ohne Fotos |
 | Ablauf für Werbekunden | 1. Anfrage (2 Minuten) → 2. Angebot mit Flächen und Festpreis (2 Werktage) → 3. Druck und Montage → 4. Foto mit Datum + Bericht | „So funktioniert“ erklärt vor allem Anbieter und Provision |
-| Preise | Probemonat + 3 Pakete mit „ab“-Preisen, netto/brutto korrekt [steuern] [recht prüfen] | nur Flächenpreise; Paket ohne Preis |
+| Preise | Probemonat + 3 Pakete mit „ab“-Preisen, netto/brutto korrekt [steuern] [recht: Preisregel Abschnitt 1] | nur Flächenpreise; Paket ohne Preis |
 | Risikoumkehr | Zahlung nach Foto, Ausfallregel, keine Laufzeitfalle (Abschnitt 1) | fehlt |
 | FAQ Werbekunden | 8 Fragen (Kosten, Genehmigung, Nachweis, Reichweite, Laufzeit, Motiv, Zahlung, Rechnung) | fehlt |
 | Ehrlichkeit | Pflichtsatz Schätzungen; Beispielflächen klar markiert; **Zahlen oben (Flächen, Orte) nur aus echten Inseraten** | Zähler oben zählt Beispielflächen mit → wirkt wie 14 echte Flächen (irreführend, sobald öffentlich) |
@@ -668,20 +669,20 @@ S = unter 1 h, M = 1–3 h, L = mehr als 3 h (Arbeitszeit des Hauptagenten, nich
 |---|---|---|---|
 | 1 | **Kontaktblock überall** (Kopf + Fuß + im Anfrage-Dialog): Telefon, WhatsApp-Link mit vorausgefülltem Text (`wa.me/…?text=Hallo, ich interessiere mich für Werbung in Trier [web]`), E-Mail. **Wenn Speichern scheitert**, statt „nur Leserechte“: „Bitte rufen Sie an oder schreiben Sie per WhatsApp: …“ mit den eingegebenen Daten als Text zum Kopieren. | Heute verliert die Seite jeden fremden Interessenten (Befund 1). | S |
 | 2 | **Zähler oben nur aus echten Inseraten**; solange keine echten da sind, Zähler ausblenden oder „Katalog im Aufbau“ zeigen. | Beispielzahlen als Bestand wirken irreführend (UWG), sobald die Seite öffentlich beworben wird. | S |
-| 3 | **Hero für Werbekunden umschreiben:** H1 „Werbung in Trier ab 99 € – Schaufenster, Bande, Bauzaun, Bildschirm. Mit Druck und Fotonachweis.“ Zwei Knöpfe: „Probemonat anfragen“ (Dialog) und „Anrufen“. Den Satz „Anbieter inserieren kostenlos“ in eine kleine Zeile darunter. „buchen“ → „anfragen“ (gebucht wird nicht auf der Seite). [recht prüfen] | Die Seite spricht heute Anbieter und Werbekunden gleichzeitig an; Geld bringen die Werbekunden. | S |
+| 3 | **Hero für Werbekunden umschreiben:** H1 „Werbung in Trier ab 99 € – Schaufenster, Bande, Bauzaun, Bildschirm. Mit Druck und Fotonachweis.“ Zwei Knöpfe: „Probemonat anfragen“ (Dialog) und „Anrufen“. Den Satz „Anbieter inserieren kostenlos“ in eine kleine Zeile darunter. „buchen“ → „anfragen“ (gebucht wird nicht auf der Seite). [recht: zulässig mit USt-Zusatz am Preis und „Nur für Gewerbetreibende“ direkt darunter; Text „Vertrag direkt mit dem Anbieter“ auf der Seite an Befund 3 anpassen] | Die Seite spricht heute Anbieter und Werbekunden gleichzeitig an; Geld bringen die Werbekunden. | S |
 | 4 | **Abschnitt „Pakete“** direkt unter dem Hero: Probemonat-Kasten + 3 Pakete nebeneinander, mittleres hervorgehoben, Preis pro Tag, Steuerhinweis, Knopf je Paket öffnet den Anfrage-Dialog mit vorausgewähltem Paket. | Einstieg und Preisanker; heute gibt es nur „Paket zusammenstellen lassen“ ohne Preis. | M |
 | 5 | **Ansprechpartner-Block:** Foto, Name, 2 Sätze über Kai, Rückrufzeiten. | Größter Vertrauenshebel bei einem neuen lokalen Anbieter [Annahme]. | S (Foto von Kai nötig) |
 | 6 | **Ablauf für Werbekunden** (4 Schritte inkl. Fotonachweis) + **Risikoumkehr-Zeile** („Sie zahlen erst nach dem Foto“ beim Probemonat). Bestehendes „So funktioniert“ in „Für Anbieter“ umbenennen und nach unten. | beantwortet „Was passiert nach der Anfrage?“ | S |
 | 7 | **Anfrage-Dialog für Pakete verkürzen und qualifizieren:** Firma, Ansprechpartner, Telefon oder E-Mail, Branche, Ort, Budget (Auswahl: bis 100 € / 100–300 € / 300–1.000 € / mehr), Ziel, Wunschstart, „Wie gefunden?“ (Pflicht), unsichtbares Feld aus `?k=`; B2B-Häkchen bleibt. | weniger Abbrüche, Kanalmessung ohne Cookies | M |
 | 8 | **FAQ Werbekunden** (8 Fragen aus Abschnitt 3/6) als aufklappbare Liste. | Einwände vorwegnehmen, Text für SEO | S |
-| 9 | **Fußzeile:** Impressum- und Datenschutz-Link (Seiten nach `recht`), Pflichtsatz Schätzungen, „Nur für Gewerbetreibende“. Solange Impressum fehlt: **nicht bewerben.** | Pflicht vor jeder Werbung | S (Text) + Kai liefert Anschrift |
+| 9 | **Fußzeile:** Impressum- und Datenschutz-Link (Seiten nach `recht`), Pflichtsatz Schätzungen, „Nur für Gewerbetreibende“. Solange Impressum fehlt: **nicht bewerben** und den Link nicht öffentlich weitergeben (auch nicht per QR-Code auf Flyern). [recht: Die Pflicht gilt für jede geschäftliche Seite, die Fremde aufrufen können – also auch schon für die claude.ai-Seite, sobald der Kontaktweg aus Prio 1 Fremde einlädt. Deshalb zusammen mit Prio 1 umsetzen.] | Pflicht vor jeder Werbung | S (Text) + Kai liefert Anschrift |
 | 10 | **Fotos je Fläche** (Feld im Inserat + Anzeige auf der Karte der Anschlagwand); Beispielflächen behalten das Etikett „Beispiel“. | Echte Fotos sind der stärkste Beweis | M (Upload/Bildspeicher klären) |
 | 11 | **`<title>` und Beschreibung** im Kopf: „Werbeflächen in Trier ab 99 € – [Name]“ + Beschreibung; `og:image` mit echtem Foto für WhatsApp-Vorschau. | Bessere Vorschau beim Teilen per WhatsApp/QR | S |
 | 12 | **„Für wen“-Kacheln** (Handwerk/Fachkräfte, Neueröffnung, Gastro, Autohaus) mit Sprung zum passenden Paket. | Besucher erkennt sich in 3 Sekunden wieder | M |
 | 13 | **Fotonachweis-Beispiel** als Bild (zuerst eigene Fläche als „Beispiel“, später echter Auftrag). | macht die Risikoumkehr greifbar | S (Bild über `grafik`) |
 | 14 | **Eigene Domain mit statischen Landingpages** (Abschnitt 3), gleicher Stil, Kontaktblock, Link zum Katalog. | SEO, Google-Profil und Anzeigen gehen nur mit eigener Adresse | L |
 
-Reihenfolge der Umsetzung: 1, 2, 9 (Text vorbereiten), 3, 5, 6, 4, 7, 8, 11 – danach 14. 10, 12, 13, wenn Zeit ist.
+Reihenfolge der Umsetzung: 1 und 9 zusammen, dann 2, 3, 5, 6, 4, 7, 8, 11 – danach 14. 10, 12, 13, wenn Zeit ist. [recht: 9 vorgezogen, Impressum muss mit dem Kontaktweg live gehen]
 
 ---
 
@@ -697,7 +698,7 @@ Diese Zeit geht vom Kit ab (weniger Einzelbesuche Altstadt). Bauen, Texten, Graf
 
 | Woche | Kai tut (Zeit digital) | Agenten tun | Wochenziel |
 |---|---|---|---|
-| 1 | Name/Domain entscheiden (`recht` prüft DENIC/DPMA); Telefonnummer/WhatsApp Business festlegen; Foto von sich machen lassen; Frage beantworten: eigene Bildschirme im Kiosk-Netz? (1,5 h) | Hauptagent: Seitenverbesserungen Prio 1, 2, 3, 5, 6. `recht`: Probemonat, Risikoumkehr, Preiszeilen. `steuern`: Netto/Kleinunternehmer-Formulierung | Seite hat Kontaktweg; Probemonat-Text liegt bei `recht` |
+| 1 | **Vor dem ersten bezahlten Auftrag:** Gewerbe anmelden, Nebentätigkeit mit dem Arbeitgeber klären, persönliche Vorabklärung erledigen (Kai weiß, welche; nicht im Repo) [recht]. Vertragsweg A oder B wählen (Befund 3). Name/Domain entscheiden (`recht` prüft DENIC/DPMA); Telefonnummer/WhatsApp Business festlegen; Foto von sich machen lassen; Frage beantworten: eigene Bildschirme im Kiosk-Netz? (1,5 h) | Hauptagent: Seitenverbesserungen Prio 1, 2, 3, 5, 6. `recht`: Probemonat, Risikoumkehr, Preiszeilen. `steuern`: Netto/Kleinunternehmer-Formulierung | Seite hat Kontaktweg; Probemonat-Text liegt bei `recht` |
 | 2 | Google-Unternehmensprofil anlegen, Bestätigungsvideo drehen; 1 Druckerei besuchen (Druckpreise fürs Kit **und** Partnerdeal, Abschnitt 2) (1,5 h) | Hauptagent: Prio 4, 7, 8; Impressum/Datenschutz-Entwurf an `recht` | Profil eingereicht; 1 Partnergespräch; **Prüfpunkt Tag 14 des Kits** |
 | 3 | 10 Fotos fürs Profil hochladen; Texte freigeben (1,5 h) | Hauptagent: eigene Domain, Startseite + /werbeflaeche-mieten-trier + /bandenwerbung-trier + /bauzaunbanner-trier; lokaler Video-Kanal eingerichtet; `grafik`: Motiv Probemonat, Fotonachweis-Beispiel | 3 Landingpages live; erste 3 Videos „Flächen-Check“ |
 | 4 | Verzeichnisse eintragen (2 h, einmalig); 1 Werbeagentur/Webdesigner besuchen | Hauptagent: Schaufenster- und Bildschirmseite; Profil-Beiträge vorbereiten | Profil bestätigt; 5 Verzeichnisse; **erste digitale Anfrage** (gut, nicht Pflicht) |
@@ -722,9 +723,9 @@ Kosten je Anfrage, Quote Probemonat → Paket. Kanäle über 35 € je Anfrage w
 | Woche | Schwerpunkt | Wochenziel |
 |---|---|---|
 | 9 | Erstes Fallbeispiel (nur mit schriftlicher Einwilligung) auf Seite + Profil + Video | 1 Fallbeispiel live |
-| 10 | Probekunden aus Woche 5–8 aktiv auf Kernpaket ansprechen (Anrechnung der 99 €) | 1 Upgrade Probemonat → Paket |
+| 10 | Probekunden aus Woche 5–8 aktiv auf Kernpaket ansprechen (Anrechnung der 99 €) – persönlich oder per Telefon; per Mail/WhatsApp nur mit Einwilligung oder nach § 7 Abs. 3 UWG [recht] | 1 Upgrade Probemonat → Paket |
 | 11 | Ortsseite für den Ort mit den meisten echten Flächen (≥ 3); Vereinslinks einsammeln | 1 Ortsseite, 2 Links von Vereinsseiten |
-| 12 | Verlängerungen der ersten Kunden anbieten (ohne neuen Druck); Bewertungen nachfragen | 1 Verlängerung; 3–5 Bewertungen gesamt |
+| 12 | Verlängerungen der ersten Kunden anbieten (ohne neuen Druck); Bewertungen nachfragen (Regeln Abschnitt 3, Mail nur mit Einwilligung) [recht] | 1 Verlängerung; 3–5 Bewertungen gesamt |
 | 13 | Auswertung für `controller`: Umsatz je Kanal, Stunden je Kanal, Ertrag je Stunde | Entscheidung, welcher Kanal Monat 4–6 Zeit bekommt |
 
 **Ziel Tag 90 (alle Kanäle, [Annahme]):** 5–7 bezahlte Aufträge, davon 2–5 aus digitalen/passiven
@@ -744,7 +745,11 @@ Kanälen; 800–2.500 € eingegangener Umsatz; 3–5 echte Bewertungen; Profil-
 
 ## Vor dem Einsatz an `recht`, `steuern`, `controller`, `grafik`
 
-**`recht`:**
+**`recht`:** Vorprüfung erledigt am 07.12.2026, Änderungen im Text mit [recht: …] markiert. Einsetzbar unter
+diesen Bedingungen: Vertragsweg gewählt (Befund 3), Impressum und Datenschutz live, Preisregel eingehalten,
+`steuern` hat die USt-Formulierung festgelegt. Noch offen bei `recht`: Impressums- und Datenschutztext
+schreiben, Tippgeber-Vereinbarung, Angebots-/AGB-Klauseln für Probemonat und Ausfallregel, 1-m²-Regel LBauO
+RLP, BOKraft, Name/Marke. Die ursprüngliche Liste:
 1. Probemonat 99 €: Preisangabe, Anrechnung, Begrenzung, „Zahlung nach Fotonachweis“, Ausfallregel.
 2. Alle Preiszeilen auf Seite, Landingpages, Google-Profil, Anzeigen; „Preis pro Tag“; Positionierungssatz.
 3. Pflichtsatz Schätzungen/keine Zusage; Formulierung Bauzaun-Druckpreise (fremde Preisangaben).
@@ -840,7 +845,7 @@ Zwei Haken, die den Probemonat teurer machen als dargestellt:
 
 **Urteil Frage 2:** Probemonat **ja, aber nur als Bildschirm-Variante** (am besten eigene oder befreundete
 Bildschirme). Die Plakat-Variante mit Anrechnung bringt unter 20 € je Stunde und Ausfallrisiko: streichen oder
-nur mit halber Anrechnung (z. B. 50 €) anbieten [recht prüfen]. Offen bleibt Kais Antwort, ob es im eigenen
+nur mit halber Anrechnung (z. B. 50 €) anbieten [recht: zulässig, wenn die Anrechnung genau so im Angebot steht]. Offen bleibt Kais Antwort, ob es im eigenen
 Netz Bildschirme gibt. Davon hängt ab, ob der Probemonat überhaupt Geld bringt.
 
 ### 3. Stunden: Plan gegen Kais Zeit
