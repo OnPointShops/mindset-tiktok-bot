@@ -63,6 +63,10 @@ Claude in diesem Projekt sind sie automatisch da. Eine Sache brauchen sie von di
 **Trag ein, wenn Geld reinkommt** — `python3 hauptagent.py --umsatz 120 Affiliate`.
 Nur dann kann der Hauptagent bewerten, was sich lohnt.
 
+Neu: Design-Prüfung für Webseiten. Schreib im Chat mit Claude `/impeccable critique` und den Namen
+der Seite, zum Beispiel `/impeccable critique projekte/werbeplattform/app/index.html`. Statt
+`critique` gehen auch `polish` (letzter Schliff) oder `audit` (Technik, Lesbarkeit, Handy).
+
 ---
 
 ## Das Gedächtnis — das, was du dir gewünscht hast
