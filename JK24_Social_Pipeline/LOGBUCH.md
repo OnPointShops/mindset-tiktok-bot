@@ -53,3 +53,10 @@ Kai wollte Figuren, die aussehen wie er und Jannek, in allen Videos, dazu einen 
 - Stil an TV-Cartoons angelehnt (Kulleraugen, dünne Kontur, Hände mit 4 Fingern). **Bewusst kein Simpsons-Nachbau:** Gelbe Haut, Überbiss und Kopfformen sind geschützte Gestaltung von Disney/Fox, das gäbe eine Abmahnung.
 - Rechtsprüfung neu: „Cartoon-Figuren“ steht immer auf „Mensch prüfen“. Grund 1: Jannek muss schriftlich einwilligen (KUG § 22). Grund 2: Ein Cartoon könnte Jugendliche ansprechen, das ist eine Frage für den Anwalt.
 - Kais Bilder vom 06.12. liegen lokal in `eingabe/marketing/Vince/` (nicht im Repo). Fast alle zeigen Ware, Preise oder den Schriftzug „VAPES“. Die beiden KI-Bilder (Dampf, Models, „VAPE IT. LOVE IT.“) sind klare Tabakwerbung und dürfen nicht veröffentlicht werden.
+
+## 07.12.2026: Cartoon-Geschichte „Montage“
+`jk24/geschichten.py`, Befehl `python3 jk24_social.py montage`: Kai und Jannek tragen ein neutrales Gehäuse herein (ohne „VAPES“, ohne Ware), messen, bohren, heben es auf den Pfosten. Dazu kommen die Logo-Karte und neue Posen in `figuren.py` (tragen, bohren, heben). 16,3 s, Ergebnis „Mensch prüfen“ (Einwilligung Jannek, Anwalt).
+
+## 11.12.2026: Eigene Clips schneiden
+`jk24/clip.py`, Befehl `python3 jk24_social.py clip <video> ["Zeile 1" "Zeile 2"] [--ki]`. Aus jedem Handyvideo wird ein 9:16-Reel: weicher Hintergrund, Clip als Karte mit Neon-Schein, Zeitlupe auf ganze Takte, Slogan im Beat, Logo-Karte, eigene Musik. Rote Fremdmarken (z. B. der Nachbarautomat) werden verfolgt und unscharf gemacht.
+Erster Lauf: Kais Clip mit dem neuen VXBES-Design, Slogan „Neues Design. Neue Standorte.“, 10,3 s. **Ergebnis „nicht ok“ für öffentliche Kanäle:** Automat mit Produktmarke und Warenfenster, jemand bedient ihn, dazu „Neue Standorte“. Das ist nach Vorprüfung Online-Werbung für E-Zigaretten (TabakerzG § 19). Nutzbar zum Direktversand an einzelne Standortpartner, nach Rücksprache mit dem Anwalt. Im Clip steht ein „CapCut AI“-Wasserzeichen, deshalb ist „KI-bearbeitet“ eingeblendet.

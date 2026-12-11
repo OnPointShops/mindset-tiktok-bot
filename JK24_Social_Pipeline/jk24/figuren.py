@@ -123,6 +123,17 @@ class Figur:
             haende[-1] = (cx - 95 - 70 * auf, 470)
             haende[1] = (cx + 95 + 70 * auf, 470)
             extra["massband"] = True
+        elif pose == "tragen":  # beide Haende zur Bildmitte, auf Brusthoehe: halten eine Kante
+            haende[innen] = (cx + innen * 200, 470)
+            haende[-innen] = (cx + innen * 150, 540)
+        elif pose == "heben":   # Arme hoch zur Mitte: Last ueber Kopf stemmen
+            haende[innen] = (cx + innen * 150, 40 + 6 * math.sin(t * 7))   # ueber dem Kopf: Gesicht bleibt frei
+            haende[-innen] = (cx + innen * 25, 20 + 6 * math.sin(t * 7))
+        elif pose == "bohren":  # Bohrmaschine waagerecht zur Mitte, Zittern vom Bohren
+            zit = 3 * math.sin(t * 90)
+            haende[innen] = (cx + innen * 205, 380 + zit)
+            haende[-innen] = (cx + innen * 135, 410 + zit)
+            extra["bohrer"] = innen
         elif pose == "schulterzucken":
             hoch = 0.5 + 0.5 * math.sin(t * 3)
             for s in (-1, 1):
@@ -293,6 +304,15 @@ class Figur:
                 _glied(d, [hand, (fx, fy)], 18, _rgba(m["haut"]))
             if extra.get("daumen") == s:
                 _glied(d, [(hand[0], hand[1] - 8), (hand[0], hand[1] - 56)], 20, _rgba(m["haut"]))
+            if extra.get("bohrer") == s:  # Akkubohrer in Markenfarbe, Bohrer zeigt zur Mitte
+                hx, hy = hand
+                _poly(d, [(hx - 22, hy - 4), (hx - 6, hy - 4), (hx - 2, hy + 62), (hx - 26, hy + 62)], (40, 40, 46, 255))
+                d.rounded_rectangle((*_p(hx - 20 if s > 0 else hx - 100, hy - 46),
+                                     *_p(hx + 100 if s > 0 else hx + 20, hy - 6)), radius=12 * SS,
+                                    fill=PINK, outline=SCHWARZ, width=KONTUR * SS)
+                spitze = hx + s * 150
+                d.line([_p(hx + s * 100, hy - 26), _p(spitze, hy - 26)], fill=(190, 190, 200, 255), width=7 * SS)
+                _ellipse(d, (hand[0] - 26, hand[1] - 26, hand[0] + 26, hand[1] + 26), _rgba(m["haut"]))
             if extra.get("offen") in (s, 0):  # Cartoon-Hand: Daumen + 3 Finger
                 _glied(d, [(hand[0] - s * 22, hand[1]), (hand[0] - s * 40, hand[1] - 22)], 12, _rgba(m["haut"]))
                 for k in (-1, 0, 1):

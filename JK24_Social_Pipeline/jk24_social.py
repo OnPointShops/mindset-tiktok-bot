@@ -11,6 +11,8 @@ Befehle (alle aus dem Ordner JK24_Social_Pipeline):
   python3 jk24_social.py freigabe          offene Videos ansehen, freigeben oder verwerfen
   python3 jk24_social.py kennzahlen        Zahlen eines geposteten Videos eintragen
   python3 jk24_social.py bilder [anzahl]   realistische KI-Bilder erzeugen (gekennzeichnet, ohne Ware)
+  python3 jk24_social.py montage           Cartoon-Clip: Kai und Jannek haengen einen Automaten auf
+  python3 jk24_social.py clip <video> ["Zeile 1" "Zeile 2"] [--ki]   eigenes Handyvideo -> fertiges 9:16-Reel
   python3 jk24_social.py status            Ueberblick
 Vorlagen: standortsuche, team, alltag, community, jugendschutz (nur nach Anwaltsfreigabe)
 """
@@ -27,7 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from jk24 import basis, bilder_ki, fotos, lernen, produktion, trends  # noqa: E402
+from jk24 import basis, bilder_ki, clip, fotos, geschichten, lernen, produktion, trends  # noqa: E402
 
 
 def _melden(titel: str, text: str):
@@ -185,5 +187,7 @@ if __name__ == "__main__":
     befehl = sys.argv[1] if len(sys.argv) > 1 else "status"
     arg = sys.argv[2] if len(sys.argv) > 2 else None
     {"neu": lambda: neu(arg), "test": test, "taeglich": taeglich, "fotos": fotos_pruefen,
-     "freigabe": freigabe, "bilder": lambda: print(len(bilder_ki.erzeugen(int(arg or 4))), "KI-Bilder erzeugt"), "kennzahlen": kennzahlen, "status": status,
+     "freigabe": freigabe,
+     "clip": lambda: print(clip.schneiden(Path(arg), *[a for a in sys.argv[3:5] if not a.startswith("--")] or [],
+                                          ki_bearbeitet="--ki" in sys.argv)), "montage": lambda: print(geschichten.montage()), "bilder": lambda: print(len(bilder_ki.erzeugen(int(arg or 4))), "KI-Bilder erzeugt"), "kennzahlen": kennzahlen, "status": status,
      "trends": lambda: print(trends.scout(), "neue Trend-Ideen")}.get(befehl, lambda: print(__doc__))()
