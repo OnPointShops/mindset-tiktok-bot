@@ -157,3 +157,10 @@ python3 autopilot.py
 ```
 
 Wenn das durchläuft, bist du fertig. Ab dann macht er es allein.
+
+## Tokens sparen (dein Nutzungslimit)
+
+- **Ein Thema, eine Sitzung.** Lange Sitzungen kosten bei jeder Nachricht den ganzen Verlauf neu.
+- **Sitzung zu voll?** Dort `/compact` tippen. Oder "Schreib mir eine Übergabe in 10 Zeilen", dann neue Sitzung mit der Übergabe starten.
+- **Connectors aus, die du nicht brauchst** (z. B. Figma), bevor du eine Sitzung startest.
+- **Aufräumen lassen:** "ordnung, räum auf" archiviert alte Sitzungen und meldet zu lange.
