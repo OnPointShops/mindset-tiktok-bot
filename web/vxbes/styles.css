@@ -370,7 +370,7 @@ footer a:hover { color: var(--pink); }
 
 /* ---------- Unterseiten (Impressum, Datenschutz) ---------- */
 .page { padding: 150px 0 90px; }
-.page h1 { font-size: clamp(34px, 5vw, 54px); margin-bottom: 30px; }
+.page h1 { font-size: clamp(30px, 5vw, 54px); margin-bottom: 30px; hyphens: auto; overflow-wrap: break-word; }
 .page h2 { font-size: 22px; margin: 36px 0 10px; }
 .page p, .page li { color: #d8d8dd; }
 .todo { border-left: 3px solid var(--pink); padding: 10px 16px; background: rgba(255,45,122,.08); border-radius: 0 10px 10px 0; color: #fff; font-size: 15px; }
@@ -382,3 +382,10 @@ footer a:hover { color: var(--pink); }
   .reveal { opacity: 1; transform: none; }
   .marquee-track { animation: none; }
 }
+
+/* Honigtopf gegen Spam-Bots: für Menschen unsichtbar */
+.hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+input[type="file"] { padding: 10px; font-size: 14px; color: var(--muted); }
+input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 14px; border-radius: 999px; border: 0; background: #fff; color: #000; font: 700 13px "Montserrat"; cursor: pointer; }
+.form-msg.ok { color: #7dffb0; }
+.form-msg.bad { color: #ff7aa8; }

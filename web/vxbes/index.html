@@ -32,7 +32,7 @@
       <li><a href="#partner">Fläche anbieten</a></li>
       <li><a href="#service">Service</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a href="merch.html" class="merch-link">Merch</a></li>
+      <li><a href="shop/index.html">Streetwear</a></li>
       <li><a href="#kontakt">Kontakt</a></li>
     </ul>
     <a class="btn btn-pink nav-cta desk magnetic" href="#service" data-tab="flaeche">Fläche anbieten</a>
@@ -105,7 +105,7 @@
           </div>
           <div class="loc-body">
             <h3>Gusterath</h3>
-            <p class="addr">Triererstraße 26, 54317 Gusterath</p>
+            <p class="addr">Triererstraße 26, 54317 Gusterath · <a class="pink" href="https://www.google.com/maps/dir/?api=1&amp;destination=Triererstra%C3%9Fe+26%2C+54317+Gusterath" target="_blank" rel="noopener">Route planen ↗</a></p>
             <p>Unser erster Standort – rund um die Uhr zugänglich.</p>
             <div class="chips"><span class="chip">24/7 geöffnet</span><span class="chip">Altersprüfung</span><span class="chip">Nur Karte / kontaktlos</span></div>
           </div>
@@ -117,7 +117,7 @@
           </div>
           <div class="loc-body">
             <h3>Restaurant Café Tarforst</h3>
-            <p class="addr">Trier-Tarforst</p>
+            <p class="addr">Trier-Tarforst · <a class="pink" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+Caf%C3%A9+Tarforst+Trier" target="_blank" rel="noopener">Route planen ↗</a></p>
             <p>Im Restaurant, während der Öffnungszeiten erreichbar.</p>
             <div class="chips"><span class="chip">Täglich 11–23 Uhr</span><span class="chip">Bargeld möglich</span><span class="chip">Gängige Kartenzahlung</span></div>
           </div>
@@ -214,7 +214,7 @@
       <div class="sec-head reveal">
         <span class="eyebrow">Service</span>
         <h2>Was können wir für <span class="pink">dich</span> tun?</h2>
-        <p class="lead">Die Nachricht öffnet sich fertig ausgefüllt in deinem E-Mail-Programm. Du musst nur noch auf Senden tippen.</p>
+        <p class="lead">Kurz ausfüllen, absenden, fertig. Wir melden uns in der Regel am selben Werktag.</p>
       </div>
       <div class="card reveal" style="padding:clamp(22px,4vw,44px)">
         <div class="tabs" role="tablist">
@@ -232,8 +232,10 @@
             <label>Art<select name="Art"><option>Tankstelle</option><option>Gastronomie / Imbiss</option><option>Bar / Club</option><option>Fitnessstudio</option><option>Hotel / Büro</option><option>Parkplatz / Hauswand</option><option>Privat</option><option>Sonstiges</option><option>Ich vermittle einen Standort</option></select></label>
           </div>
           <label>Kurz beschreiben (Frequenz, Sichtbarkeit, Besonderheiten)<textarea name="Beschreibung"></textarea></label>
-          <p class="hint">Ein Foto der Fläche kannst du direkt an die E-Mail anhängen.</p>
-          <button class="btn btn-pink" type="submit">E-Mail vorbereiten</button>
+          <label>Fotos (optional, bis 3 Bilder)<input name="fotos" type="file" accept="image/*" multiple data-max="3"></label>
+          <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <button class="btn btn-pink" type="submit">Absenden</button>
+          <p class="hint form-msg" role="status"></p>
         </form>
 
         <form class="form panel" id="stoerung" data-subject="Störung melden" hidden>
@@ -243,39 +245,32 @@
           </div>
           <label>Beschreibung (Uhrzeit, was ist passiert?)<textarea name="Beschreibung" required></textarea></label>
           <label>E-Mail für Rückmeldung (optional)<input name="E-Mail" type="email" autocomplete="email"></label>
-          <p class="hint">Bei Zahlungsproblemen hilft uns ein Foto des Displays oder der Kontobuchung. Einfach an die E-Mail anhängen.</p>
-          <button class="btn btn-pink" type="submit">E-Mail vorbereiten</button>
+          <label>Fotos (optional, bis 3 Bilder)<input name="fotos" type="file" accept="image/*" multiple data-max="3"></label>
+          <p class="hint">Bei Zahlungsproblemen hilft ein Foto des Displays oder der Kontobuchung.</p>
+          <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <button class="btn btn-pink" type="submit">Absenden</button>
+          <p class="hint form-msg" role="status"></p>
         </form>
 
         <form class="form panel" id="wunsch" data-subject="Wunschstandort" hidden>
           <div class="row"><label>PLZ<input name="PLZ" required inputmode="numeric" pattern="[0-9]{5}"></label><label>Straße / Ortsteil<input name="Ort"></label></div>
           <label>Warum dort? (optional)<textarea name="Grund"></textarea></label>
-          <button class="btn btn-pink" type="submit">E-Mail vorbereiten</button>
+          <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <button class="btn btn-pink" type="submit">Absenden</button>
+          <p class="hint form-msg" role="status"></p>
         </form>
 
         <form class="form panel" id="sorte" data-subject="Sortenwunsch" hidden>
           <label>Welche Sorte fehlt dir am Automaten?<input name="Wunsch" required></label>
           <label>Standort<select name="Standort"><option>Gusterath</option><option>Restaurant Café Tarforst</option><option>Egal</option></select></label>
-          <button class="btn btn-pink" type="submit">E-Mail vorbereiten</button>
+          <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <button class="btn btn-pink" type="submit">Absenden</button>
+          <p class="hint form-msg" role="status"></p>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- ============ MERCH-TEASER ============ -->
-  <section>
-    <div class="wrap">
-      <a href="merch.html" class="card merch-teaser reveal" style="text-decoration:none">
-        <img src="img/print-vxbes-x.webp" alt="VXBES Streetwear-Motiv mit Krone und X" loading="lazy">
-        <div class="txt">
-          <span class="eyebrow">VXBES Streetwear</span>
-          <h2>Crown. X. <span class="pink">Attitude.</span></h2>
-          <p class="lead">Unsere Merch-Linie im Graffiti-Style. Hoodies, Shirts, Caps – bald hier.</p>
-          <span class="btn" style="margin-top:12px">Zur Merch-Seite →</span>
-        </div>
-      </a>
-    </div>
-  </section>
 
   <!-- ============ FAQ ============ -->
   <section id="faq" style="background:var(--bg-2)">
@@ -312,7 +307,7 @@
         <img src="img/vxbes-wordmark.svg" alt="VXBES" width="150" height="31">
         <p style="color:var(--muted);margin-top:14px;max-width:300px">24/7 Verkaufsautomaten in Trier, Kreis Trier-Saarburg und Umgebung. Verkauf nur ab 18 Jahren mit Altersprüfung am Gerät.</p>
       </div>
-      <div><h4>Kunden</h4><ul><li><a href="#standorte">Standorte</a></li><li><a href="#service" data-tab="stoerung">Störung melden</a></li><li><a href="#service" data-tab="wunsch">Wunschstandort</a></li><li><a href="merch.html">Merch</a></li></ul></div>
+      <div><h4>Kunden</h4><ul><li><a href="#standorte">Standorte</a></li><li><a href="#service" data-tab="stoerung">Störung melden</a></li><li><a href="#service" data-tab="wunsch">Wunschstandort</a></li><li><a href="shop/index.html">Streetwear</a></li></ul></div>
       <div><h4>Partner</h4><ul><li><a href="#partner">Fläche anbieten</a></li><li><a href="#service" data-tab="flaeche">Standort vermitteln</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4>Kontakt</h4><ul><li><a href="tel:+491749313530">0174 9313530</a></li><li><a href="mailto:jk24vapes@gmail.com">jk24vapes@gmail.com</a></li><li>Palmatiusstraße 5<br>54292 Trier</li></ul></div>
     </div>

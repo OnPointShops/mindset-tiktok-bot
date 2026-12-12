@@ -86,22 +86,38 @@
 
   /* ---------- Formular-Tabs; Links mit data-tab öffnen das passende Formular ---------- */
   const showTab = (id) => {
-    $$(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.panel === id));
+    $$(".tab[data-panel]").forEach((t) => t.setAttribute("aria-selected", t.dataset.panel === id));
     $$(".panel").forEach((p) => (p.hidden = p.id !== id));
   };
-  $$(".tab").forEach((t) => t.addEventListener("click", () => showTab(t.dataset.panel)));
+  $$(".tab[data-panel]").forEach((t) => t.addEventListener("click", () => showTab(t.dataset.panel)));
   $$("[data-tab]").forEach((a) => a.addEventListener("click", () => showTab(a.dataset.tab)));
 
-  /* ---------- Formulare: Phase 1 ohne Server.
-     Warum mailto: Kein Backend = keine Kosten, keine gespeicherten Personendaten.
-     Ehrlich kommuniziert ("E-Mail vorbereiten"), kein vorgetäuschtes "Gesendet".
-     Phase 2 ersetzt das durch einen echten Eingang (siehe README). ---------- */
-  $$("form.panel").forEach((f) => f.addEventListener("submit", (e) => {
+  /* ---------- Formulare: gehen an /api/anfrage (Cloudflare Function, schickt eine E-Mail mit Fotos).
+     Ist der Server noch nicht eingerichtet oder offline, öffnet sich stattdessen eine fertig
+     ausgefüllte E-Mail. Erfolg wird nur gemeldet, wenn der Server ihn bestätigt hat. ---------- */
+  const MAX_BYTES = 8 * 1024 * 1024;
+  $$("form.panel").forEach((f) => f.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!f.reportValidity()) return;
-    const lines = [...new FormData(f)].filter(([, v]) => String(v).trim()).map(([k, v]) => `${k}: ${v}`);
-    lines.push("", "Gesendet über vxbes.de · " + new Date().toLocaleString("de-DE"));
-    location.href = `mailto:${MAIL}?subject=${encodeURIComponent("VXBES · " + f.dataset.subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    const msg = $(".form-msg", f), btn = $("button[type=submit]", f);
+    const say = (t, cls) => { if (msg) { msg.textContent = t; msg.className = "hint form-msg " + (cls || ""); } };
+    const files = [...f.querySelectorAll("input[type=file]")].flatMap((i) => [...i.files]);
+    if (files.length > 3) return say("Bitte höchstens 3 Fotos auswählen.", "bad");
+    if (files.reduce((s, x) => s + x.size, 0) > MAX_BYTES) return say("Die Fotos sind zusammen größer als 8 MB. Bitte kleinere wählen.", "bad");
+    const fd = new FormData(f);
+    fd.append("art", f.dataset.subject);
+    btn.disabled = true; say("Wird gesendet …");
+    try {
+      const r = await fetch("/api/anfrage", { method: "POST", body: fd });
+      if (!r.ok) throw new Error(String(r.status));
+      f.reset(); say("Danke! Ist angekommen. Wir melden uns.", "ok");
+    } catch {
+      const lines = [...fd].filter(([k, v]) => k !== "website" && k !== "fotos" && k !== "art" && String(v).trim()).map(([k, v]) => `${k}: ${v}`);
+      if (files.length) lines.push("", "(Fotos bitte an diese E-Mail anhängen)");
+      lines.push("", "Gesendet über vxbes.de · " + new Date().toLocaleString("de-DE"));
+      location.href = `mailto:${MAIL}?subject=${encodeURIComponent("VXBES · " + f.dataset.subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+      say(`Dein E-Mail-Programm öffnet sich mit der fertigen Nachricht. Falls nicht: ${MAIL}`);
+    } finally { btn.disabled = false; }
   }));
 
   const y = $("#year"); if (y) y.textContent = new Date().getFullYear();

@@ -157,3 +157,16 @@ python3 autopilot.py
 ```
 
 Wenn das durchläuft, bist du fertig. Ab dann macht er es allein.
+
+---
+
+## Website VXBES
+
+Liegt in `web/vxbes/`. Alle Shop-Daten stehen in **einer** Datei: `web/vxbes/shop/produkte.json`
+(Preise in Cent, also 5900 = 59,00 €). Ansehen auf dem Mac:
+
+```bash
+cd web/vxbes && python3 -m http.server 8000   # dann im Browser: localhost:8000
+```
+
+Was vor dem Livegang noch fehlt, steht in `web/vxbes/README.md` unter „Vor dem Livegang“.

@@ -1,0 +1,177 @@
+{
+  "_hinweis": "Einzige Datenquelle des Shops. Preise in Cent, brutto (Endpreis fuer Kunden). Shop-Seite UND Kasse lesen diese Datei, im Browser kann niemand Preise manipulieren. status: lieferbar | vorbestellung | bald. kasse: anfrage (Vorbestellung per E-Mail/Formular, sofort nutzbar) | extern (Knopf fuehrt zu extern_url des Produkts, z. B. Spreadshop) | stripe (eigene Kasse, braucht STRIPE_SECRET_KEY bei Cloudflare). kleinunternehmer: true = Hinweis nach 19 UStG statt 'inkl. MwSt.'. Werte mit beispiel:true sind Platzhalter. laender: zum Start nur DE (Empfehlung recht). vorbestellung.lieferung_spaetestens ist Pflichtangabe (Art. 246a EGBGB).",
+  "einstellungen": {
+    "shopname": "VXBES Streetwear",
+    "waehrung": "EUR",
+    "kleinunternehmer": false,
+    "laender": [
+      "DE"
+    ],
+    "versand": {
+      "preis": 495,
+      "frei_ab": 7500,
+      "beispiel": true
+    },
+    "kontakt_email": "jk24vapes@gmail.com",
+    "kasse": "anfrage",
+    "mwst_satz": 19,
+    "vorbestellung": {
+      "versand_ab": "2027-02-22",
+      "lieferung_spaetestens": "2027-03-05",
+      "beispiel": true
+    },
+    "lieferzeit_lieferbar": "3–5 Werktage",
+    "hersteller": {
+      "name": "VXBES – Inhaber Janek Lübeck",
+      "adresse": "Palmatiusstraße 5, 54292 Trier, Deutschland",
+      "email": "jk24vapes@gmail.com",
+      "_hinweis": "Wer unter eigener Marke verkauft, gilt nach GPSR als Hersteller. Pro Produkt mit eigenem hersteller-Feld überschreibbar."
+    }
+  },
+  "produkte": [
+    {
+      "id": "crown-x-hoodie",
+      "name": "Crown X Hoodie",
+      "kategorie": "hoodies",
+      "preis": 5900,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "mockup": "hoodie",
+      "motiv": "../img/print-vxbes-x.webp",
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#111113"
+        },
+        {
+          "name": "Weiß",
+          "hex": "#ecebe8"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Heavy Hoodie mit großem Crown-X-Backprint und cleanem Brustlogo. Oversized Fit.",
+      "material": "80 % Baumwolle, 20 % Polyester",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
+    },
+    {
+      "id": "big-x-tee",
+      "name": "Big X Tee",
+      "kategorie": "shirts",
+      "preis": 2900,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "mockup": "tee",
+      "motiv": "../img/print-x-classic.webp",
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#111113"
+        },
+        {
+          "name": "Weiß",
+          "hex": "#ecebe8"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Oversized Shirt mit Drip-X auf der Front. Schweres Single Jersey.",
+      "material": "100 % Baumwolle",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
+    },
+    {
+      "id": "crown-cap",
+      "name": "Crown Cap",
+      "kategorie": "accessoires",
+      "preis": 2900,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "mockup": "cap",
+      "motiv": "../img/crown-x.webp",
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#111113"
+        }
+      ],
+      "groessen": [
+        "One Size"
+      ],
+      "text": "Snapback mit gesticktem Krone-X. Pink auf Schwarz.",
+      "material": "100 % Baumwolle",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Handwäsche bzw. feucht abwischen."
+    },
+    {
+      "id": "crown-beanie",
+      "name": "Crown Beanie",
+      "kategorie": "accessoires",
+      "preis": 2500,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "mockup": "beanie",
+      "motiv": "../img/crown-x.webp",
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#111113"
+        },
+        {
+          "name": "Pink",
+          "hex": "#ff2d7a"
+        }
+      ],
+      "groessen": [
+        "One Size"
+      ],
+      "text": "Rippstrick-Mütze mit gesticktem Krone-X auf dem Umschlag.",
+      "material": "100 % Acryl",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Handwäsche bzw. feucht abwischen."
+    },
+    {
+      "id": "x-tasse",
+      "name": "Big X Tasse",
+      "kategorie": "accessoires",
+      "preis": 1700,
+      "beispiel": true,
+      "status": "bald",
+      "mockup": "mug",
+      "motiv": "../img/print-x-classic.webp",
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#111113"
+        },
+        {
+          "name": "Weiß",
+          "hex": "#f4f4f2"
+        }
+      ],
+      "groessen": [
+        "330 ml"
+      ],
+      "text": "Keramiktasse mit Rundum-Druck. Spülmaschinenfest.",
+      "material": "Keramik",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Spülmaschinenfest, nicht mikrowellengeeignet."
+    }
+  ]
+}

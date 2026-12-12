@@ -8,7 +8,13 @@ Reines HTML, CSS und JavaScript: kein Build-Schritt, kein Framework, keine laufe
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Startseite, clean: Standorte, Fläche anbieten, Schritte, Technik, Prämie, Service-Formulare, FAQ, Kontakt |
-| `merch.html` | Streetwear im Graffiti-Stil. **Vorschau**, `noindex`, rechtlich noch nicht freigegeben |
+| `shop/` | Streetwear-Shop im Graffiti-Stil (Vorbestellung, Warenkorb, Kasse). `noindex`, rechtlich noch nicht freigegeben |
+| `shop/produkte.json` | **Die eine Datei mit allen Shop-Daten**: Produkte, Preise (in Cent), Farben, Größen, Versand, Termine, Kassen-Modus |
+| `shop/agb.html`, `widerruf.html`, `versand.html`, `danke.html` | Rechtstexte des Shops (Entwurf, pink markiert) und Danke-Seite nach Zahlung |
+| `functions/api/anfrage.js` | Schickt Formulare und Vorbestellungen per Mail (Resend), Fotos als Anhang |
+| `functions/api/checkout.js` | Startet Stripe-Zahlung; Preise kommen immer vom Server, nie aus dem Browser |
+| `_redirects`, `_headers`, `404.html`, `robots.txt`, `sitemap.xml` | Alte Lovable-Adressen umleiten, Sicherheitsheader, Suchmaschinen |
+| `tests/` | Automatische Prüfung (siehe unten) |
 | `impressum.html`, `datenschutz.html` | Rechtstexte (Entwurf, offene Punkte sind pink markiert) |
 | `styles.css`, `main.js` | Design und Effekte (alle schalten sich bei „Bewegung reduzieren“ ab) |
 | `img/`, `fonts/` | Bilder (EXIF/GPS entfernt) und selbst gehostete Schrift (kein Google-Fonts-Abruf) |
@@ -20,8 +26,8 @@ Lokal ansehen: `python3 -m http.server 8000` in diesem Ordner, dann http://local
 Neon-Rauch im Hero (Canvas), Logo zeichnet sich selbst (SVG-Strich-Animation), Scroll-Fortschrittsbalken und
 Einblenden beim Scrollen (native CSS Scroll-Timelines mit Fallback), Laufband, Lichtkegel unter dem Mauszeiger,
 3D-Neigung der Standortkarten, magnetische Buttons, hochzählende Zahlen, festgepinnte Horizontal-Strecke für die
-drei Schritte, sich drehendes X im Hintergrund. Merch: aufgesprühtes Logo, Absperrbänder, Farbtropfen am Cursor,
-Story, die Wort für Wort aufleuchtet.
+drei Schritte, sich drehendes X im Hintergrund. Shop: aufgesprühtes Logo, Absperrbänder, Farbtropfen am Cursor,
+Story, die Wort für Wort aufleuchtet, Produktbilder in Live-Farbe.
 
 ## Online gehen – günstigster Weg
 
@@ -31,16 +37,48 @@ Story, die Wort für Wort aufleuchtet.
    `vxbes.com` z. B. direkt bei Cloudflare Registrar (Selbstkostenpreis). `.com` leitet per 301 auf `.de`.
 3. **Alte Adresse:** jk24.lovable.app kann nicht per Server auf die neue Domain umleiten. Dort einen Hinweis
    „Wir sind umgezogen“ mit Link setzen und erst nach einigen Wochen abschalten.
-4. **Phase 2 – echte Formulare (0 €):** Cloudflare Pages Functions + D1-Datenbank speichern Anfragen inkl. Foto,
-   Benachrichtigung per Mail. Ersetzt das heutige „E-Mail vorbereiten“. Den Adminbereich aus Lovable
-   (Buchhaltung, Belege, Bestand) erst danach und getrennt neu bauen.
+4. **Formulare per Mail (0 €):** Resend-Konto (3.000 Mails/Monat frei), Absender-Domain bestätigen. Fehlt der
+   Schlüssel, öffnet die Seite automatisch das Mailprogramm. Nichts geht verloren.
+5. **Den Adminbereich aus Lovable** (Buchhaltung, Belege, Bestand) erst danach und getrennt neu bauen.
+
+## Shop: drei Kassen-Modi (`kasse` in `produkte.json`)
+
+| Modus | Was passiert | Wann |
+|---|---|---|
+| `anfrage` | Kunde schickt Vorbestellung per Formular, Bestätigung und Rechnung kommen von uns | Jetzt, um Nachfrage zu testen |
+| `extern` | „Im Shop kaufen“ öffnet `extern_url` je Produkt (z. B. Spreadshop: keine Fixkosten, Druck + Versand dort) | Günstigster Start |
+| `stripe` | Eigene Kasse mit Karte/PayPal/Klarna über Stripe Checkout | Wenn genug Stückzahl läuft |
+
+Umschalten heißt: ein Wort in `produkte.json` ändern. `kleinunternehmer` true/false ändert alle Steuerhinweise.
+
+### Schlüssel (nur in Cloudflare → Pages → Einstellungen → Variablen, nie ins Repo)
+
+| Name | Wofür |
+|---|---|
+| `RESEND_API_KEY` | Mails verschicken |
+| `MAIL_TO` | Wohin Anfragen gehen |
+| `MAIL_FROM` | Absender, z. B. `VXBES <shop@vxbes.de>` (optional) |
+| `STRIPE_SECRET_KEY` | Nur im Modus `stripe` |
+| `STRIPE_AGB_HAKEN` | `1` = Kunde muss bei Stripe AGB anhaken (optional) |
+
+## Prüfen
+
+```bash
+node tests/funktionen.test.mjs   # Katalog, Preise, Server-Funktionen (ohne Internet)
+node tests/e2e.mjs               # Ganze Seite im Browser: Formulare, Warenkorb, Stripe (mit Attrappen)
+```
+`e2e.mjs` braucht `wrangler` und Playwright.
 
 ## Vor dem Livegang (Pflicht)
 
-- [ ] Merch-Seite: Freigabe durch Fachanwalt (Werbeverbot E-Zigaretten § 19 TabakerzG). Bis dahin Link in der Navigation entfernen.
+- [ ] Shop: Freigabe durch Fachanwalt (Werbeverbot E-Zigaretten § 19 TabakerzG, gleiche Marke). Bis dahin `noindex` lassen.
+- [ ] Shop: echte Preise, Fotos (`foto` je Produkt), Material, Termine eintragen; alle `"beispiel": true` entfernen.
+- [ ] Shop: Steuerstatus klären und `kleinunternehmer` setzen; Verpackungsregister LUCID; Herstellerangaben (GPSR) des Druckpartners.
+- [ ] Shop: AGB und Widerruf prüfen lassen.
+- [ ] Rauch-Effekt im Hero der Startseite mit prüfen lassen („Dampf-Optik“).
 - [ ] Standortfotos zeigen noch die alte Front „VAPES / JK24“. Neue Front mit VXBES folieren und neu fotografieren.
 - [ ] Impressum: Inhaber-Schreibweise und Steuerstatus bestätigen, OS-Link bleibt entfernt (Plattform seit 20.07.2025 abgeschaltet).
-- [ ] Datenschutz: Hosting-Anbieter eintragen.
+- [ ] Datenschutz: Auftragsverarbeitungsverträge (Cloudflare, Resend, Stripe) abschließen.
 - [ ] Versicherungsumfang und Art der Altersprüfung belegen, sonst Texte weiter abschwächen.
 - [ ] Beteiligungsmodell öffentlich nennen oder bewusst bei „individuell“ bleiben.
 - [ ] Nichts aus der Lovable-Übergabedatei ins Repo: Sie ist vertraulich und dieses Repo ist öffentlich.

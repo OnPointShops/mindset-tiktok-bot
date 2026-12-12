@@ -1,0 +1,147 @@
+/* VXBES Streetwear – Graffiti-Welt nur für den Shop.
+   Baut auf ../styles.css auf (Farben, Buttons, Karten), dreht aber den Ton auf:
+   Sprühfarbe, Absperrband, schiefe Karten. Die Hauptseite bleibt davon unberührt. */
+@font-face { font-family: "Marker"; src: url("../fonts/PermanentMarker.woff2") format("woff2"); font-display: swap; }
+body.street { background: #070707; }
+.marker { font-family: "Marker", "Montserrat", sans-serif; font-weight: 400; letter-spacing: .01em; }
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-sub { color: var(--pink); font-size: 18px; transform: rotate(-4deg); }
+
+/* Warenkorb-Knopf */
+.cart-btn { position: relative; background: none; border: 1px solid var(--line); color: #fff; width: 46px; height: 46px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; margin-left: auto; }
+.cart-btn svg { width: 22px; height: 22px; }
+.cart-btn:hover { border-color: var(--pink); }
+.cart-count { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--pink); color: #000; font: 800 12px/20px "Montserrat"; text-align: center; }
+.cart-count.bump { animation: bump .5s var(--ease); }
+@keyframes bump { 40% { transform: scale(1.5) rotate(-12deg); } }
+@media (max-width: 920px) { .nav .wrap { gap: 12px; } }
+
+/* Hero: Wand + Logo, das sich "aufsprüht" */
+.wall { min-height: 92svh; display: grid; place-items: center; text-align: center; padding: 130px 0 90px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(ellipse at 50% 40%, rgba(255,45,122,.18), transparent 60%), #070707; }
+.wall::before { content: ""; position: absolute; inset: 0; z-index: -2; opacity: .22; background: url("../img/graffiti-wall.webp") center/cover; filter: blur(2px) saturate(1.2); }
+.spray-logo { width: min(820px, 92vw); margin: 0 auto; animation: spray 1.6s steps(14) .2s both; }
+@keyframes spray { from { clip-path: inset(0 100% 0 0); filter: blur(6px); } to { clip-path: inset(0 0 0 0); filter: blur(0); } }
+.claim { font-size: clamp(26px, 4vw, 48px); margin: 26px 0 10px; transform: rotate(-3deg); }
+.claim span { color: var(--pink); }
+.wall .lead { margin: 0 auto 34px; }
+.can-btn { font-family: "Marker", sans-serif; font-size: 20px; font-weight: 400; transform: rotate(-2deg); }
+.can-btn:hover { transform: rotate(0) scale(1.05); }
+
+/* Farbtropfen am Mauszeiger */
+.drop { position: fixed; z-index: 80; pointer-events: none; border-radius: 50%; background: var(--pink); mix-blend-mode: screen; animation: drip 1.2s ease-in forwards; }
+@keyframes drip { 0% { opacity: .9; } 100% { opacity: 0; transform: translateY(60px) scaleY(2.2); } }
+
+/* Absperrbänder */
+.tapes { overflow: hidden; padding: 24px 0 10px; margin-top: -24px; }
+.tape { background: var(--pink); color: #0a0a0a; transform: rotate(-2.2deg); margin: 0 -20px; padding: 14px 0; overflow: hidden; border-block: 3px solid #0a0a0a; position: relative; z-index: 3; }
+.tape.alt { background: #fafafa; transform: rotate(1.6deg); margin-top: -8px; }
+.tape .marquee-track { animation-duration: 26s; }
+.tape.alt .marquee-track { animation-direction: reverse; }
+.tape span { font-family: "Marker"; font-size: 26px; padding-right: 40px; white-space: nowrap; }
+
+/* Filter */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -20px 0 34px; }
+
+/* Produkt-Raster */
+.drops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+@media (max-width: 920px) { .drops { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .drops { grid-template-columns: minmax(0, 1fr); } }
+.item { padding: 0; background: #0e0e10; cursor: pointer; text-align: left; color: inherit; font: inherit; transition: transform .5s var(--ease), border-color .3s; }
+.item:nth-child(3n+1) { transform: rotate(-1deg); }
+.item:nth-child(3n+2) { transform: rotate(.7deg); }
+.item:hover, .item:focus-visible { transform: rotate(0) translateY(-8px) scale(1.02); border-color: var(--pink); }
+.item .pic { aspect-ratio: 1; position: relative; overflow: hidden; background: radial-gradient(circle at 50% 40%, #1d1d22, #0b0b0d 70%); }
+.item .pic svg { width: 100%; height: 100%; transition: transform 1s var(--ease); }
+.item:hover .pic svg { transform: scale(1.06) rotate(-1.5deg); }
+.sticker { position: absolute; top: 14px; right: 14px; z-index: 2; background: var(--pink); color: #0a0a0a; font-family: "Marker"; font-size: 16px; padding: 6px 14px; border-radius: 4px; transform: rotate(6deg); box-shadow: 3px 3px 0 #000; }
+.sticker.grey { background: #ddd; }
+.item .meta { padding: 20px 24px 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.item h3 { font-family: "Marker"; font-weight: 400; font-size: 25px; }
+.item .meta p { margin: 4px 0 0; font-size: 14px; }
+.item .price { font-weight: 800; font-size: 20px; white-space: nowrap; }
+.dots { display: flex; gap: 6px; margin-top: 10px; }
+.dots i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #555; }
+.price-note { margin-top: 26px; }
+
+/* Story */
+.story { font-size: clamp(30px, 5.4vw, 74px); font-weight: 900; line-height: 1.12; letter-spacing: -.02em; max-width: 1000px; margin: 0; }
+.story .w { opacity: .15; transition: opacity .4s; }
+.story .w.on { opacity: 1; }
+.story .w.hl { color: var(--pink); }
+.fabric { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+.fabric img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Querverweis zur Hauptseite */
+.crosslink { padding-top: 0; }
+.cross { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; text-decoration: none; padding: 34px; }
+.cross small { display: block; color: var(--pink); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.cross b { display: block; font-size: clamp(20px, 2.6vw, 28px); margin: 6px 0; }
+
+/* Produkt-Dialog */
+.pdialog { width: min(1040px, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--line); border-radius: 22px; background: #0e0e10; color: #fff; overflow: auto; }
+.pdialog::backdrop { background: rgba(0,0,0,.75); backdrop-filter: blur(6px); }
+.pdialog[open] { animation: pop .35s var(--ease); }
+@keyframes pop { from { opacity: 0; transform: translateY(20px) scale(.97); } }
+.pclose-wrap { position: sticky; top: 0; height: 0; z-index: 3; display: flex; justify-content: flex-end; }
+.pclose { margin: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(0,0,0,.6); color: #fff; font-size: 18px; cursor: pointer; }
+.pgrid { display: grid; grid-template-columns: 1.1fr 1fr; align-items: start; }
+.pgrid .pview { position: sticky; top: 0; }
+@media (max-width: 800px) { .pgrid { grid-template-columns: minmax(0, 1fr); } .pgrid .pview { position: static; max-height: 46vh; aspect-ratio: auto; } }
+.pview { background: radial-gradient(circle at 50% 40%, #222228, #0b0b0d 70%); aspect-ratio: 1; }
+.pview svg { width: 100%; height: 100%; }
+.pinfo { padding: 34px 32px; }
+.pinfo h3 { font-size: clamp(28px, 4vw, 38px); margin: 10px 0 6px; }
+.pprice { font-size: 28px; font-weight: 800; margin: 0; }
+.opt { margin: 22px 0 0; }
+.opt-l { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
+.swatches, .sizes { display: flex; flex-wrap: wrap; gap: 10px; }
+.swatch { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #333; cursor: pointer; }
+.swatch[aria-pressed="true"] { outline: 2px solid var(--pink); outline-offset: 3px; }
+.size { min-width: 54px; height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: none; color: #fff; font: 700 15px "Montserrat"; cursor: pointer; }
+.size[aria-pressed="true"] { background: #fff; color: #000; border-color: #fff; }
+.qty-row { display: flex; align-items: center; gap: 16px; }
+.qty-row .opt-l { margin: 0; }
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; }
+.qty button { width: 44px; height: 44px; background: none; border: 0; color: #fff; font-size: 20px; cursor: pointer; }
+.qty output { min-width: 28px; text-align: center; font-weight: 800; }
+.add { width: 100%; justify-content: center; margin-top: 26px; font-size: 16px; }
+.add.done { background: #fff; border-color: #fff; }
+.pmeta { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.pmeta summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+
+/* Warenkorb-Schublade */
+.drawer-bg { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.6); backdrop-filter: blur(4px); }
+.drawer { position: fixed; z-index: 91; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); background: #0e0e10; border-left: 1px solid var(--line);
+  display: flex; flex-direction: column; transform: translateX(100%); transition: transform .45s var(--ease); }
+.drawer.open { transform: none; }
+.drawer-h { display: flex; justify-content: space-between; align-items: center; padding: 14px 14px 6px 24px; }
+.drawer-h h3 { font-size: 28px; }
+.drawer-h .pclose { margin: 0; }
+.ship-bar { padding: 0 24px 16px; font-size: 13px; color: var(--muted); }
+.ship-bar i { display: block; height: 4px; background: var(--line); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+.ship-bar b { display: block; height: 100%; width: 0; background: var(--pink); transition: width .5s var(--ease); }
+.lines { list-style: none; margin: 0; padding: 0 24px; overflow: auto; flex: 1; }
+.line { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); align-items: center; }
+.line .thumb { width: 76px; height: 76px; border-radius: 12px; overflow: hidden; background: #18181c; }
+.line .thumb svg { width: 100%; height: 100%; }
+.line b { display: block; font-size: 15px; }
+.line small { color: var(--muted); font-size: 13px; }
+.line .qty { margin-top: 8px; }
+.line .qty button { width: 34px; height: 34px; font-size: 16px; }
+.line .lp { font-weight: 800; text-align: right; }
+.line .rm { display: block; margin-top: 8px; background: none; border: 0; color: var(--muted); font: 600 12px "Montserrat"; text-decoration: underline; cursor: pointer; padding: 4px 0; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+.drawer-f { padding: 18px 24px 24px; border-top: 1px solid var(--line); background: #0b0b0d; }
+.sum { display: flex; justify-content: space-between; font-size: 15px; margin: 4px 0; color: var(--muted); }
+.sum b { color: #fff; }
+.sum.total { font-size: 19px; color: #fff; margin-top: 10px; }
+.legal-pre { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin: 14px 0; }
+.legal-pre a { color: #fff; }
+.checkout { width: 100%; justify-content: center; font-size: 16px; }
+.checkout:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+.err { min-height: 1em; margin: 10px 0 0; }
+.err.bad { color: #ff7aa8; }
+
+/* Unterseiten des Shops (AGB, Widerruf, Versand) */
+.page .marker { color: var(--pink); }

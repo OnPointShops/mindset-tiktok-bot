@@ -1,0 +1,27 @@
+# Hinweis: Cloudflare Pages liefert /seite.html automatisch auch als /seite aus.
+# Deshalb hier nie auf .html weiterleiten, sonst entsteht eine Schleife.
+# Alte Adressen von jk24.lovable.app und alte Pfade -> neue Seite (wirkt auf Cloudflare Pages)
+/index            /                     301
+/standorte        /#standorte           301
+/automaten        /#standorte           301
+/standort-vorschlagen /#partner         301
+/partnership      /#partner             301
+/problem-melden   /#service             301
+/kontakt          /#kontakt             301
+/contact          /#kontakt             301
+/sorten           /#service             301
+/flavors          /#service             301
+/sorten-vorschlagen /#service           301
+/wunschstandorte  /#service             301
+/events           /#kontakt             301
+/crew             /shop/                301
+/shop             /shop/                301
+/merch            /shop/                301
+/merch.html       /shop/                301
+/agb              /shop/agb             301
+/legal/agb        /shop/agb             301
+/legal/impressum  /impressum            301
+/legal/datenschutz /datenschutz         301
+/businessplan     /                     301
+/flyer            /                     302
+/flyer-kunden     /                     302

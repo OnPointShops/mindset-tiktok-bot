@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /shop/
+Allow: /
+
+Sitemap: https://vxbes.de/sitemap.xml

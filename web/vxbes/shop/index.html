@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VXBES Streetwear · More than Vibes.</title>
+<meta name="description" content="VXBES Streetwear aus Trier: Hoodies, Shirts, Caps und Beanies mit Krone und X im Graffiti-Style. Limitierte Drops, jetzt vorbestellen.">
+<!-- Bis zur rechtlichen Freigabe nicht indexieren (siehe README, Abschnitt Shop). Nach Freigabe auf "index, follow" stellen. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070707">
+<meta property="og:title" content="VXBES Streetwear · More than Vibes.">
+<meta property="og:image" content="https://vxbes.de/img/og-shop.jpg">
+<link rel="icon" href="../favicon.png">
+<link rel="preload" href="../fonts/PermanentMarker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body class="street">
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="nav-logo" href="index.html" aria-label="VXBES Streetwear Start"><img src="../img/vxbes-wordmark.svg" alt="VXBES" width="168" height="35"><span class="nav-sub marker">Streetwear</span></a>
+    <ul class="nav-links" id="menu">
+      <li><a href="#drop">Drop 01</a></li>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#faq-shop">Versand &amp; Fragen</a></li>
+    </ul>
+    <button class="cart-btn" id="cartOpen" aria-label="Warenkorb öffnen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+      <span class="cart-count" id="cartCount" hidden>0</span>
+    </button>
+    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="wall">
+    <div class="wrap">
+      <img class="spray-logo" src="../img/vxbes-graffiti-logo.webp" alt="VXBES – More than Vibes." width="1200" height="600" fetchpriority="high">
+      <p class="marker claim">Crown it. <span>X</span> it. Wear it.</p>
+      <p class="lead">Streetwear aus Trier. Krone, X, Sprühfarbe. Limitierte Drops statt Massenware.</p>
+      <a class="btn btn-pink can-btn magnetic" href="#drop">Zum Drop ↓</a>
+    </div>
+  </section>
+
+  <div class="tapes" aria-hidden="true">
+    <div class="tape"><div class="marquee-track">
+      <span>MORE THAN VIBES ✕</span><span>CROWN IT ✕</span><span>TRIER STREETWEAR ✕</span><span>LIMITED DROP ✕</span><span>MORE THAN VIBES ✕</span><span>CROWN IT ✕</span><span>TRIER STREETWEAR ✕</span><span>LIMITED DROP ✕</span>
+    </div></div>
+    <div class="tape alt"><div class="marquee-track">
+      <span>VXBES ✕</span><span>JETZT VORBESTELLEN ✕</span><span>VXBES ✕</span><span>JETZT VORBESTELLEN ✕</span><span>VXBES ✕</span><span>JETZT VORBESTELLEN ✕</span><span>VXBES ✕</span><span>JETZT VORBESTELLEN ✕</span>
+    </div></div>
+  </div>
+
+  <section id="drop">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Drop 01</span>
+        <h2 class="marker" style="font-weight:400">The Crown Collection</h2>
+        <p class="lead" id="dropLead">Wird bei Vorbestellung erst für dich gedruckt. Keine Überproduktion.</p>
+      </div>
+      <div class="filters" role="tablist" aria-label="Kategorie">
+        <button class="tab" role="tab" aria-selected="true" data-cat="alle">Alle</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="hoodies">Hoodies</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="shirts">Shirts</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="accessoires">Caps &amp; Co.</button>
+      </div>
+      <div class="drops" id="grid" aria-live="polite"><p class="hint">Produkte werden geladen …</p></div>
+      <p class="hint price-note" id="priceNote"></p>
+    </div>
+  </section>
+
+  <section id="story" style="background:var(--bg-2)">
+    <div class="wrap split">
+      <p class="story" id="storyText">Wir sind keine Modemarke von der Stange. VXBES kommt von der Straße, aus Trier, mit Krone und X. More than vibes.</p>
+      <div class="fabric"><img src="../img/crown-x-fabric.webp" alt="Krone-X-Print auf schwarzem Stoff" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="faq-shop">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Versand &amp; Fragen</span>
+        <h2 class="marker" style="font-weight:400">Gut zu wissen</h2>
+      </div>
+      <div class="faq" id="shopFaq"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Produkt-Ansicht -->
+<dialog class="pdialog" id="pdialog" aria-labelledby="pdName">
+  <form method="dialog" class="pclose-wrap"><button class="pclose" aria-label="Schließen">✕</button></form>
+  <div class="pgrid">
+    <div class="pview" id="pdView"></div>
+    <div class="pinfo">
+      <span class="eyebrow" id="pdStatus"></span>
+      <h3 class="marker" id="pdName"></h3>
+      <p class="pprice" id="pdPrice"></p>
+      <p class="hint" id="pdTax"></p>
+      <p id="pdText"></p>
+      <div class="opt"><span class="opt-l">Farbe: <b id="pdColorName"></b></span><div class="swatches" id="pdColors"></div></div>
+      <div class="opt"><span class="opt-l">Größe</span><div class="sizes" id="pdSizes"></div></div>
+      <div class="opt qty-row">
+        <span class="opt-l">Menge</span>
+        <div class="qty"><button type="button" data-q="-1" aria-label="Weniger">−</button><output id="pdQty">1</output><button type="button" data-q="1" aria-label="Mehr">+</button></div>
+      </div>
+      <button class="btn btn-pink add" id="pdAdd" type="button">In den Warenkorb</button>
+      <p class="hint" id="pdShip"></p>
+      <details class="pmeta"><summary>Material &amp; Pflege</summary><p id="pdMat"></p></details>
+    </div>
+  </div>
+</dialog>
+
+<!-- Warenkorb -->
+<div class="drawer-bg" id="drawerBg" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Warenkorb" aria-hidden="true">
+  <header class="drawer-h"><h3 class="marker">Warenkorb</h3><button class="pclose" id="cartClose" aria-label="Warenkorb schließen">✕</button></header>
+  <div class="ship-bar" id="shipBar"><span id="shipTxt"></span><i><b id="shipFill"></b></i></div>
+  <ul class="lines" id="lines"></ul>
+  <footer class="drawer-f">
+    <div class="sum"><span>Zwischensumme</span><b id="sub">0,00 €</b></div>
+    <div class="sum"><span>Versand</span><b id="ship">–</b></div>
+    <div class="sum total"><span>Gesamt</span><b id="total">0,00 €</b></div>
+    <p class="hint" id="taxLine"></p>
+    <p class="legal-pre" id="legalPre">Mit Klick auf „Zur Kasse“ gelangst du zu unserem Zahlungsdienst Stripe. Dort prüfst du deine Bestellung und schließt sie mit „Zahlungspflichtig bestellen“ ab. Es gelten unsere <a href="agb.html">AGB</a>; Infos zum <a href="widerruf.html">Widerrufsrecht</a> und zum <a href="../datenschutz.html">Datenschutz</a>.</p>
+    <button class="btn btn-pink checkout" id="checkout" type="button" disabled>Zur Kasse</button>
+    <p class="hint err" id="checkoutMsg" role="status"></p>
+  </footer>
+</aside>
+
+<footer>
+  <div class="wrap legal-line" style="margin:0;border:0;padding:0">
+    <span>© <span id="year">2026</span> VXBES Streetwear · More than Vibes.</span>
+    <span><a href="../index.html">Über das Unternehmen</a> · <a href="agb.html">AGB</a> · <a href="widerruf.html">Widerruf</a> · <a href="versand.html">Versand &amp; Zahlung</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></span>
+  </div>
+</footer>
+
+<script src="../main.js" defer></script>
+<script src="shop.js" defer></script>
+</body>
+</html>

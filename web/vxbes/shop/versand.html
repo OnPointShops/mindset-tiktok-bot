@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versand & Zahlung · VXBES Streetwear</title><meta name="robots" content="index"><link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="shop.css"></head>
+<body class="street"><header class="nav scrolled" id="nav"><div class="wrap"><a class="nav-logo" href="index.html"><img src="../img/vxbes-wordmark.svg" alt="VXBES" width="168" height="35"><span class="nav-sub marker">Streetwear</span></a><a class="btn" href="index.html">← Zum Shop</a></div></header>
+<main class="page"><div class="wrap" style="max-width:820px">
+<h1>Versand &amp; Zahlung</h1>
+<div id="vz"><p class="hint">Wird geladen …</p></div>
+<script>
+fetch("produkte.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{const s=d.einstellungen,e=c=>(c/100).toLocaleString("de-DE",{style:"currency",currency:"EUR"}),t=i=>i.split("-").reverse().join(".");
+document.getElementById("vz").innerHTML=`<h2>Lieferländer</h2><p>Zurzeit liefern wir nur innerhalb Deutschlands.</p>
+<h2>Versandkosten</h2><p>${e(s.versand.preis)} pro Bestellung. Ab ${e(s.versand.frei_ab)} Bestellwert versandkostenfrei.</p>
+<h2>Lieferzeit</h2><p>Lieferbare Artikel: ${s.lieferzeit_lieferbar}.<br>Vorbestellung: Versand ab ${t(s.vorbestellung.versand_ab)}, Lieferung spätestens bis ${t(s.vorbestellung.lieferung_spaetestens)}.</p>
+<h2>Zahlung</h2><p>${s.kasse==="stripe"?"Vorkasse über Stripe: Kreditkarte, Apple Pay, Google Pay und weitere angezeigte Zahlarten.":"Nach Bestätigung deiner Vorbestellung schicken wir dir die Zahlungsinformationen per E-Mail."}</p>
+<h2>Preise</h2><p>${s.kleinunternehmer?"Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.":"Alle Preise inkl. "+(s.mwst_satz||19)+" % MwSt."}</p>`;});
+</script>
+</div></main>
+<footer><div class="wrap legal-line" style="margin:0;border:0;padding:0"><span>© 2026 VXBES Streetwear</span><span><a href="../index.html">Über das Unternehmen</a> · <a href="agb.html">AGB</a> · <a href="widerruf.html">Widerruf</a> · <a href="versand.html">Versand &amp; Zahlung</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></span></div></footer>
+<script src="../main.js" defer></script></body></html>

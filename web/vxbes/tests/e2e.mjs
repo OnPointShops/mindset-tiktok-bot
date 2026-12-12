@@ -1,0 +1,225 @@
+/* Ende-zu-Ende-Test: startet die Seite wie auf Cloudflare (wrangler pages dev), ersetzt Stripe und
+   Resend durch eine lokale Attrappe und klickt mit einem echten Browser alles durch, was ein Kunde tut.
+   Aufruf (Entwickler-Rechner, nicht für Kai):
+     WRANGLER=/pfad/zu/node_modules/.bin/wrangler node tests/e2e.mjs
+   Braucht: Node 18+, wrangler, playwright (mit Chromium). */
+import { createServer } from "node:http";
+import { spawn } from "node:child_process";
+import { cp, mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+import assert from "node:assert/strict";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+const SITE = fileURLToPath(new URL("../", import.meta.url));
+const WRANGLER = process.env.WRANGLER || "wrangler";
+const MOCK = 9911;
+
+/* ---------- Attrappe für Stripe und Resend ---------- */
+const empfangen = [];
+const mock = createServer((req, res) => {
+  let b = ""; req.on("data", (c) => (b += c)); req.on("end", () => {
+    empfangen.push({ url: req.url, body: b });
+    if (req.url.startsWith("/v1/checkout/sessions")) { res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify({ url: `http://localhost:${MOCK}/bezahlen` })); }
+    if (req.url.startsWith("/emails")) { res.writeHead(200, { "content-type": "application/json" }); return res.end('{"id":"m1"}'); }
+    res.writeHead(200, { "content-type": "text/html" }); res.end("<h1>Stripe-Attrappe</h1>");
+  });
+}).listen(MOCK);
+
+/* ---------- Zwei Kopien der Seite: Kasse "anfrage" und Kasse "stripe" ---------- */
+async function kopie(kasse) {
+  const d = await mkdtemp(join(tmpdir(), "vxbes-"));
+  await cp(SITE, d, { recursive: true, filter: (s) => !s.includes("/tests") && !s.includes("node_modules") });
+  const k = JSON.parse(await readFile(join(d, "shop/produkte.json"), "utf8"));
+  k.einstellungen.kasse = kasse;
+  await writeFile(join(d, "shop/produkte.json"), JSON.stringify(k));
+  return d;
+}
+async function starte(dir, port) {
+  const p = spawn(WRANGLER, ["pages", "dev", dir, "--port", String(port), "--ip", "127.0.0.1",
+    "--binding", "RESEND_API_KEY=re_test", "--binding", "MAIL_TO=test@example.org", "--binding", `RESEND_API_BASE=http://localhost:${MOCK}`,
+    "--binding", "STRIPE_SECRET_KEY=sk_test_x", "--binding", `STRIPE_API_BASE=http://localhost:${MOCK}`], { stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" } });
+  let log = ""; p.stdout.on("data", (c) => (log += c)); p.stderr.on("data", (c) => (log += c));
+  for (let i = 0; i < 120; i++) {
+    try { const r = await fetch(`http://127.0.0.1:${port}/`); if (r.ok) return p; } catch {}
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  p.kill(); throw new Error("wrangler startet nicht:\n" + log.slice(-2000));
+}
+
+const txt = (s) => String(s).replace(/\u00a0/g, " ").trim();
+let ok = 0, fail = 0;
+async function test(name, fn) {
+  try { await fn(); ok++; console.log("  ✓", name); }
+  catch (e) { fail++; console.log("  ✗", name, "\n     ", String(e.message).split("\n").slice(0, 4).join("\n      ")); }
+}
+
+const dirA = await kopie("anfrage"), dirB = await kopie("stripe");
+const A = await starte(dirA, 8788), B = await starte(dirB, 8789);
+const urlA = "http://127.0.0.1:8788", urlB = "http://127.0.0.1:8789";
+const browser = await chromium.launch();
+
+async function seite(base, pfad, breite = 1280) {
+  const ctx = await browser.newContext({ viewport: { width: breite, height: 900 } });
+  const page = await ctx.newPage();
+  const fehler = [];
+  page.on("pageerror", (e) => fehler.push(e.message));
+  page.on("console", (m) => { if (m.type() === "error" && !/favicon/.test(m.text())) fehler.push(m.text()); });
+  const r = await page.goto(base + pfad, { waitUntil: "networkidle" });
+  return { page, ctx, fehler, status: r.status() };
+}
+
+try {
+  console.log("Seiten laden (Handy 390 px und Desktop 1280 px)");
+  const seiten = ["/", "/shop/", "/impressum.html", "/datenschutz.html", "/shop/agb.html", "/shop/widerruf.html", "/shop/versand.html", "/shop/danke.html"];
+  for (const s of seiten) for (const w of [390, 1280]) {
+    await test(`${s} @${w}: lädt, keine Fehler, kein seitliches Überlaufen`, async () => {
+      const { page, ctx, fehler, status } = await seite(urlA, s, w);
+      assert.equal(status, 200);
+      await page.waitForTimeout(400);
+      const ueber = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      assert.ok(ueber <= 0, `${ueber}px zu breit`);
+      assert.deepEqual(fehler, []);
+      await ctx.close();
+    });
+  }
+  await test("unbekannte Adresse: 404-Seite", async () => {
+    const r = await fetch(urlA + "/gibt-es-nicht", { redirect: "manual" });
+    assert.equal(r.status, 404); assert.match(await r.text(), /Seite nicht gefunden/);
+  });
+
+  console.log("Alte Lovable-Adressen");
+  for (const [alt, neu] of [["/standorte", "/#standorte"], ["/standort-vorschlagen", "/#partner"], ["/problem-melden", "/#service"], ["/merch.html", "/shop/"], ["/legal/impressum", "/impressum"], ["/businessplan", "/"]]) {
+    await test(`${alt} → ${neu}`, async () => {
+      const r = await fetch(urlA + alt, { redirect: "manual" });
+      assert.equal(r.status, 301); assert.ok((r.headers.get("location") || "").endsWith(neu), r.headers.get("location"));
+    });
+  }
+
+  console.log("Alle internen Links erreichbar");
+  await test("kein toter interner Link", async () => {
+    const gesehen = new Set(), tot = [];
+    for (const s of seiten) {
+      const { page, ctx } = await seite(urlA, s);
+      const links = await page.evaluate(() => [...document.querySelectorAll("a[href], img[src], link[href], script[src]")].map((e) => e.href || e.src).filter((u) => u.startsWith(location.origin)));
+      for (const l of links) { const u = l.split("#")[0]; if (gesehen.has(u)) continue; gesehen.add(u); const r = await fetch(u).catch((e) => ({ status: "Fehler " + e.message })); if (typeof r.status !== "number" || r.status >= 400) tot.push(`${u} (${r.status}) auf ${s}`); }
+      await ctx.close();
+    }
+    assert.deepEqual(tot, []);
+  });
+
+  console.log("Hauptseite: Formulare");
+  await test("Fläche anbieten mit Foto kommt als Mail mit Anhang an", async () => {
+    empfangen.length = 0;
+    const { page, ctx, fehler } = await seite(urlA, "/#service");
+    await page.fill("#flaeche [name=Name]", "Max Muster");
+    await page.fill("#flaeche [name=Adresse]", "Hauptstraße 1, 54290 Trier");
+    await page.fill("#flaeche [name='E-Mail']", "max@example.org");
+    await page.setInputFiles("#flaeche [name=fotos]", { name: "flaeche.jpg", mimeType: "image/jpeg", buffer: Buffer.alloc(3000, 1) });
+    await page.click("#flaeche button[type=submit]");
+    await page.waitForSelector("#flaeche .form-msg.ok", { timeout: 8000 });
+    const mail = JSON.parse(empfangen.find((e) => e.url === "/emails").body);
+    assert.equal(mail.subject, "VXBES · Fläche anbieten");
+    assert.equal(mail.attachments.length, 1);
+    assert.deepEqual(fehler, []);
+    await ctx.close();
+  });
+  await test("Störung melden über Tab-Link öffnet das richtige Formular und sendet", async () => {
+    empfangen.length = 0;
+    const { page, ctx } = await seite(urlA, "/");
+    await page.click("a[data-tab=stoerung] >> nth=0");
+    await page.waitForTimeout(600);
+    assert.equal(await page.isVisible("#stoerung"), true);
+    await page.fill("#stoerung [name=Beschreibung]", "Automat gibt kein Produkt aus, 21:10 Uhr");
+    await page.click("#stoerung button[type=submit]");
+    await page.waitForSelector("#stoerung .form-msg.ok", { timeout: 8000 });
+    assert.match(JSON.parse(empfangen.at(-1).body).text, /kein Produkt/);
+    await ctx.close();
+  });
+
+  console.log("Shop mit Kasse 'anfrage' (Start ohne Zahlungsdienst)");
+  await test("Produkt wählen → Warenkorb → Bestellübersicht → Vorbestellung kommt an", async () => {
+    empfangen.length = 0;
+    const { page, ctx, fehler } = await seite(urlA, "/shop/", 390);
+    await page.click(".item[data-id=crown-x-hoodie]");
+    assert.equal(await page.textContent("#pdAdd"), "Bitte Größe wählen");
+    await page.click("#pdSizes .size >> text=L");
+    await page.click("#pdColors .swatch >> nth=1");
+    assert.equal(await page.textContent("#pdColorName"), "Weiß");
+    await page.click("#pdAdd");
+    await page.waitForSelector(".drawer.open", { timeout: 4000 });
+    assert.equal(await page.textContent("#cartCount"), "1");
+    assert.equal(txt(await page.textContent("#total")), "63,95 €");
+    await page.click("#checkout");
+    assert.equal(await page.textContent("#checkout"), "Vorbestellung anfragen");
+    assert.match(await page.textContent("#lines"), /spätestens bis 05\.03\.2027/);
+    await page.fill("#orderForm [name=Name]", "Lea Test");
+    await page.fill("#orderForm [name='E-Mail']", "lea@example.org");
+    await page.fill("#orderForm [name=Adresse]", "Musterweg 2, 54290 Trier");
+    await page.click("#checkout");
+    await page.waitForSelector("text=Deine Vorbestellung ist bei uns", { timeout: 8000 });
+    const mail = JSON.parse(empfangen.find((e) => e.url === "/emails").body);
+    assert.match(mail.text, /Crown X Hoodie \(Weiß, L\) = 59,00/);
+    assert.match(mail.text, /Gesamt: 63,95/);
+    assert.deepEqual(fehler, []);
+    await ctx.close();
+  });
+  await test("Warenkorb bleibt nach Neuladen erhalten, Menge änderbar, ab 75 € versandfrei", async () => {
+    const { page, ctx } = await seite(urlA, "/shop/");
+    await page.click(".item[data-id=big-x-tee]"); await page.click("#pdSizes .size >> text=M"); await page.click("#pdAdd");
+    await page.waitForSelector(".drawer.open");
+    await page.reload({ waitUntil: "networkidle" });
+    assert.equal(await page.textContent("#cartCount"), "1");
+    await page.click("#cartOpen");
+    for (let i = 0; i < 2; i++) await page.click(".line [data-d='1']");
+    assert.equal(txt(await page.textContent("#sub")), "87,00 €");
+    assert.equal(await page.textContent("#ship"), "kostenlos");
+    await ctx.close();
+  });
+  await test("'Bald'-Produkt ist nicht bestellbar", async () => {
+    const { page, ctx } = await seite(urlA, "/shop/");
+    await page.click(".item[data-id=x-tasse]");
+    assert.equal(await page.isDisabled("#pdAdd"), true);
+    await ctx.close();
+  });
+  await test("Filter Hoodies zeigt nur Hoodies", async () => {
+    const { page, ctx } = await seite(urlA, "/shop/");
+    await page.click(".filters .tab[data-cat=hoodies]");
+    assert.equal(await page.locator(".item").count(), 1);
+    await ctx.close();
+  });
+
+  console.log("Shop mit Kasse 'stripe'");
+  await test("'Zahlungspflichtig bestellen' führt zu Stripe, Preise vom Server", async () => {
+    empfangen.length = 0;
+    const { page, ctx } = await seite(urlB, "/shop/");
+    await page.click(".item[data-id=crown-cap]");
+    await page.click("#pdAdd");
+    await page.waitForSelector(".drawer.open");
+    await page.click("#checkout");
+    assert.equal(await page.textContent("#checkout"), "Zahlungspflichtig bestellen");
+    await Promise.all([page.waitForURL(`http://localhost:${MOCK}/bezahlen`, { timeout: 8000 }), page.click("#checkout")]);
+    const body = new URLSearchParams(empfangen.find((e) => e.url.startsWith("/v1/checkout")).body);
+    assert.equal(body.get("line_items[0][price_data][unit_amount]"), "2900");
+    await ctx.close();
+  });
+
+  console.log("Widerrufsbutton");
+  await test("Widerruf wird verschickt und bestätigt", async () => {
+    empfangen.length = 0;
+    const { page, ctx } = await seite(urlA, "/shop/widerruf.html");
+    await page.fill("#wf [name=Name]", "Lea Test"); await page.fill("#wf [name='E-Mail']", "lea@example.org"); await page.fill("#wf [name=Bestellung]", "Bestellung vom 01.03.2027");
+    await page.click("#wf button[type=submit]");
+    await page.waitForSelector("#wf .form-msg.ok", { timeout: 8000 });
+    assert.equal(JSON.parse(empfangen.at(-1).body).subject, "VXBES · Widerruf");
+    await ctx.close();
+  });
+} finally {
+  await browser.close(); A.kill(); B.kill(); mock.close();
+  await rm(dirA, { recursive: true, force: true }); await rm(dirB, { recursive: true, force: true });
+}
+console.log(`\n${ok} bestanden, ${fail} fehlgeschlagen`);
+process.exit(fail ? 1 : 0);
