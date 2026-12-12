@@ -149,18 +149,27 @@ const ED = {
 };
 
 // ---------- Ton ----------
-let AC = null, musicOn = true, musicTimer = null, step = 0, nextT = 0;
-function audio(){ if (AC) return; try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ AC = null; } }
+let AC = null, OUT = null, NOISE = null, musicOn = true, musicTimer = null, step = 0, nextT = 0;
+// Alles läuft über einen Kompressor: Musik und Effekte bleiben laut genug, ohne zu übersteuern
+function audio(){
+  if (AC) return;
+  try {
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    const comp = AC.createDynamicsCompressor(), g = AC.createGain(); comp.threshold.value = -18; comp.ratio.value = 4; g.gain.value = .9;
+    comp.connect(g).connect(AC.destination); OUT = comp;
+    NOISE = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); const a = NOISE.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = Math.random()*2-1;
+  } catch(e){ AC = null; }
+}
 function tone(f, d, type='square', v=.08, slide=0, at=0){
   if (!AC) return; const t = AC.currentTime + at, o = AC.createOscillator(), g = AC.createGain();
   o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f+slide), t+d);
-  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t+d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t+d+.02);
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t+d); o.connect(g).connect(OUT); o.start(t); o.stop(t+d+.02);
 }
 function noise(d, v=.05, at=0){
   if (!AC) return; const t = AC.currentTime + at, b = AC.createBuffer(1, AC.sampleRate*d|0, AC.sampleRate), a = b.getChannelData(0);
   for (let i = 0; i < a.length; i++) a[i] = Math.random()*2-1;
   const s = AC.createBufferSource(), g = AC.createGain(), f = AC.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 6000;
-  s.buffer = b; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t+d); s.connect(f).connect(g).connect(AC.destination); s.start(t);
+  s.buffer = b; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t+d); s.connect(f).connect(g).connect(OUT); s.start(t);
 }
 const SFX = {
   coin(){ tone(988,.06,'square',.05); tone(1319,.12,'square',.05,0,.06); },
@@ -175,19 +184,57 @@ const SFX = {
   frag(){ [523,659,784,1047,1319].forEach((f,i)=>tone(f,.2,'square',.05,0,i*.08)); },
   bass(){ tone(60,.5,'sine',.25,-20); noise(.2,.06); },
 };
-// Kleiner Funk-Groove, 16tel-Raster, wird vorausgeplant damit nichts ruckelt
-const BASS = [40,0,0,40,0,43,0,45, 40,0,47,0,45,43,0,38];
+// ---------- Eigener Funk-Track ----------
+// Komplett selbst komponiert: 104 BPM, geswingte 16tel, Schlagzeug, Slap-Bass mit Filter,
+// Clavinet-Stabs, Bläser und eine Hookline. Wird 0,2 s vorausgeplant, damit nichts ruckelt.
+const mid = m => 440*Math.pow(2, (m-69)/12);
+function env(node, at, v, a, d){ const t = AC.currentTime + at; node.gain.setValueAtTime(.0001, t); node.gain.linearRampToValueAtTime(v, t+a); node.gain.exponentialRampToValueAtTime(.0001, t+a+d); }
+function voice(type, f, at, v, a, d, filt, q=1, det=0){
+  const t = AC.currentTime + at, o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f; o.detune.value = det;
+  let n = o; if (filt){ const bq = AC.createBiquadFilter(); bq.type = filt[0]; bq.Q.value = q; bq.frequency.setValueAtTime(filt[1], t); if (filt[2]) bq.frequency.exponentialRampToValueAtTime(filt[2], t+a+d); n = o.connect(bq); }
+  n.connect(g).connect(OUT); env(g, at, v, a, d); o.start(t); o.stop(t+a+d+.05);
+}
+function nz(at, d, v, type, f, q=1){ const t = AC.currentTime + at, s = AC.createBufferSource(), g = AC.createGain(), bq = AC.createBiquadFilter(); s.buffer = NOISE; bq.type = type; bq.frequency.value = f; bq.Q.value = q; s.connect(bq).connect(g).connect(OUT); env(g, at, v, .002, d); s.start(t, Math.random()*.5); s.stop(t+d+.05); }
+const DR = {
+  kick(at, v=1){ const t = AC.currentTime+at, o = AC.createOscillator(), g = AC.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t+.14); o.connect(g).connect(OUT); env(g, at, .55*v, .002, .22); o.start(t); o.stop(t+.3); },
+  snare(at, v=1){ nz(at, .16, .22*v, 'bandpass', 1900, .8); voice('triangle', 185, at, .12*v, .002, .07); },
+  hat(at, open, v=1){ nz(at, open ? .2 : .035, (open ? .07 : .05)*v, 'highpass', 7500); },
+};
+// Akkordfolge über 8 Takte: Stufe, Art (m7, 9 = Dominant-Nonakkord, s9 = 7#9)
+const PROG = [[0,'m7'],[0,'m7'],[5,'9'],[5,'9'],[0,'m7'],[0,'m7'],[7,'s9'],[5,'9']];
+const CH = {m7:[0,3,7,10], '9':[0,4,10,14], s9:[0,4,10,15]};
+// Bass: Halbton-Abstand zum Akkordgrundton, 'x' = gedämpfte Note, 0 = Pause
+const BL = [[0,0,'x',12, 0,0,10,0, 0,'x',7,0, 10,0,12,0],[0,0,'x',0, 12,0,10,7, 0,'x',0,3, 5,0,7,10]];
+const CLAV = [0,0,1,0, 0,1,0,1, 0,0,1,0, 1,0,0,1];
+const HOOK = [[19,0,0,22, 0,24,0,0, 22,0,19,0, 17,0,19,0],[0,0,22,0, 24,0,27,0, 26,24,22,0, 19,0,0,0]];
+const KEYS = [0,2,-2,3,5,-3,7,-5];
 function music(){
   if (!AC || !musicOn) return;
   const spb = 60/104/4;
   if (nextT < AC.currentTime) nextT = AC.currentTime + .05;
   while (nextT < AC.currentTime + .2){
-    const s = step % 16, at = nextT - AC.currentTime, n = BASS[s];
-    if (n) tone(440*Math.pow(2,(n-69)/12)*2, spb*1.6, 'sawtooth', .035, 0, at);
-    if (s % 4 === 0) tone(110, .15, 'sine', .14, -70, at);
-    if (s % 8 === 4) noise(.09, .05, at);
-    if (s % 2 === 1) noise(.03, .018, at);
-    if (step % 64 === 0) [64,67,71].forEach(m => tone(440*Math.pow(2,(m-69)/12), spb*7, 'triangle', .015, 0, at));
+    const s = step % 16, bar = Math.floor(step/16), sec = Math.floor(bar/8) % 4, [deg, kind] = PROG[bar % 8];
+    const swing = s % 2 ? spb*.17 : 0, at = nextT - AC.currentTime + swing;
+    const root = 40 + KEYS[((G && G.lv) || 1) - 1] + deg;
+    const full = sec !== 0 || bar % 8 >= 2;
+    // Schlagzeug
+    if (s === 0 || s === 10 || (s === 7 && bar % 2)) DR.kick(at);
+    if (full && (s === 4 || s === 12)) DR.snare(at);
+    if (full && (s === 7 || s === 15 || s === 9)) DR.snare(at, .22);
+    if (s === 14) DR.hat(at, true); else DR.hat(at, false, s % 4 === 2 ? 1 : .55);
+    if (bar % 8 === 7 && s >= 12) DR.snare(at, .5 + (s-12)*.15);
+    // Slap-Bass
+    const b = BL[bar % 2][s];
+    if (b === 'x') nz(at, .04, .08, 'bandpass', 900, 3);
+    else if (b !== 0 || s === 0){ const f = mid(root + b - 12); voice('sawtooth', f, at, .16, .004, spb*1.4, ['lowpass', 2400, 260], 7); voice('square', f*2, at, .03, .001, .03); }
+    // Clavinet
+    if (full && CLAV[s]) CH[kind].forEach(n => voice('square', mid(root + 24 + n), at, .022, .003, .11, ['bandpass', 1500], 3));
+    // Bläser-Stabs am Taktanfang im B-Teil
+    if (sec >= 2 && (s === 0 || s === 3) && bar % 2 === 0) CH[kind].slice(0,3).forEach(n => { voice('sawtooth', mid(root + 24 + n), at, .028, .02, .22, ['lowpass', 2200], 1, -8); voice('sawtooth', mid(root + 24 + n), at, .028, .02, .22, ['lowpass', 2200], 1, 8); });
+    // Hookline (Pfeif-Lead) im C-Teil
+    if (sec === 3){ const h = HOOK[bar % 2][s]; if (h) voice('triangle', mid(40 + KEYS[((G && G.lv) || 1) - 1] + h + 12), at, .05, .01, spb*1.8); }
+    // Teppich
+    if (s === 0 && sec !== 0) CH[kind].forEach(n => voice('triangle', mid(root + 12 + n), at, .012, .3, spb*14));
     nextT += spb; step++;
   }
 }
@@ -429,6 +476,7 @@ function update(dt){
     p.vx += (ax*sp - p.vx)*k; p.vy += (ay*sp - p.vy)*k;
     p.x = clamp(p.x + p.vx*dt, TS, (L.W-1)*TS); p.y = clamp(p.y + p.vy*dt, TS, (L.H-1)*TS);
     p.walk += Math.hypot(p.vx, p.vy)*dt*.08;
+    p.still = Math.hypot(p.vx, p.vy) < 8 ? (p.still || 0) + dt : 0;
     if (!fly && !walkable(p.x, p.y)){
       p.fall = .9; SFX.fall(); say(G.lv > 1 ? `${p.name} fällt über die Kante!` : `${p.name} rutscht ab!`);
       continue;
@@ -533,7 +581,14 @@ function drawBg(){
     cx.fillStyle = s.s > .9 ? '#ffcf3f' : '#dff6ff'; cx.fillRect(X, Y, s.d > .5 ? 2 : 1.4, s.d > .5 ? 2 : 1.4);
   }
   cx.globalAlpha = 1;
+  // Wolkenbänder unter den Inseln: geben Tiefe und zeigen, dass alles schwebt
+  for (const c of CLOUDS){
+    const X = ((c.x*3000 - cam.x*c.d + T*c.v) % (VW+500) + VW+500) % (VW+500) - 250, Y = ((c.y*2400 - cam.y*c.d) % (VH+300) + VH+300) % (VH+300) - 150;
+    cx.fillStyle = `rgba(160,210,235,${c.a})`;
+    for (let i = 0; i < 5; i++){ cx.beginPath(); cx.ellipse(X + i*c.w*.22, Y + Math.sin(i*1.7)*c.w*.05, c.w*.2, c.w*.09, 0, 0, 7); cx.fill(); }
+  }
 }
+const CLOUDS = Array.from({length:9}, (_, i) => ({x:hash(i,11), y:hash(i,12), d:.35 + hash(i,13)*.3, v:6 + hash(i,14)*10, w:140 + hash(i,15)*180, a:.05 + hash(i,16)*.06}));
 
 function drawTiles(x0, y0, x1, y1){
   const W = L.W, t = L.t, at = (x,y) => x < 0 || y < 0 || x >= W || y >= L.H ? 0 : t[y*W+x];
@@ -611,11 +666,14 @@ function drawKiosk(k){
   cx.fillStyle = '#071621'; cx.font = '400 14px Bungee'; cx.textAlign = 'center'; cx.fillText('?', k.x, k.y-45);
 }
 function drawTree(d){
-  const s = d.s; shadow(d.x, d.y+6, 16*s, .25);
+  // Steht jemand dahinter, wird der Baum durchsichtig: man verliert die Figur nie aus den Augen
+  const hide = !G.title && G.players.some(p => Math.abs(p.x-d.x) < 28 && p.y < d.y && d.y-p.y < 70);
+  const s = d.s; shadow(d.x, d.y+6, 16*s, .25); if (hide) cx.globalAlpha = .4;
   cx.fillStyle = '#7a4a2a'; cx.fillRect(d.x-4*s, d.y-14*s, 8*s, 20*s);
   cx.fillStyle = '#2f8a3a'; cx.beginPath(); cx.arc(d.x, d.y-28*s, 18*s, 0, 7); cx.fill();
   cx.fillStyle = '#3fa64a'; cx.beginPath(); cx.arc(d.x-5*s, d.y-33*s, 12*s, 0, 7); cx.fill();
   cx.fillStyle = '#ff7a59'; cx.beginPath(); cx.arc(d.x+8*s, d.y-26*s, 3*s, 0, 7); cx.arc(d.x-9*s, d.y-22*s, 3*s, 0, 7); cx.fill();
+  cx.globalAlpha = 1;
 }
 const FLC = ['#ff6b8b','#ffe14a','#ffffff','#8fb8ff'];
 function drawGround(d){
@@ -640,36 +698,70 @@ function drawPlayer(p){
   if (p.liftT > 0){ cx.strokeStyle = '#2fd6c3'; cx.lineWidth = 3; cx.beginPath(); cx.arc(p.x, p.y-10, 22, -1.57, -1.57 + p.liftT/.5*6.28); cx.stroke(); }
   if (G.np === 2){ cx.fillStyle = '#fff'; cx.font = '700 11px Rubik'; cx.textAlign = 'center'; cx.fillText(p.name, p.x, top-6); }
 }
+// Cartoon-Stil: dicke dunkle Kontur um jede Form, weiches Glanzlicht, Squash & Stretch beim Laufen
+const OL = '#14100c';
+function shape(draw, fill, lw=2.6){ cx.beginPath(); draw(); cx.fillStyle = fill; cx.fill(); cx.strokeStyle = OL; cx.lineWidth = lw; cx.stroke(); }
+const ell = (x, y, rx, ry, r=0) => () => cx.ellipse(x, y, rx, ry, r, 0, 7);
+const rr = (x, y, w, h, r) => () => cx.roundRect(x, y, w, h, r);
+function shine(x, y, rx, ry){ cx.fillStyle = 'rgba(255,255,255,.45)'; cx.beginPath(); cx.ellipse(x, y, rx, ry, -.5, 0, 7); cx.fill(); }
+function eye(x, y, r, px, py, blink){
+  if (blink){ cx.strokeStyle = OL; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x-r, y); cx.quadraticCurveTo(x, y+r*.6, x+r, y); cx.stroke(); return; }
+  shape(ell(x, y, r, r*1.15), '#fff', 2); cx.fillStyle = '#14100c'; cx.beginPath(); cx.arc(x+px*r*.4, y+py*r*.35, r*.5, 0, 7); cx.fill();
+  cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(x+px*r*.4-r*.18, y+py*r*.35-r*.2, r*.17, 0, 7); cx.fill();
+}
+function shoe(x, y, col, lift){ shape(rr(x-6, y-4-lift, 12, 7, 3), '#fff', 2); cx.fillStyle = col; cx.fillRect(x-4, y-2-lift, 8, 2); }
+function jet(x, y){ shape(rr(x-9, y, 18, 15, 4), '#6b7682'); cx.fillStyle = Math.floor(T*24)%2 ? '#ffcf3f' : '#ff5a3c'; cx.beginPath(); cx.moveTo(x-6, y+15); cx.lineTo(x-1, y+15); cx.lineTo(x-3.5, y+26+Math.random()*5); cx.fill(); cx.beginPath(); cx.moveTo(x+1, y+15); cx.lineTo(x+6, y+15); cx.lineTo(x+3.5, y+26+Math.random()*5); cx.fill(); }
 function drawBody(p, x, y){
-  const bob = Math.abs(Math.sin(p.walk))*3, fdx = p.dx || 0, fdy = p.dy || 1, fly = p.fx.flug > 0;
-  const leg = Math.sin(p.walk)*4;
+  const fdx = p.dx || 0, fdy = p.dy || 1, fly = p.fx.flug > 0, mv = Math.min(1, Math.hypot(p.vx, p.vy)/120);
+  const dance = (p.still || 0) > 1.6 && !fly && p.fx.frei <= 0;
+  const beat = T*104/60*Math.PI;
+  const bob = dance ? Math.abs(Math.sin(beat))*5 : Math.abs(Math.sin(p.walk))*3*mv;
+  const sway = dance ? Math.sin(beat/2)*.18 : fdx*mv*.08;
+  const sq = 1 + (dance ? Math.sin(beat*2)*.05 : Math.sin(p.walk*2)*.04*mv);
+  const blink = (T + p.id*1.7) % 3.8 < .12;
+  const leg = dance ? Math.sin(beat)*3 : Math.sin(p.walk)*4*mv;
+  const front = fdy > -.5;
+  if (dance && Math.random() < .03) G.parts.push({x:x+(Math.random()-.5)*20, y:y-46, vx:(Math.random()-.5)*20, vy:-40, t:1.2, col:p.id ? '#2fd6c3' : '#ffcf3f', note:1});
   if (p.id === 0){
-    // Nobi: rund, orange, eine Antenne mit Leuchtkugel
-    cx.fillStyle = '#3a1f12'; cx.fillRect(x-9, y+4, 6, 7+leg*.5); cx.fillRect(x+3, y+4, 6, 7-leg*.5);
-    if (fly){ cx.fillStyle = '#5b6672'; cx.fillRect(x-10, y-22, 20, 14); cx.fillStyle = Math.floor(T*20)%2 ? '#ffcf3f' : '#ff5a3c'; cx.beginPath(); cx.moveTo(x-6, y-8); cx.lineTo(x-2, y-8); cx.lineTo(x-4, y+4); cx.fill(); cx.beginPath(); cx.moveTo(x+2, y-8); cx.lineTo(x+6, y-8); cx.lineTo(x+4, y+4); cx.fill(); }
-    cx.fillStyle = '#ff8a2a'; cx.beginPath(); cx.ellipse(x, y-12-bob, 15, 14, 0, 0, 7); cx.fill();
-    cx.fillStyle = '#ffb76b'; cx.beginPath(); cx.ellipse(x, y-6-bob, 9, 6, 0, 0, 7); cx.fill();
-    cx.strokeStyle = '#3a1f12'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x+2, y-25-bob); cx.quadraticCurveTo(x+8, y-34-bob, x+4, y-38-bob); cx.stroke();
-    cx.fillStyle = '#ffcf3f'; cx.beginPath(); cx.arc(x+4, y-39-bob, 4, 0, 7); cx.fill();
-    if (fdy > -.5){
-      for (const s of [-1,1]){ cx.fillStyle = '#fff'; cx.beginPath(); cx.ellipse(x+s*6+fdx*3, y-16-bob, 5, 6, 0, 0, 7); cx.fill(); cx.fillStyle = '#111'; cx.beginPath(); cx.arc(x+s*6+fdx*5, y-15-bob+fdy*1.5, 2.4, 0, 7); cx.fill(); }
-      if (p.fx.turbo > 0){ cx.fillStyle = '#111'; cx.fillRect(x-12+fdx*3, y-19-bob, 24, 5); }
-      cx.strokeStyle = '#3a1f12'; cx.lineWidth = 1.6; cx.beginPath(); cx.arc(x+fdx*3, y-9-bob, 3.5, .2, 2.9); cx.stroke();
+    // Nobi: runder Funk-Kopf, orange, Kopfhörer, weiße Sneaker
+    shoe(x-6, y+8, '#e8453c', Math.max(0, leg)); shoe(x+6, y+8, '#e8453c', Math.max(0, -leg));
+    if (fly && !front) jet(x, y-24);
+    cx.save(); cx.translate(x, y-12-bob); cx.rotate(sway); cx.scale(1/sq, sq);
+    shape(ell(0, 0, 16, 15), '#ff8a2a', 3); shine(-6, -7, 5, 3);
+    cx.fillStyle = '#ffc184'; cx.beginPath(); cx.ellipse(0, 7, 9, 5, 0, 0, 7); cx.fill();
+    // Kopfhörer
+    cx.strokeStyle = OL; cx.lineWidth = 5; cx.beginPath(); cx.arc(0, -2, 17, Math.PI*1.08, Math.PI*1.92); cx.stroke();
+    cx.strokeStyle = '#2b2f3a'; cx.lineWidth = 3; cx.stroke();
+    shape(rr(-20, -6, 7, 12, 3), '#2fd6c3', 2); shape(rr(13, -6, 7, 12, 3), '#2fd6c3', 2);
+    if (front){
+      eye(-6+fdx*3, -4, 5, fdx, fdy, blink); eye(6+fdx*3, -4, 5, fdx, fdy, blink);
+      cx.strokeStyle = OL; cx.lineWidth = 2; cx.beginPath(); if (dance) cx.arc(fdx*3, 4, 4, .1, 3); else cx.arc(fdx*3, 3, 3.5, .3, 2.8); cx.stroke();
+      if (dance){ cx.fillStyle = '#e8453c'; cx.beginPath(); cx.arc(fdx*3, 6, 2, 0, 3.14); cx.fill(); }
+      if (p.fx.turbo > 0) shape(rr(-13+fdx*3, -9, 26, 6, 3), '#14100c', 1);
     }
+    cx.restore();
+    if (fly && front) jet(x, y-30);
   } else {
-    // Pip: hoch, türkis, drei Augen, Mütze
-    cx.fillStyle = '#123'; cx.fillRect(x-8, y+4, 5, 7+leg*.5); cx.fillRect(x+3, y+4, 5, 7-leg*.5);
-    if (fly){ cx.fillStyle = '#5b6672'; cx.fillRect(x-9, y-26, 18, 14); cx.fillStyle = Math.floor(T*20)%2 ? '#ffcf3f' : '#ff5a3c'; cx.beginPath(); cx.moveTo(x-5, y-12); cx.lineTo(x+5, y-12); cx.lineTo(x, y+2); cx.fill(); }
-    cx.fillStyle = '#21b8a6'; cx.beginPath(); cx.ellipse(x, y-16-bob, 11, 20, 0, 0, 7); cx.fill();
-    cx.fillStyle = '#e8453c'; cx.beginPath(); cx.ellipse(x, y-34-bob, 11, 5, 0, Math.PI, 0); cx.fill(); cx.fillRect(x-2+fdx*6, y-36-bob, 12*Math.sign(fdx||1), 3);
-    if (fdy > -.5){
-      for (const s of [-1,0,1]){ const ey = y-24-bob + (s ? 0 : -6); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(x+s*6+fdx*3, ey, 3.6, 0, 7); cx.fill(); cx.fillStyle = '#111'; cx.beginPath(); cx.arc(x+s*6+fdx*4.5, ey+fdy, 1.8, 0, 7); cx.fill(); }
-      if (p.fx.turbo > 0){ cx.fillStyle = '#111'; cx.fillRect(x-11+fdx*3, y-27-bob, 22, 5); }
-      cx.strokeStyle = '#0b4f47'; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(x-4+fdx*3, y-14-bob); cx.lineTo(x+4+fdx*3, y-13-bob); cx.stroke();
+    // Pip: lang, türkis, drei Augen, Strickmütze mit Bommel, Ringelschal
+    shoe(x-5, y+8, '#2f7de1', Math.max(0, leg)); shoe(x+5, y+8, '#2f7de1', Math.max(0, -leg));
+    if (fly && !front) jet(x, y-30);
+    cx.save(); cx.translate(x, y-16-bob); cx.rotate(sway); cx.scale(1/sq, sq);
+    shape(ell(0, 0, 12, 21), '#21b8a6', 3); shine(-5, -10, 3.5, 5);
+    shape(() => { cx.ellipse(0, -16, 12.5, 8, 0, Math.PI, 0); cx.closePath(); }, '#ff8a2a', 2.6);
+    cx.fillStyle = 'rgba(0,0,0,.18)'; for (let i = -9; i <= 9; i += 4.5) cx.fillRect(i-1, -23, 2, 7);
+    shape(ell(Math.sin(T*3)*2, -26, 4.5, 4.5), '#ffcf3f', 2);
+    if (front){
+      eye(-6+fdx*3, -6, 3.8, fdx, fdy, blink); eye(6+fdx*3, -6, 3.8, fdx, fdy, blink); eye(fdx*3, -11, 3.2, fdx, fdy, blink);
+      cx.strokeStyle = OL; cx.lineWidth = 2; cx.beginPath(); if (dance) cx.arc(fdx*3, 1, 3.5, .1, 3); else { cx.moveTo(-3+fdx*3, 2); cx.lineTo(3+fdx*3, 3); } cx.stroke();
+      if (p.fx.turbo > 0) shape(rr(-12+fdx*3, -10, 24, 6, 3), '#14100c', 1);
     }
+    // Schal
+    shape(rr(-12, 8, 24, 6, 3), '#e8453c', 2); cx.fillStyle = '#fff'; for (let i = -8; i < 12; i += 6) cx.fillRect(i, 9, 2.5, 4);
+    shape(rr(5 - fdx*4, 10, 5, 11 + Math.sin(T*6)*1.5, 2), '#e8453c', 2);
+    cx.restore();
+    if (fly && front) jet(x, y-36);
   }
 }
-
 function drawEnemy(e){
   const x = e.x, y = e.y, f = e.face, k = e.k;
   shadow(x, y+8, ED[k].r*.9, ED[k].fly ? .15 : .25);
@@ -735,8 +827,12 @@ function render(){
   if (!G.title) for (const p of ps) list.push([p.y + (p.fx.flug > 0 ? 30 : 0), () => drawPlayer(p)]);
   list.sort((a, b) => a[0] - b[0]).forEach(i => i[1]());
   for (const t of G.proj){ cx.fillStyle = '#e8322a'; cx.beginPath(); cx.arc(t.x, t.y, 6, 0, 7); cx.fill(); cx.fillStyle = '#3f8f30'; cx.fillRect(t.x-2, t.y-8, 4, 3); }
-  for (const q of G.parts){ cx.globalAlpha = Math.min(1, q.t*2); cx.fillStyle = q.col; cx.fillRect(q.x-2, q.y-2, 4, 4); }
+  for (const q of G.parts){ cx.globalAlpha = Math.min(1, q.t*2); cx.fillStyle = q.col; if (q.note){ cx.font = '700 15px Rubik'; cx.textAlign = 'center'; cx.fillText('♪', q.x, q.y); } else cx.fillRect(q.x-2, q.y-2, 4, 4); }
   cx.globalAlpha = 1;
+  // Vignette: lenkt den Blick zur Mitte, wie ein Röhrenfernseher von früher, nur hübscher
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const vg = cx.createRadialGradient(VW/2, VH/2, Math.min(VW, VH)*.35, VW/2, VH/2, Math.max(VW, VH)*.75);
+  vg.addColorStop(0, 'rgba(4,16,26,0)'); vg.addColorStop(1, 'rgba(4,16,26,.55)'); cx.fillStyle = vg; cx.fillRect(0, 0, VW, VH);
   // Übergang Fahrstuhl / Sturz
   if (G.trans){
     cx.setTransform(DPR, 0, 0, DPR, 0, 0);
