@@ -59,17 +59,56 @@
       "material": "80 % Baumwolle, 20 % Polyester",
       "beispiel_material": true,
       "extern_url": "",
-      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln.",
+      "bild_hinweis": "Entwurf – Produktfoto folgt"
     },
     {
-      "id": "big-x-tee",
-      "name": "Big X Tee",
-      "kategorie": "shirts",
-      "preis": 2900,
+      "id": "clean-logo-hoodie",
+      "name": "Clean Logo Hoodie",
+      "kategorie": "hoodies",
+      "preis": 5900,
       "beispiel": true,
       "status": "vorbestellung",
-      "mockup": "tee",
-      "motiv": "../img/print-x-classic.webp",
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#111113",
+          "motiv": "../img/ware/wm-weiss.png"
+        },
+        {
+          "name": "Grau",
+          "hex": "#a3a4a6",
+          "motiv": "../img/ware/wm-weiss.png"
+        },
+        {
+          "name": "Weiß",
+          "hex": "#ecebe8",
+          "motiv": "../img/ware/wm-schwarz.png"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Cleaner VXBES-Schriftzug auf der Brust, X in Pink. Der Hoodie für jeden Tag.",
+      "material": "80 % Baumwolle, 20 % Polyester",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln.",
+      "mockup": "hoodie",
+      "motiv": "../img/ware/wm-weiss.png",
+      "bild_hinweis": "Entwurf – Produktfoto folgt"
+    },
+    {
+      "id": "pink-crown-hoodie",
+      "name": "Pink Crown Hoodie",
+      "kategorie": "hoodies",
+      "preis": 5900,
+      "beispiel": true,
+      "status": "vorbestellung",
       "farben": [
         {
           "name": "Schwarz",
@@ -87,7 +126,258 @@
         "XL",
         "XXL"
       ],
-      "text": "Oversized Shirt mit Drip-X auf der Front. Schweres Single Jersey.",
+      "text": "Gesprühte Krone mit X, groß auf der Front. Pink knallt auf Schwarz und Weiß.",
+      "material": "80 % Baumwolle, 20 % Polyester",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln.",
+      "mockup": "hoodie",
+      "motiv": "../img/crown-x.webp",
+      "bild_hinweis": "Entwurf – Produktfoto folgt"
+    },
+    {
+      "id": "tonal-hoodie",
+      "name": "Tonal Hoodie",
+      "kategorie": "hoodies",
+      "preis": 6200,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#111113"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Schwarz auf Schwarz: Schriftzug in Dunkelgrau, nur aus der Nähe zu sehen. Leise, aber eindeutig.",
+      "material": "80 % Baumwolle, 20 % Polyester",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln.",
+      "mockup": "hoodie",
+      "motiv": "../img/ware/wm-tonal.png",
+      "bild_hinweis": "Entwurf – Produktfoto folgt"
+    },
+    {
+      "id": "big-x-sweater",
+      "name": "Big X Sweater",
+      "kategorie": "pullover",
+      "preis": 5500,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#111113",
+          "foto": "../img/ware/bigx-sweater-schwarz.webp"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Rundhals-Sweater mit dem vollen VXBES-Motiv auf der Front: Krone, Drip-X, „More than Vibes“.",
+      "material": "80 % Baumwolle, 20 % Polyester",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
+    },
+    {
+      "id": "clean-sweater",
+      "name": "Clean Sweater",
+      "kategorie": "pullover",
+      "preis": 4900,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#111113",
+          "foto": "../img/ware/clean-sweater-schwarz.webp"
+        },
+        {
+          "name": "Grau",
+          "hex": "#a3a4a6",
+          "foto": "../img/ware/clean-sweater-grau.webp",
+          "bild_hinweis": "Farbe digital simuliert – Originalfoto folgt"
+        },
+        {
+          "name": "Weiß",
+          "hex": "#ecebe8",
+          "foto": "../img/ware/clean-sweater-weiss.webp",
+          "bild_hinweis": "Farbe digital simuliert – Originalfoto folgt"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Rundhals-Sweater mit cleanem Schriftzug auf der Brust.",
+      "material": "80 % Baumwolle, 20 % Polyester",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
+    },
+    {
+      "id": "crew-fleece-herren",
+      "name": "Crew Fleece Jacke Herren",
+      "kategorie": "pullover",
+      "preis": 6900,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#1a1a1c",
+          "foto": "../img/ware/crew-fleece-herren.webp"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Funktions-Fleecejacke mit Stehkragen und Reißverschlusstaschen, gesticktes Krone-X auf der Brust.",
+      "material": "Material laut Hersteller",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
+    },
+    {
+      "id": "crew-fleece-damen",
+      "name": "Crew Fleece Jacke Damen",
+      "kategorie": "pullover",
+      "preis": 6900,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#1a1a1c",
+          "foto": "../img/ware/crew-fleece-damen.webp"
+        }
+      ],
+      "groessen": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "text": "Tailliert geschnittene Fleecejacke mit gesticktem VXBES-Schriftzug auf der Brust.",
+      "material": "Material laut Hersteller",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
+    },
+    {
+      "id": "big-x-tee",
+      "name": "Drip X Tee",
+      "kategorie": "shirts",
+      "preis": 2900,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#111113",
+          "foto": "../img/ware/dripx-tee-schwarz.webp"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Shirt mit großem Drip-X und Schriftzug auf der Front.",
+      "material": "100 % Baumwolle",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
+    },
+    {
+      "id": "crown-tee",
+      "name": "Crown Tee",
+      "kategorie": "shirts",
+      "preis": 2900,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#111113",
+          "foto": "../img/ware/crown-tee-schwarz.webp"
+        },
+        {
+          "name": "Weiß",
+          "hex": "#ecebe8",
+          "foto": "../img/ware/crown-tee-weiss.webp",
+          "bild_hinweis": "Farbe digital simuliert – Originalfoto folgt"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Gesprühte Krone mit X auf der Front.",
+      "material": "100 % Baumwolle",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
+    },
+    {
+      "id": "logo-tee",
+      "name": "Logo Tee",
+      "kategorie": "shirts",
+      "preis": 2500,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#111113",
+          "foto": "../img/ware/logo-tee-schwarz.webp"
+        },
+        {
+          "name": "Grau",
+          "hex": "#a3a4a6",
+          "foto": "../img/ware/logo-tee-grau.webp",
+          "bild_hinweis": "Farbe digital simuliert – Originalfoto folgt"
+        },
+        {
+          "name": "Weiß",
+          "hex": "#ecebe8",
+          "foto": "../img/ware/logo-tee-weiss.webp",
+          "bild_hinweis": "Farbe digital simuliert – Originalfoto folgt"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Das Basic: VXBES-Schriftzug auf der Brust, X in Pink.",
       "material": "100 % Baumwolle",
       "beispiel_material": true,
       "extern_url": "",
@@ -173,5 +463,6 @@
       "extern_url": "",
       "pflege": "Spülmaschinenfest, nicht mikrowellengeeignet."
     }
-  ]
+  ],
+  "_bilder": "Fotos: farben[].foto (echtes Foto je Farbe) vor produkt.foto vor SVG-Mockup (mockup + motiv; farben[].motiv überschreibt das Motiv). bild_hinweis erscheint unter dem Bild (z. B. 'Farbe digital simuliert'). Fotos in img/ware/, gebaut aus Herstellerfotos: Bildrechte beim Lieferanten bestätigen lassen."
 }

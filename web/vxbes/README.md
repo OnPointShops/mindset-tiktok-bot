@@ -14,6 +14,7 @@ Reines HTML, CSS und JavaScript: kein Build-Schritt, kein Framework, keine laufe
 | `functions/api/anfrage.js` | Schickt Formulare und Vorbestellungen per Mail (Resend), Fotos als Anhang |
 | `functions/api/checkout.js` | Startet Stripe-Zahlung; Preise kommen immer vom Server, nie aus dem Browser |
 | `_redirects`, `_headers`, `404.html`, `robots.txt`, `sitemap.xml` | Alte Lovable-Adressen umleiten, Sicherheitsheader, Suchmaschinen |
+| `img/ware/` | Produktfotos mit aufgesetztem Druck (aus Herstellerfotos gebaut; Bildrechte beim Lieferanten bestätigen) |
 | `tests/` | Automatische Prüfung (siehe unten) |
 | `impressum.html`, `datenschutz.html` | Rechtstexte (Entwurf, offene Punkte sind pink markiert) |
 | `styles.css`, `main.js` | Design und Effekte (alle schalten sich bei „Bewegung reduzieren“ ab) |
@@ -75,6 +76,7 @@ node tests/e2e.mjs               # Ganze Seite im Browser: Formulare, Warenkorb,
 - [ ] Shop: echte Preise, Fotos (`foto` je Produkt), Material, Termine eintragen; alle `"beispiel": true` entfernen.
 - [ ] Shop: Steuerstatus klären und `kleinunternehmer` setzen; Verpackungsregister LUCID; Herstellerangaben (GPSR) des Druckpartners.
 - [ ] Shop: AGB und Widerruf prüfen lassen.
+- [ ] Shop: Nutzungsrecht an den Herstellerfotos (James & Nicholson, Mascot) schriftlich vom Lieferanten; echte Hoodie-Fotos; simulierte Farben durch echte Fotos ersetzen; Materialangaben der Fleecejacken eintragen.
 - [ ] Rauch-Effekt im Hero der Startseite mit prüfen lassen („Dampf-Optik“).
 - [ ] Standortfotos zeigen noch die alte Front „VAPES / JK24“. Neue Front mit VXBES folieren und neu fotografieren.
 - [ ] Impressum: Inhaber-Schreibweise und Steuerstatus bestätigen, OS-Link bleibt entfernt (Plattform seit 20.07.2025 abgeschaltet).

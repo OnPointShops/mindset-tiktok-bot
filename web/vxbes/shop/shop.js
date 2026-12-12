@@ -17,7 +17,7 @@
   let S = {}, P = [], cart = [], cat = "alle";
 
   /* ---------- Produktbilder als SVG-Mockups: Farbe wechselt live, Motiv liegt darüber.
-     Sobald echte Produktfotos da sind, ersetzt ein Feld "foto" im Produkt das Mockup. ---------- */
+     Echte Fotos haben Vorrang: erst "foto" der Farbe, dann "foto" des Produkts, sonst Mockup. ---------- */
   let uid = 0;
   const SHAPES = {
     tee: { d: "M150 62 Q200 88 250 62 L302 74 L372 128 L336 188 L300 168 L300 362 Q200 374 100 362 L100 168 L64 188 L28 128 L98 74 Z",
@@ -32,8 +32,9 @@
       extra: (k) => `<path d="M282 152 Q348 152 348 218 Q348 284 282 284" fill="none" stroke="${k}" stroke-width="22"/><ellipse cx="195" cy="112" rx="87" ry="12" fill="${k}" opacity=".5"/>`, m: [126, 128, 138, 190] },
   };
   const mockup = (p, farbe) => {
-    if (p.foto) return `<img src="${esc(p.foto)}" alt="" style="width:100%;height:100%;object-fit:cover">`;
-    const s = SHAPES[p.mockup] || SHAPES.tee, id = "m" + (++uid), hex = (farbe || p.farben[0]).hex;
+    const f = farbe || p.farben[0], foto = f.foto || p.foto;
+    if (foto) return `<img class="foto" src="${esc(foto)}" alt="${esc(p.name)} in ${esc(f.name)}" loading="lazy">`;
+    const s = SHAPES[p.mockup] || SHAPES.tee, id = "m" + (++uid), hex = f.hex, motiv = f.motiv || p.motiv;
     const hell = parseInt(hex.slice(1, 3), 16) > 160;
     const kontur = hell ? "#b9b9b6" : "#2c2c31", [x, y, w, h] = s.m;
     return `<svg viewBox="0 0 400 400" role="img" aria-label="${esc(p.name)}">
@@ -42,7 +43,7 @@
       <ellipse cx="200" cy="378" rx="150" ry="12" fill="#000" opacity=".5"/>
       <path d="${s.d}" fill="${hex}" stroke="${kontur}" stroke-width="2"/>
       ${s.extra(kontur)}
-      <image href="${esc(p.motiv)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>
+      <image href="${esc(motiv)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>
       <rect width="400" height="400" fill="url(#${id}g)" clip-path="url(#${id}c)"/>
     </svg>`;
   };
@@ -97,7 +98,8 @@
     dlg.scrollTop = 0;
   };
   const paint = () => {
-    $("#pdView").innerHTML = mockup(cur, sel.farbe);
+    const hinweis = sel.farbe.bild_hinweis || cur.bild_hinweis;
+    $("#pdView").innerHTML = mockup(cur, sel.farbe) + (hinweis ? `<small class="sim">${esc(hinweis)}</small>` : "");
     $("#pdColorName").textContent = sel.farbe.name;
     $("#pdQty").textContent = sel.menge;
     const add = $("#pdAdd");

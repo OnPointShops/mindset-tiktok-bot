@@ -145,3 +145,9 @@ body.street { background: #070707; }
 
 /* Unterseiten des Shops (AGB, Widerruf, Versand) */
 .page .marker { color: var(--pink); }
+
+/* Echte Produktfotos: heller Studiogrund wie im Katalog, Foto nie beschnitten */
+img.foto { width: 100%; height: 100%; object-fit: contain; display: block; background: #e9e8e5; transition: transform 1s var(--ease); }
+.item:hover .pic img.foto { transform: scale(1.04); }
+.pview { position: relative; }
+.pview .sim { position: absolute; left: 12px; bottom: 12px; background: rgba(0,0,0,.72); color: #fff; font-size: 12px; padding: 5px 10px; border-radius: 999px; }
