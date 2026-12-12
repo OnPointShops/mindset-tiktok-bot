@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VXBES Streetwear · More than Vibes.</title>
+<!-- Vorschau: Merch ist rechtlich noch offen (Werbeverbot E-Zigaretten, TabakerzG).
+     Bis zur Freigabe durch einen Fachanwalt nicht indexieren und nicht live schalten. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Graffiti-Welt: nur auf dieser Seite. Rau, laut, Sprühfarbe – Gegenpol zur cleanen Startseite. */
+  @font-face { font-family: "Marker"; src: url("fonts/PermanentMarker.woff2") format("woff2"); font-display: swap; }
+  body.street { background: #070707; }
+  .street .marker { font-family: "Marker", "Montserrat", sans-serif; font-weight: 400; letter-spacing: .01em; }
+  .street .preview-note {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; background: repeating-linear-gradient(-45deg, #ff2d7a 0 18px, #111 18px 36px);
+    padding: 3px 0;
+  }
+  .street .preview-note p { margin: 0; background: #111; text-align: center; font-size: 13px; font-weight: 700; padding: 8px 14px; color: #fff; }
+
+  /* Hero: Wand + Logo, das sich "aufsprüht" */
+  .wall {
+    min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 130px 0 90px; overflow: hidden; isolation: isolate;
+    background: radial-gradient(ellipse at 50% 40%, rgba(255,45,122,.18), transparent 60%), #070707;
+  }
+  .wall::before { /* Wandtextur aus dem Brand-Material, stark abgedunkelt */
+    content: ""; position: absolute; inset: 0; z-index: -2; opacity: .22;
+    background: url("img/graffiti-wall.webp") center/cover; filter: blur(2px) saturate(1.2);
+  }
+  .spray-logo { width: min(820px, 92vw); margin: 0 auto; animation: spray 1.6s steps(14) .2s both; }
+  @keyframes spray {
+    from { clip-path: inset(0 100% 0 0); filter: blur(6px); }
+    to { clip-path: inset(0 0 0 0); filter: blur(0); }
+  }
+  .wall .marker.claim { font-size: clamp(26px, 4vw, 48px); margin: 26px 0 10px; transform: rotate(-3deg); }
+  .wall .marker.claim span { color: var(--pink); }
+  .wall .lead { margin: 0 auto 34px; }
+  .can-btn { font-family: "Marker", sans-serif; font-size: 20px; font-weight: 400; transform: rotate(-2deg); }
+  .can-btn:hover { transform: rotate(0) scale(1.05); }
+
+  /* Spraydosen-Cursor-Spur: Farbtropfen, die beim Bewegen entstehen */
+  .drop { position: fixed; z-index: 80; pointer-events: none; border-radius: 50%; background: var(--pink); mix-blend-mode: screen; animation: drip 1.2s ease-in forwards; }
+  @keyframes drip { 0% { opacity: .9; } 100% { opacity: 0; transform: translateY(60px) scaleY(2.2); } }
+
+  /* Absperrband */
+  .tape { background: var(--pink); color: #0a0a0a; transform: rotate(-2.2deg); margin: 0 -20px; padding: 14px 0; overflow: hidden; border-block: 3px solid #0a0a0a; position: relative; z-index: 3; }
+  .tape.alt { background: #fafafa; transform: rotate(1.6deg); margin-top: -8px; }
+  .tape .marquee-track { animation-duration: 26s; }
+  .tape.alt .marquee-track { animation-direction: reverse; }
+  .tape span { font-family: "Marker"; font-size: 26px; padding-right: 40px; white-space: nowrap; }
+
+  /* Drop-Raster */
+  .drops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  @media (max-width: 920px) { .drops { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .drops { grid-template-columns: 1fr; } }
+  .item { padding: 0; background: #0e0e10; transition: transform .5s cubic-bezier(.2,.8,.2,1), border-color .3s; }
+  .item:nth-child(3n+1) { transform: rotate(-1.2deg); }
+  .item:nth-child(3n+2) { transform: rotate(.8deg) translateY(30px); }
+  .item:nth-child(3n) { transform: rotate(-.4deg); }
+  .item:hover { transform: rotate(0) translateY(-8px) scale(1.02); border-color: var(--pink); }
+  .item .pic { aspect-ratio: 4/5; overflow: hidden; background: #000; position: relative; }
+  .item .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.8,.2,1), filter .6s; filter: saturate(.9); }
+  .item:hover .pic img { transform: scale(1.08) rotate(-1deg); filter: saturate(1.25); }
+  .item .pic.contain img { object-fit: contain; padding: 30px; }
+  .sticker {
+    position: absolute; top: 14px; right: 14px; z-index: 2; background: var(--pink); color: #0a0a0a; font-family: "Marker"; font-size: 17px;
+    padding: 6px 14px; border-radius: 4px; transform: rotate(6deg); box-shadow: 3px 3px 0 #000;
+  }
+  .item .meta { padding: 22px 24px 26px; }
+  .item h3 { font-family: "Marker"; font-weight: 400; font-size: 26px; letter-spacing: .01em; }
+  .item p { margin-top: 6px; }
+
+  /* Großes Story-Statement mit Wort-für-Wort-Aufleuchten beim Scrollen */
+  .story { font-size: clamp(30px, 5.4vw, 74px); font-weight: 900; line-height: 1.12; letter-spacing: -.02em; max-width: 1000px; }
+  .story .w { opacity: .15; transition: opacity .4s; }
+  .story .w.on { opacity: 1; }
+  .story .w.hl { color: var(--pink); }
+
+  .fabric { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+  .fabric img { width: 100%; height: 100%; object-fit: cover; }
+</style>
+</head>
+<body class="street">
+<div class="progress" aria-hidden="true"></div>
+<div class="preview-note"><p>Vorschau · Merch-Bereich ist rechtlich noch nicht freigegeben</p></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="nav-logo" href="index.html" aria-label="Zur Startseite"><img src="img/vxbes-wordmark.svg" alt="VXBES" width="168" height="35"></a>
+    <ul class="nav-links" id="menu">
+      <li><a href="index.html#standorte">Standorte</a></li>
+      <li><a href="index.html#partner">Fläche anbieten</a></li>
+      <li><a href="#drop" class="merch-link" aria-current="true">Merch</a></li>
+      <li><a href="index.html#kontakt">Kontakt</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="wall">
+    <div class="wrap">
+      <img class="spray-logo" src="img/vxbes-graffiti-logo.webp" alt="VXBES – More than Vibes." width="1200" height="600">
+      <p class="marker claim">Crown it. <span>X</span> it. Wear it.</p>
+      <p class="lead">Streetwear aus Trier. Krone, X, Sprühfarbe. Limitierte Drops statt Massenware.</p>
+      <a class="btn btn-pink can-btn magnetic" href="#drop">Zum Drop ↓</a>
+    </div>
+  </section>
+
+  <div style="overflow:hidden;padding:24px 0 10px;margin-top:-24px">
+  <div class="tape" aria-hidden="true"><div class="marquee-track">
+    <span>MORE THAN VIBES ✕</span><span>CROWN IT ✕</span><span>TRIER STREETWEAR ✕</span><span>LIMITED DROP ✕</span><span>MORE THAN VIBES ✕</span><span>CROWN IT ✕</span><span>TRIER STREETWEAR ✕</span><span>LIMITED DROP ✕</span>
+  </div></div>
+  <div class="tape alt" aria-hidden="true"><div class="marquee-track">
+    <span>VXBES ✕</span><span>COMING SOON ✕</span><span>VXBES ✕</span><span>COMING SOON ✕</span><span>VXBES ✕</span><span>COMING SOON ✕</span><span>VXBES ✕</span><span>COMING SOON ✕</span>
+  </div></div>
+  </div>
+
+  <section id="drop">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Drop 01</span>
+        <h2 class="marker" style="font-weight:400">The Crown Collection</h2>
+        <p class="lead">Die ersten Motive. Preise und Größen kommen mit dem Drop.</p>
+      </div>
+      <div class="drops">
+        <article class="card item reveal">
+          <div class="pic"><span class="sticker">Soon</span><img src="img/print-vxbes-x.webp" alt="Motiv Crown X mit VXBES-Schriftzug" loading="lazy"></div>
+          <div class="meta"><h3>Crown X Hoodie</h3><p>Backprint Crown X, Brustlogo clean. Schwarz, heavy cotton.</p></div>
+        </article>
+        <article class="card item reveal">
+          <div class="pic"><span class="sticker">Soon</span><img src="img/print-x-classic.webp" alt="Motiv Big X mit Sprühfarben-Drips" loading="lazy"></div>
+          <div class="meta"><h3>Big X Tee</h3><p>Oversized Shirt mit großem Drip-X. Schwarz und Weiß.</p></div>
+        </article>
+        <article class="card item reveal">
+          <div class="pic contain" style="background:#0a0a0a"><span class="sticker">Soon</span><img src="img/crown-x.webp" alt="Krone und X als Stick-Motiv" loading="lazy"></div>
+          <div class="meta"><h3>Crown Cap</h3><p>Krone-X gestickt, Snapback. Pink auf Schwarz.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--bg-2)">
+    <div class="wrap split">
+      <p class="story" id="story">Wir sind keine Modemarke von der Stange. VXBES kommt von der Straße, aus Trier, mit Krone und X. More than vibes.</p>
+      <div class="fabric reveal"><img src="img/crown-x-fabric.webp" alt="Krone-X-Print auf schwarzem Stoff" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="text-align:center">
+      <img src="img/crown-x.webp" alt="" aria-hidden="true" style="width:110px;margin:0 auto 20px" class="reveal">
+      <h2 class="marker reveal" style="font-weight:400">Bald im Drop.</h2>
+      <p class="lead reveal" style="margin:0 auto 30px">Fragen zur Kollektion? Schreib uns.</p>
+      <a class="btn btn-pink can-btn magnetic" href="mailto:jk24vapes@gmail.com?subject=VXBES%20Streetwear">Nachricht schreiben</a>
+    </div>
+  </section>
+</main>
+
+<footer style="padding-bottom:80px">
+  <div class="wrap legal-line" style="margin:0;border:0;padding:0">
+    <span>© <span id="year">2026</span> VXBES · More than Vibes.</span>
+    <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+<script>
+  /* Merch-Extras: Farbtropfen hinter dem Mauszeiger und die Story, die Wort für Wort aufleuchtet. */
+  (() => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const story = document.getElementById("story");
+    if (story) {
+      const hl = ["VXBES", "Krone", "X.", "vibes."];
+      story.innerHTML = story.textContent.split(" ").map((w) => `<span class="w${hl.some((h) => w.startsWith(h)) ? " hl" : ""}">${w}</span>`).join(" ");
+      const ws = [...story.querySelectorAll(".w")];
+      const upd = () => {
+        const r = story.getBoundingClientRect();
+        const k = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35)));
+        ws.forEach((w, i) => w.classList.toggle("on", i / ws.length < k));
+      };
+      addEventListener("scroll", upd, { passive: true }); upd();
+    }
+    if (reduce || !matchMedia("(pointer: fine)").matches) return;
+    let last = 0;
+    addEventListener("pointermove", (e) => {
+      const now = performance.now(); if (now - last < 45) return; last = now;
+      const d = document.createElement("span"), s = 4 + Math.random() * 8;
+      d.className = "drop"; d.style.cssText = `left:${e.clientX - s / 2}px;top:${e.clientY - s / 2}px;width:${s}px;height:${s}px`;
+      document.body.appendChild(d); setTimeout(() => d.remove(), 1200);
+    }, { passive: true });
+  })();
+</script>
+</body>
+</html>

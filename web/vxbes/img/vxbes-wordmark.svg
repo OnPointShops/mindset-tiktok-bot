@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 120" role="img" aria-label="VXBES">
+  <g fill="none" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#fff" d="M14 20 L58 100 L102 20"/>
+    <path stroke="#FF2D7A" d="M126 20 L206 100 M206 20 L126 100"/>
+    <path stroke="#fff" d="M238 100 V20 H302 a20 20 0 0 1 0 40 H238 M302 60 h4 a20 20 0 0 1 0 40 H238"/>
+    <path stroke="#fff" d="M424 20 H366 a20 20 0 0 0 -20 20 V80 a20 20 0 0 0 20 20 H424 M352 60 H412"/>
+    <path stroke="#fff" d="M564 20 H478 a20 20 0 0 0 0 40 H544 a20 20 0 0 1 0 40 H458"/>
+  </g>
+</svg>
