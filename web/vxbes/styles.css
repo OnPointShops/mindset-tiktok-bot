@@ -389,3 +389,45 @@ input[type="file"] { padding: 10px; font-size: 14px; color: var(--muted); }
 input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 14px; border-radius: 999px; border: 0; background: #fff; color: #000; font: 700 13px "Montserrat"; cursor: pointer; }
 .form-msg.ok { color: #7dffb0; }
 .form-msg.bad { color: #ff7aa8; }
+
+/* ---------- Explosionszeichnung: Teile fliegen beim Scrollen zum Automaten zusammen ---------- */
+.xpl { height: 340vh; padding: 0; background: radial-gradient(ellipse at 70% 50%, rgba(255,45,122,.08), transparent 60%), var(--bg); }
+.xpl-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: hidden; }
+.xpl-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; padding-top: 64px; }
+.xpl-copy h2 { margin: 10px 0 12px; }
+.xpl-legend { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 4px; counter-reset: x; }
+.xpl-legend li { counter-increment: x; display: grid; grid-template-columns: 30px 1fr; column-gap: 12px; padding: 5px 10px; border-radius: 12px; opacity: .38; transition: opacity .4s, background .4s; }
+.xpl-legend li::before { content: counter(x, decimal-leading-zero); grid-row: span 2; font: 700 12px/1 var(--font, Montserrat), sans-serif; color: var(--muted, #888); border: 1px solid rgba(255,255,255,.15); border-radius: 999px; display: grid; place-items: center; height: 28px; }
+.xpl-legend li b { font-size: 15px; }
+.xpl-legend li span { font-size: 13px; color: var(--muted, #9a9a9f); }
+.xpl-legend li.on { opacity: 1; background: rgba(255,255,255,.035); }
+.xpl-legend li.on::before { content: "✓"; color: #000; background: var(--pink); border-color: var(--pink); }
+.xpl-stage { position: relative; height: min(80vh, 640px); display: grid; place-items: center; perspective: 1400px; }
+.xpl-fit { transform: scale(var(--xs, 1)); }
+.xpl-scene { position: relative; width: 300px; height: 420px; transform-style: preserve-3d; will-change: transform; }
+.xpl-scene .pt { position: absolute; transform-style: preserve-3d; will-change: transform, opacity; }
+.xpl-scene .pt svg { display: block; filter: drop-shadow(0 18px 30px rgba(0,0,0,.55)); }
+.pt-case { pointer-events: none; }
+.pt-case .f { position: absolute; top: 0; backface-visibility: visible; border: 1px solid #3e3f45; }
+.pt-iso svg, .pt-board svg, .pt-psu svg, .pt-cash svg { filter: drop-shadow(0 8px 14px rgba(0,0,0,.6)); }
+.xpl-neon { opacity: .35; transition: opacity .6s, filter .6s; }
+.xpl-scene.is-on .xpl-neon { opacity: 1; filter: drop-shadow(0 0 6px #ff2d7a) drop-shadow(0 0 18px #ff2d7a); animation: neon 3s infinite; }
+.xpl-scene.is-on .xpl-screen { fill: #ff2d7a; }
+.xpl-scene.is-on .xpl-led { fill: #2bff88; filter: drop-shadow(0 0 4px #2bff88); }
+.xpl-scene.is-on .xpl-key { fill: #ff2d7a; }
+@keyframes neon { 0%, 100% { opacity: 1; } 47% { opacity: 1; } 48% { opacity: .55; } 49% { opacity: 1; } 72% { opacity: .85; } }
+.xpl-hud { position: absolute; right: 0; bottom: 4%; display: flex; gap: 12px; align-items: baseline; font-size: 13px; color: var(--muted, #9a9a9f); }
+.xpl-hud b { font-size: 34px; color: #fff; font-variant-numeric: tabular-nums; min-width: 3.2ch; text-align: right; }
+.xpl-static { height: auto; padding: clamp(80px, 12vw, 150px) 0; }
+.xpl-static .xpl-sticky { position: static; height: auto; }
+@media (max-height: 880px) and (min-width: 901px) { .xpl-legend li span { display: none; } .xpl-legend { margin-top: 16px; gap: 2px; } .xpl-copy h2 { font-size: clamp(30px, 3.6vw, 46px); } }
+@media (max-width: 900px) {
+  .xpl { height: 300vh; }
+  .xpl-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .xpl-copy .lead { display: none; }
+  .xpl-legend { display: none; }
+  .xpl-stage { height: 62vh; }
+  .xpl-fit { --xs: .72; }
+  .xpl-hud { left: 0; right: 0; justify-content: center; bottom: 0; }
+}
+@media (max-width: 420px) { .xpl-fit { --xs: .6; } }

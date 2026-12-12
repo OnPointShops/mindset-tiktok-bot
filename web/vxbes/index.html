@@ -183,6 +183,33 @@
     </div>
   </section>
 
+  <!-- ============ EXPLOSIONSZEICHNUNG (explosion.js) ============ -->
+  <section id="aufbau" class="xpl" aria-labelledby="xplTitle">
+    <div class="xpl-sticky">
+      <div class="wrap xpl-grid">
+        <div class="xpl-copy">
+          <span class="eyebrow">Aufbau</span>
+          <h2 id="xplTitle">Zerlegt in Teile.<br><span class="pink">Gebaut für 24/7.</span></h2>
+          <p class="lead">Scrollen Sie weiter: So setzt sich ein VXBES-Automat zusammen.</p>
+          <ol class="xpl-legend">
+            <li data-k="back case"><b>Stahlgehäuse &amp; Rückwand</b><span>Pulverbeschichtet, fest an der Wand verschraubt</span></li>
+            <li data-k="iso"><b>Innenisolierung</b><span>Gegen Hitze, Frost und Kondenswasser</span></li>
+            <li data-k="rack"><b>Fächer &amp; Spiralen</b><span>Für unterschiedliche Packungshöhen</span></li>
+            <li data-k="board psu"><b>Steuerung &amp; Netzteil</b><span>Überwacht Bestand und Betrieb</span></li>
+            <li data-k="cash"><b>Kassensystem</b><span>Geldkassette für Münzen und Scheine</span></li>
+            <li data-k="door"><b>Front mit Display &amp; Tastenfeld</b><span>Robuste Metallfront, beleuchtete Auswahl</span></li>
+            <li data-k="reader"><b>Kartenleser</b><span>Altersprüfung über den Chip der Bankkarte</span></li>
+            <li data-k="lock"><b>Sicherheitsschloss</b><span>Servicezugang nur für uns</span></li>
+          </ol>
+        </div>
+        <div class="xpl-stage" aria-hidden="true">
+          <div class="xpl-fit"><div class="xpl-scene"></div></div>
+          <div class="xpl-hud"><b>0 %</b><span>Bauteile</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ TECHNIK ============ -->
   <section style="background:var(--bg-2)">
     <div class="wrap">
@@ -318,6 +345,7 @@
   </div>
 </footer>
 
+<script src="explosion.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>
