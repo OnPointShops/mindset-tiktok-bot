@@ -65,7 +65,7 @@ for (const [name, item] of [
   ["Menge 11", { ...hoodie, menge: 11 }],
   ["Menge 0", { ...hoodie, menge: 0 }],
   ["Menge 1.5", { ...hoodie, menge: 1.5 }],
-  ["Produkt mit Status bald", { id: "trucker-cap", farbe: "Schwarz / Pink", groesse: "One Size", menge: 1 }],
+  ["Produkt mit Status bald", { id: "trucker-cap", farbe: "Schwarz", groesse: "One Size", menge: 1 }],
 ]) {
   await test(`abgelehnt: ${name}`, async () => {
     calls = [];

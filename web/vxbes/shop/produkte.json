@@ -84,6 +84,33 @@
       "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
     },
     {
+      "id": "crown-splash-hoodie",
+      "name": "Crown Splash Hoodie",
+      "kategorie": "hoodies",
+      "preis": 6500,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#111113",
+          "foto": "../img/ware/crown-splash-hoodie.webp"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Schwarzer Hoodie mit großem Krone-X und Spray-Splash auf der Front, pinke Sprenkel an den Bündchen.",
+      "material": "80 % Baumwolle, 20 % Polyester",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
+    },
+    {
       "id": "white-hoodie",
       "name": "White Minimalist Hoodie",
       "kategorie": "hoodies",
@@ -131,7 +158,7 @@
         "XL",
         "XXL"
       ],
-      "text": "Oversized Fit, Acid-Wash-Färbung, großes Krone-X und Farbspritzer. Jedes Teil sieht etwas anders aus.",
+      "text": "Oversized Fit, Acid-Wash-Färbung, großes Krone-X auf der Front, Farbspritzer an Ärmeln und Saum. Jedes Teil sieht etwas anders aus.",
       "material": "80 % Baumwolle, 20 % Polyester",
       "beispiel_material": true,
       "extern_url": "",
@@ -146,7 +173,7 @@
       "status": "vorbestellung",
       "farben": [
         {
-          "name": "Schwarz / Pink",
+          "name": "Schwarz",
           "hex": "#111113",
           "foto": "../img/ware/zip-hoodie.webp"
         }
@@ -158,7 +185,7 @@
         "XL",
         "XXL"
       ],
-      "text": "Zip-Hoodie mit pinkem Kapuzenfutter, Krone-X auf der Brust und Drips am Saum.",
+      "text": "Zip-Hoodie mit gesticktem Krone-X auf der Brust, pinke Kapuzenkante und pinke Kordelenden.",
       "material": "80 % Baumwolle, 20 % Polyester",
       "beispiel_material": true,
       "extern_url": "",
@@ -405,22 +432,22 @@
     },
     {
       "id": "graffiti-beanie",
-      "name": "Graffiti Beanie",
+      "name": "Speckled Patch Beanie",
       "kategorie": "accessoires",
       "preis": 2900,
       "beispiel": true,
       "status": "vorbestellung",
       "farben": [
         {
-          "name": "Schwarz / Pink",
-          "hex": "#ff2d7a",
+          "name": "Schwarz / Pink meliert",
+          "hex": "#2a1220",
           "foto": "../img/ware/graffiti-beanie.webp"
         }
       ],
       "groessen": [
         "One Size"
       ],
-      "text": "Beanie im Spray-Look, jedes Stück mit eigenem Farbmuster.",
+      "text": "Grober Rippstrick, schwarz mit pinken Fasern meliert. Krone-X als Patch, dazu pinke Spritzer.",
       "material": "100 % Acryl",
       "beispiel_material": true,
       "extern_url": "",
@@ -443,7 +470,7 @@
       "groessen": [
         "One Size"
       ],
-      "text": "Baseball Cap mit 3D-gesticktem Krone-X, pinkes Unterschild.",
+      "text": "Snapback mit 3D-gesticktem Krone-X, pinkes Unterschild.",
       "material": "100 % Baumwolle",
       "beispiel_material": true,
       "extern_url": "",
@@ -458,15 +485,15 @@
       "status": "vorbestellung",
       "farben": [
         {
-          "name": "Schwarz / Pink",
-          "hex": "#ff2d7a",
+          "name": "Schwarz",
+          "hex": "#111113",
           "foto": "../img/ware/trucker-cap.webp"
         }
       ],
       "groessen": [
         "One Size"
       ],
-      "text": "Trucker mit pinkem Mesh, Patch mit Krone-X und Farbspritzern.",
+      "text": "Trucker Cap mit schwarzem Mesh-Rücken, 3D-gesticktes Krone-X, pinkes Unterschild.",
       "material": "Front 100 % Baumwolle, Mesh 100 % Polyester",
       "beispiel_material": true,
       "extern_url": "",
