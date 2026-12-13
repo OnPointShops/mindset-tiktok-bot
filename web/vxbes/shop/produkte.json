@@ -30,41 +30,8 @@
   },
   "produkte": [
     {
-      "id": "crown-x-hoodie",
-      "name": "Crown X Hoodie",
-      "kategorie": "hoodies",
-      "preis": 5900,
-      "beispiel": true,
-      "status": "vorbestellung",
-      "mockup": "hoodie",
-      "motiv": "../img/print-vxbes-x.webp",
-      "farben": [
-        {
-          "name": "Schwarz",
-          "hex": "#111113"
-        },
-        {
-          "name": "Weiß",
-          "hex": "#ecebe8"
-        }
-      ],
-      "groessen": [
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL"
-      ],
-      "text": "Heavy Hoodie mit großem Crown-X-Backprint und cleanem Brustlogo. Oversized Fit.",
-      "material": "80 % Baumwolle, 20 % Polyester",
-      "beispiel_material": true,
-      "extern_url": "",
-      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln.",
-      "bild_hinweis": "Entwurf – Produktfoto folgt"
-    },
-    {
-      "id": "clean-logo-hoodie",
-      "name": "Clean Logo Hoodie",
+      "id": "minimal-hoodie",
+      "name": "Minimalist Black Hoodie",
       "kategorie": "hoodies",
       "preis": 5900,
       "beispiel": true,
@@ -73,17 +40,7 @@
         {
           "name": "Schwarz",
           "hex": "#111113",
-          "motiv": "../img/ware/wm-weiss.png"
-        },
-        {
-          "name": "Grau",
-          "hex": "#a3a4a6",
-          "motiv": "../img/ware/wm-weiss.png"
-        },
-        {
-          "name": "Weiß",
-          "hex": "#ecebe8",
-          "motiv": "../img/ware/wm-schwarz.png"
+          "foto": "../img/ware/minimal-hoodie.webp"
         }
       ],
       "groessen": [
@@ -93,30 +50,51 @@
         "XL",
         "XXL"
       ],
-      "text": "Cleaner VXBES-Schriftzug auf der Brust, X in Pink. Der Hoodie für jeden Tag.",
+      "text": "Schwarzer Hoodie, gesticktes Krone-X klein auf der Brust. Clean, geht zu allem.",
       "material": "80 % Baumwolle, 20 % Polyester",
       "beispiel_material": true,
       "extern_url": "",
-      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln.",
-      "mockup": "hoodie",
-      "motiv": "../img/ware/wm-weiss.png",
-      "bild_hinweis": "Entwurf – Produktfoto folgt"
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
     },
     {
-      "id": "pink-crown-hoodie",
-      "name": "Pink Crown Hoodie",
+      "id": "graffiti-hoodie",
+      "name": "Loud Graffiti Hoodie",
+      "kategorie": "hoodies",
+      "preis": 7900,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "farben": [
+        {
+          "name": "Schwarz / Pink",
+          "hex": "#ff2d7a",
+          "foto": "../img/ware/graffiti-hoodie.webp"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Rundum bedruckt: großes Drip-X auf der Front, Graffiti auf den Ärmeln. Das Statement-Teil des Drops.",
+      "material": "80 % Baumwolle, 20 % Polyester",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
+    },
+    {
+      "id": "white-hoodie",
+      "name": "White Minimalist Hoodie",
       "kategorie": "hoodies",
       "preis": 5900,
       "beispiel": true,
       "status": "vorbestellung",
       "farben": [
         {
-          "name": "Schwarz",
-          "hex": "#111113"
-        },
-        {
-          "name": "Weiß",
-          "hex": "#ecebe8"
+          "name": "Off-White",
+          "hex": "#efe9dc",
+          "foto": "../img/ware/white-hoodie.webp"
         }
       ],
       "groessen": [
@@ -126,26 +104,24 @@
         "XL",
         "XXL"
       ],
-      "text": "Gesprühte Krone mit X, groß auf der Front. Pink knallt auf Schwarz und Weiß.",
+      "text": "Cremeweißer Hoodie mit kleinem pinkem Krone-X auf der Brust.",
       "material": "80 % Baumwolle, 20 % Polyester",
       "beispiel_material": true,
       "extern_url": "",
-      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln.",
-      "mockup": "hoodie",
-      "motiv": "../img/crown-x.webp",
-      "bild_hinweis": "Entwurf – Produktfoto folgt"
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
     },
     {
-      "id": "tonal-hoodie",
-      "name": "Tonal Hoodie",
+      "id": "acid-hoodie",
+      "name": "Acid-Wash Oversized Hoodie",
       "kategorie": "hoodies",
-      "preis": 6200,
+      "preis": 6900,
       "beispiel": true,
       "status": "vorbestellung",
       "farben": [
         {
-          "name": "Schwarz",
-          "hex": "#111113"
+          "name": "Acid Black",
+          "hex": "#3a3a3c",
+          "foto": "../img/ware/acid-hoodie.webp"
         }
       ],
       "groessen": [
@@ -155,14 +131,65 @@
         "XL",
         "XXL"
       ],
-      "text": "Schwarz auf Schwarz: Schriftzug in Dunkelgrau, nur aus der Nähe zu sehen. Leise, aber eindeutig.",
+      "text": "Oversized Fit, Acid-Wash-Färbung, großes Krone-X und Farbspritzer. Jedes Teil sieht etwas anders aus.",
       "material": "80 % Baumwolle, 20 % Polyester",
       "beispiel_material": true,
       "extern_url": "",
-      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln.",
-      "mockup": "hoodie",
-      "motiv": "../img/ware/wm-tonal.png",
-      "bild_hinweis": "Entwurf – Produktfoto folgt"
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
+    },
+    {
+      "id": "zip-hoodie",
+      "name": "Statement Zip-Up Hoodie",
+      "kategorie": "hoodies",
+      "preis": 6900,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "farben": [
+        {
+          "name": "Schwarz / Pink",
+          "hex": "#111113",
+          "foto": "../img/ware/zip-hoodie.webp"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Zip-Hoodie mit pinkem Kapuzenfutter, Krone-X auf der Brust und Drips am Saum.",
+      "material": "80 % Baumwolle, 20 % Polyester",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
+    },
+    {
+      "id": "split-hoodie",
+      "name": "Pink / Black Split Hoodie",
+      "kategorie": "hoodies",
+      "preis": 7500,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "farben": [
+        {
+          "name": "Pink / Schwarz",
+          "hex": "#ff2d7a",
+          "foto": "../img/ware/split-hoodie.webp"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Halb Schwarz, halb Pink, darüber ein gesprühtes X. Fällt auf, garantiert.",
+      "material": "80 % Baumwolle, 20 % Polyester",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
     },
     {
       "id": "big-x-sweater",
@@ -203,18 +230,6 @@
           "name": "Schwarz",
           "hex": "#111113",
           "foto": "../img/ware/clean-sweater-schwarz.webp"
-        },
-        {
-          "name": "Grau",
-          "hex": "#a3a4a6",
-          "foto": "../img/ware/clean-sweater-grau.webp",
-          "bild_hinweis": "Farbe digital simuliert – Originalfoto folgt"
-        },
-        {
-          "name": "Weiß",
-          "hex": "#ecebe8",
-          "foto": "../img/ware/clean-sweater-weiss.webp",
-          "bild_hinweis": "Farbe digital simuliert – Originalfoto folgt"
         }
       ],
       "groessen": [
@@ -323,12 +338,6 @@
           "name": "Schwarz",
           "hex": "#111113",
           "foto": "../img/ware/crown-tee-schwarz.webp"
-        },
-        {
-          "name": "Weiß",
-          "hex": "#ecebe8",
-          "foto": "../img/ware/crown-tee-weiss.webp",
-          "bild_hinweis": "Farbe digital simuliert – Originalfoto folgt"
         }
       ],
       "groessen": [
@@ -356,18 +365,6 @@
           "name": "Schwarz",
           "hex": "#111113",
           "foto": "../img/ware/logo-tee-schwarz.webp"
-        },
-        {
-          "name": "Grau",
-          "hex": "#a3a4a6",
-          "foto": "../img/ware/logo-tee-grau.webp",
-          "bild_hinweis": "Farbe digital simuliert – Originalfoto folgt"
-        },
-        {
-          "name": "Weiß",
-          "hex": "#ecebe8",
-          "foto": "../img/ware/logo-tee-weiss.webp",
-          "bild_hinweis": "Farbe digital simuliert – Originalfoto folgt"
         }
       ],
       "groessen": [
@@ -384,84 +381,96 @@
       "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
     },
     {
-      "id": "crown-cap",
-      "name": "Crown Cap",
-      "kategorie": "accessoires",
-      "preis": 2900,
-      "beispiel": true,
-      "status": "vorbestellung",
-      "mockup": "cap",
-      "motiv": "../img/crown-x.webp",
-      "farben": [
-        {
-          "name": "Schwarz",
-          "hex": "#111113"
-        }
-      ],
-      "groessen": [
-        "One Size"
-      ],
-      "text": "Snapback mit gesticktem Krone-X. Pink auf Schwarz.",
-      "material": "100 % Baumwolle",
-      "beispiel_material": true,
-      "extern_url": "",
-      "pflege": "Handwäsche bzw. feucht abwischen."
-    },
-    {
-      "id": "crown-beanie",
-      "name": "Crown Beanie",
+      "id": "classic-beanie",
+      "name": "Classic Black Beanie",
       "kategorie": "accessoires",
       "preis": 2500,
       "beispiel": true,
       "status": "vorbestellung",
-      "mockup": "beanie",
-      "motiv": "../img/crown-x.webp",
       "farben": [
         {
           "name": "Schwarz",
-          "hex": "#111113"
-        },
-        {
-          "name": "Pink",
-          "hex": "#ff2d7a"
+          "hex": "#111113",
+          "foto": "../img/ware/classic-beanie.webp"
         }
       ],
       "groessen": [
         "One Size"
       ],
-      "text": "Rippstrick-Mütze mit gesticktem Krone-X auf dem Umschlag.",
+      "text": "Rippstrick-Mütze mit Umschlag, gesticktes Krone-X.",
       "material": "100 % Acryl",
       "beispiel_material": true,
       "extern_url": "",
       "pflege": "Handwäsche bzw. feucht abwischen."
     },
     {
-      "id": "x-tasse",
-      "name": "Big X Tasse",
+      "id": "graffiti-beanie",
+      "name": "Graffiti Beanie",
       "kategorie": "accessoires",
-      "preis": 1700,
+      "preis": 2900,
       "beispiel": true,
-      "status": "bald",
-      "mockup": "mug",
-      "motiv": "../img/print-x-classic.webp",
+      "status": "vorbestellung",
       "farben": [
         {
-          "name": "Schwarz",
-          "hex": "#111113"
-        },
-        {
-          "name": "Weiß",
-          "hex": "#f4f4f2"
+          "name": "Schwarz / Pink",
+          "hex": "#ff2d7a",
+          "foto": "../img/ware/graffiti-beanie.webp"
         }
       ],
       "groessen": [
-        "330 ml"
+        "One Size"
       ],
-      "text": "Keramiktasse mit Rundum-Druck. Spülmaschinenfest.",
-      "material": "Keramik",
+      "text": "Beanie im Spray-Look, jedes Stück mit eigenem Farbmuster.",
+      "material": "100 % Acryl",
       "beispiel_material": true,
       "extern_url": "",
-      "pflege": "Spülmaschinenfest, nicht mikrowellengeeignet."
+      "pflege": "Handwäsche bzw. feucht abwischen."
+    },
+    {
+      "id": "baseball-cap",
+      "name": "Crown Baseball Cap",
+      "kategorie": "accessoires",
+      "preis": 2900,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#111113",
+          "foto": "../img/ware/baseball-cap.webp"
+        }
+      ],
+      "groessen": [
+        "One Size"
+      ],
+      "text": "Baseball Cap mit 3D-gesticktem Krone-X, pinkes Unterschild.",
+      "material": "100 % Baumwolle",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Handwäsche bzw. feucht abwischen."
+    },
+    {
+      "id": "trucker-cap",
+      "name": "Trucker Cap",
+      "kategorie": "accessoires",
+      "preis": 2900,
+      "beispiel": true,
+      "status": "vorbestellung",
+      "farben": [
+        {
+          "name": "Schwarz / Pink",
+          "hex": "#ff2d7a",
+          "foto": "../img/ware/trucker-cap.webp"
+        }
+      ],
+      "groessen": [
+        "One Size"
+      ],
+      "text": "Trucker mit pinkem Mesh, Patch mit Krone-X und Farbspritzern.",
+      "material": "Front 100 % Baumwolle, Mesh 100 % Polyester",
+      "beispiel_material": true,
+      "extern_url": "",
+      "pflege": "Handwäsche bzw. feucht abwischen."
     }
   ],
   "_bilder": "Fotos: farben[].foto (echtes Foto je Farbe) vor produkt.foto vor SVG-Mockup (mockup + motiv; farben[].motiv überschreibt das Motiv). bild_hinweis erscheint unter dem Bild (z. B. 'Farbe digital simuliert'). Fotos in img/ware/, gebaut aus Herstellerfotos: Bildrechte beim Lieferanten bestätigen lassen."

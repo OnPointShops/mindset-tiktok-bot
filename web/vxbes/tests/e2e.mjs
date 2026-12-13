@@ -35,6 +35,7 @@ async function kopie(kasse) {
   await cp(SITE, d, { recursive: true, filter: (s) => !s.includes("/tests") && !s.includes("node_modules") });
   const k = JSON.parse(await readFile(join(d, "shop/produkte.json"), "utf8"));
   k.einstellungen.kasse = kasse;
+  k.produkte.find((p) => p.id === "trucker-cap").status = "bald"; // Testfall für "noch nicht bestellbar"
   await writeFile(join(d, "shop/produkte.json"), JSON.stringify(k));
   return d;
 }
@@ -144,11 +145,10 @@ try {
   await test("Produkt wählen → Warenkorb → Bestellübersicht → Vorbestellung kommt an", async () => {
     empfangen.length = 0;
     const { page, ctx, fehler } = await seite(urlA, "/shop/", 390);
-    await page.click(".item[data-id=crown-x-hoodie]");
+    await page.click(".item[data-id=minimal-hoodie]");
     assert.equal(await page.textContent("#pdAdd"), "Bitte Größe wählen");
     await page.click("#pdSizes .size >> text=L");
-    await page.click("#pdColors .swatch >> nth=1");
-    assert.equal(await page.textContent("#pdColorName"), "Weiß");
+    assert.equal(await page.textContent("#pdColorName"), "Schwarz");
     await page.click("#pdAdd");
     await page.waitForSelector(".drawer.open", { timeout: 4000 });
     assert.equal(await page.textContent("#cartCount"), "1");
@@ -162,7 +162,7 @@ try {
     await page.click("#checkout");
     await page.waitForSelector("text=Deine Vorbestellung ist bei uns", { timeout: 8000 });
     const mail = JSON.parse(empfangen.find((e) => e.url === "/emails").body);
-    assert.match(mail.text, /Crown X Hoodie \(Weiß, L\) = 59,00/);
+    assert.match(mail.text, /Minimalist Black Hoodie \(Schwarz, L\) = 59,00/);
     assert.match(mail.text, /Gesamt: 63,95/);
     assert.deepEqual(fehler, []);
     await ctx.close();
@@ -181,14 +181,14 @@ try {
   });
   await test("'Bald'-Produkt ist nicht bestellbar", async () => {
     const { page, ctx } = await seite(urlA, "/shop/");
-    await page.click(".item[data-id=x-tasse]");
+    await page.click(".item[data-id=trucker-cap]");
     assert.equal(await page.isDisabled("#pdAdd"), true);
     await ctx.close();
   });
   await test("Filter Hoodies zeigt nur Hoodies", async () => {
     const { page, ctx } = await seite(urlA, "/shop/");
     await page.click(".filters .tab[data-cat=hoodies]");
-    assert.equal(await page.locator(".item").count(), 4);
+    assert.equal(await page.locator(".item").count(), 6);
     await ctx.close();
   });
 
@@ -196,7 +196,7 @@ try {
   await test("'Zahlungspflichtig bestellen' führt zu Stripe, Preise vom Server", async () => {
     empfangen.length = 0;
     const { page, ctx } = await seite(urlB, "/shop/");
-    await page.click(".item[data-id=crown-cap]");
+    await page.click(".item[data-id=baseball-cap]");
     await page.click("#pdAdd");
     await page.waitForSelector(".drawer.open");
     await page.click("#checkout");

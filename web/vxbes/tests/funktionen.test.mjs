@@ -26,9 +26,9 @@ globalThis.fetch = async (url, init) => {
   if (String(url).includes("/emails")) return new Response(JSON.stringify({ id: "mail_1" }), { status: 200 });
   return new Response("nicht gefunden", { status: 404 });
 };
-const stripeKatalog = () => { const k = structuredClone(katalogOriginal); k.einstellungen.kasse = "stripe"; return k; };
+const stripeKatalog = () => { const k = structuredClone(katalogOriginal); k.einstellungen.kasse = "stripe"; k.produkte.find((p) => p.id === "trucker-cap").status = "bald"; return k; };
 const post = (body) => new Request("https://vxbes.de/api/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-const hoodie = { id: "crown-x-hoodie", farbe: "Schwarz", groesse: "L", menge: 1 };
+const hoodie = { id: "minimal-hoodie", farbe: "Schwarz", groesse: "L", menge: 1 };
 
 console.log("Kasse (/api/checkout)");
 await test("ohne Stripe-Schlüssel: 503, Seite fällt sauber zurück", async () => {
@@ -65,7 +65,7 @@ for (const [name, item] of [
   ["Menge 11", { ...hoodie, menge: 11 }],
   ["Menge 0", { ...hoodie, menge: 0 }],
   ["Menge 1.5", { ...hoodie, menge: 1.5 }],
-  ["Produkt mit Status bald", { id: "x-tasse", farbe: "Schwarz", groesse: "330 ml", menge: 1 }],
+  ["Produkt mit Status bald", { id: "trucker-cap", farbe: "Schwarz / Pink", groesse: "One Size", menge: 1 }],
 ]) {
   await test(`abgelehnt: ${name}`, async () => {
     calls = [];

@@ -23,7 +23,7 @@
     <a class="nav-logo" href="index.html" aria-label="VXBES Streetwear Start"><img src="../img/vxbes-wordmark.svg" alt="VXBES" width="168" height="35"><span class="nav-sub marker">Streetwear</span></a>
     <ul class="nav-links" id="menu">
       <li><a href="#drop">Drop 01</a></li>
-      <li><a href="#story">Story</a></li>
+      <li><a href="#lookbook">Lookbook</a></li>
       <li><a href="#faq-shop">Versand &amp; Fragen</a></li>
     </ul>
     <button class="cart-btn" id="cartOpen" aria-label="Warenkorb öffnen">
@@ -36,6 +36,12 @@
 
 <main>
   <section class="wall">
+    <div class="polas" aria-hidden="true">
+      <button class="pola p1" type="button" tabindex="-1" data-open="graffiti-hoodie"><img src="../img/ware/graffiti-hoodie.webp" alt="" width="800" height="800"></button>
+      <button class="pola p2" type="button" tabindex="-1" data-open="split-hoodie"><img src="../img/ware/split-hoodie.webp" alt="" width="800" height="800"></button>
+      <button class="pola p3" type="button" tabindex="-1" data-open="trucker-cap"><img src="../img/ware/trucker-cap.webp" alt="" width="800" height="800"></button>
+      <button class="pola p4" type="button" tabindex="-1" data-open="white-hoodie"><img src="../img/ware/white-hoodie.webp" alt="" width="800" height="800"></button>
+    </div>
     <div class="wrap">
       <img class="spray-logo" src="../img/vxbes-graffiti-logo.webp" alt="VXBES – More than Vibes." width="1200" height="600" fetchpriority="high">
       <p class="marker claim">Crown it. <span>X</span> it. Wear it.</p>
@@ -69,6 +75,26 @@
       </div>
       <div class="drops" id="grid" aria-live="polite"><p class="hint">Produkte werden geladen …</p></div>
       <p class="hint price-note" id="priceNote"></p>
+    </div>
+  </section>
+
+  <section id="lookbook" style="background:var(--bg-2)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Lookbook</span>
+        <h2 class="marker" style="font-weight:400">Laut oder leise. <span class="pink">Du entscheidest.</span></h2>
+        <p class="lead">Vom cleanen Basic bis zum Teil, über das alle reden. Tippen öffnet das Produkt.</p>
+      </div>
+      <div class="bento">
+        <button class="look big" type="button" data-open="graffiti-hoodie"><img src="../img/ware/graffiti-hoodie.webp" alt="Loud Graffiti Hoodie" loading="lazy" width="800" height="800"><span class="tag marker">Loud</span><b>Loud Graffiti Hoodie</b></button>
+        <button class="look" type="button" data-open="minimal-hoodie"><img src="../img/ware/minimal-hoodie.webp" alt="Minimalist Black Hoodie" loading="lazy" width="800" height="800"><span class="tag marker">Clean</span><b>Minimalist Black Hoodie</b></button>
+        <button class="look" type="button" data-open="acid-hoodie"><img src="../img/ware/acid-hoodie.webp" alt="Acid-Wash Oversized Hoodie" loading="lazy" width="800" height="800"><span class="tag marker">Washed</span><b>Acid-Wash Oversized Hoodie</b></button>
+        <button class="look tall" type="button" data-open="split-hoodie"><img src="../img/ware/split-hoodie.webp" alt="Pink / Black Split Hoodie" loading="lazy" width="800" height="800"><span class="tag marker">Split</span><b>Pink / Black Split Hoodie</b></button>
+        <button class="look" type="button" data-open="graffiti-beanie"><img src="../img/ware/graffiti-beanie.webp" alt="Graffiti Beanie" loading="lazy" width="800" height="800"><span class="tag marker">Sprayed</span><b>Graffiti Beanie</b></button>
+        <button class="look" type="button" data-open="zip-hoodie"><img src="../img/ware/zip-hoodie.webp" alt="Statement Zip-Up Hoodie" loading="lazy" width="800" height="800"><span class="tag marker">Zip</span><b>Statement Zip-Up Hoodie</b></button>
+        <button class="look" type="button" data-open="white-hoodie"><img src="../img/ware/white-hoodie.webp" alt="White Minimalist Hoodie" loading="lazy" width="800" height="800"><span class="tag marker">Fresh</span><b>White Minimalist Hoodie</b></button>
+        <button class="look" type="button" data-open="baseball-cap"><img src="../img/ware/baseball-cap.webp" alt="Crown Baseball Cap" loading="lazy" width="800" height="800"><span class="tag marker">Crown</span><b>Crown Baseball Cap</b></button>
+      </div>
     </div>
   </section>
 

@@ -264,6 +264,8 @@
     if (S.kasse === "extern") $("#cartOpen").hidden = true;
     $("#priceNote").textContent = `Alle Preise ${steuerText()} ${versandText()}.`;
     load(); renderGrid(); renderCart(); renderFaq();
+    // Lookbook und Polaroids öffnen direkt das Produkt
+    $$("[data-open]").forEach((b) => b.addEventListener("click", () => openProduct(b.dataset.open)));
     if (location.hash === "#warenkorb") openCart();
   }).catch(() => { $("#grid").innerHTML = `<p class="hint">Die Produkte konnten nicht geladen werden. Bitte Seite neu laden.</p>`; });
 })();
