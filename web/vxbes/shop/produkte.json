@@ -57,33 +57,6 @@
       "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
     },
     {
-      "id": "graffiti-hoodie",
-      "name": "Loud Graffiti Hoodie",
-      "kategorie": "hoodies",
-      "preis": 7900,
-      "beispiel": true,
-      "status": "vorbestellung",
-      "farben": [
-        {
-          "name": "Schwarz / Pink",
-          "hex": "#ff2d7a",
-          "foto": "../img/ware/graffiti-hoodie.webp"
-        }
-      ],
-      "groessen": [
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL"
-      ],
-      "text": "Rundum bedruckt: großes Drip-X auf der Front, Graffiti auf den Ärmeln. Das Statement-Teil des Drops.",
-      "material": "80 % Baumwolle, 20 % Polyester",
-      "beispiel_material": true,
-      "extern_url": "",
-      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
-    },
-    {
       "id": "crown-splash-hoodie",
       "name": "Crown Splash Hoodie",
       "kategorie": "hoodies",
