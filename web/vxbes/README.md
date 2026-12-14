@@ -87,3 +87,11 @@ node tests/e2e.mjs               # Ganze Seite im Browser: Formulare, Warenkorb,
 - [ ] Versicherungsumfang und Art der Altersprüfung belegen, sonst Texte weiter abschwächen.
 - [ ] Beteiligungsmodell öffentlich nennen oder bewusst bei „individuell“ bleiben.
 - [ ] Nichts aus der Lovable-Übergabedatei ins Repo: Sie ist vertraulich und dieses Repo ist öffentlich.
+
+## Wichtig nach Änderungen an CSS oder JS
+
+Alle HTML-Seiten laden `styles.css`, `main.js` usw. mit einer Versionsnummer (`?v=20261214c`).
+Wer eine CSS- oder JS-Datei ändert, setzt die Nummer in allen HTML-Dateien neu, sonst zeigen
+Handys noch die alte Gestaltung mit dem neuen Inhalt:
+
+    cd web/vxbes && V=$(date +%Y%m%d%H%M) && sed -i -E "s/\?v=[0-9a-z]+/?v=$V/g" *.html shop/*.html

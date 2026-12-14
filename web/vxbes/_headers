@@ -12,3 +12,7 @@
   Cache-Control: public, max-age=2592000
 /shop/produkte.json
   Cache-Control: no-cache
+/*.css
+  Cache-Control: public, max-age=0, must-revalidate
+/*.js
+  Cache-Control: public, max-age=0, must-revalidate

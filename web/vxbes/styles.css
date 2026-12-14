@@ -555,3 +555,23 @@ input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 14px
   .netmap .city text, .netmap .lux, .netmap .riv, .netmap .scale text { font-size: 19px; }
   .netmap .pin.next circle { r: 12; }
 }
+
+/* Handy: lange Kartenlisten werden zu Wisch-Reihen (wie in einer App), Formular-Tabs als 2x2-Raster */
+@media (max-width: 620px) {
+  #tech, #spots {
+    display: grid; grid-template-columns: none; grid-auto-flow: column; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 calc(-1 * var(--pad, 20px)); padding: 4px var(--pad, 20px) 14px; scroll-padding: 0 var(--pad, 20px); scrollbar-width: none;
+  }
+  #tech::-webkit-scrollbar, #spots::-webkit-scrollbar { display: none; }
+  #tech { grid-auto-columns: 80%; }
+  #spots { grid-template-rows: repeat(2, auto); grid-auto-columns: 46%; }
+  #tech > *, #spots > * { scroll-snap-align: start; }
+  .swipe-hint { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .swipe-hint::after { content: "→"; color: var(--pink); animation: swipeNudge 1.6s ease-in-out infinite; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  .tab { padding: 12px 10px; text-align: center; }
+}
+.swipe-hint { display: none; }
+@keyframes swipeNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .swipe-hint::after { animation: none; } }
+#spots h3 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
