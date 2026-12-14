@@ -8,7 +8,7 @@
   const finePointer = matchMedia("(pointer: fine)").matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const MAIL = "jk24vapes@gmail.com";
+  const MAIL = "info@vxbes.de";
 
   /* ---------- Icons (eine Quelle, damit das HTML schlank bleibt) ---------- */
   const P = {

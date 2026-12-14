@@ -8,7 +8,7 @@
 <h1>Widerrufsbelehrung</h1>
 <h2>Widerrufsrecht</h2>
 <p>Du hast das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem du oder ein von dir benannter Dritter, der nicht der Beförderer ist, die Waren in Besitz genommen hast bzw. hat. Bei mehreren Waren, die getrennt geliefert werden, beginnt die Frist mit Erhalt der letzten Ware.</p>
-<p>Um dein Widerrufsrecht auszuüben, musst du uns (VXBES, Inhaber Janek Lübeck, Palmatiusstraße 5, 54292 Trier, Telefon 0174 9313530, E-Mail jk24vapes@gmail.com) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über deinen Entschluss, diesen Vertrag zu widerrufen, informieren. Du kannst dafür das beigefügte Muster-Widerrufsformular oder den Widerrufsbutton unten verwenden, was jedoch nicht vorgeschrieben ist.</p>
+<p>Um dein Widerrufsrecht auszuüben, musst du uns (VXBES, Inhaber Janek Lübeck, Palmatiusstraße 5, 54292 Trier, Telefon 0174 9313530, E-Mail info@vxbes.de) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über deinen Entschluss, diesen Vertrag zu widerrufen, informieren. Du kannst dafür das beigefügte Muster-Widerrufsformular oder den Widerrufsbutton unten verwenden, was jedoch nicht vorgeschrieben ist.</p>
 <p>Zur Wahrung der Widerrufsfrist reicht es aus, dass du die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absendest.</p>
 <h2>Folgen des Widerrufs</h2>
 <p>Wenn du diesen Vertrag widerrufst, haben wir dir alle Zahlungen, die wir von dir erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass du eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt hast), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über deinen Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das du bei der ursprünglichen Transaktion eingesetzt hast, es sei denn, mit dir wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden dir wegen dieser Rückzahlung Entgelte berechnet. Wir können die Rückzahlung verweigern, bis wir die Waren wieder zurückerhalten haben oder bis du den Nachweis erbracht hast, dass du die Waren zurückgesandt hast, je nachdem, welches der frühere Zeitpunkt ist.</p>
@@ -33,14 +33,14 @@ document.getElementById("wf").addEventListener("submit", async (e) => {
   try { const r = await fetch("/api/anfrage", { method: "POST", body: fd }); if (!r.ok) throw 0;
     f.reset(); m.className = "hint form-msg ok"; m.textContent = "Dein Widerruf ist eingegangen. Eingang: " + new Date().toLocaleString("de-DE") + ". Bitte mach dir einen Screenshot.";
   } catch { const b = [...fd].filter(([k]) => k !== "website").map(([k, v]) => k + ": " + v).join("\n");
-    location.href = "mailto:jk24vapes@gmail.com?subject=" + encodeURIComponent("Widerruf") + "&body=" + encodeURIComponent(b);
+    location.href = "mailto:info@vxbes.de?subject=" + encodeURIComponent("Widerruf") + "&body=" + encodeURIComponent(b);
     m.className = "hint form-msg"; m.textContent = "Dein E-Mail-Programm öffnet sich mit dem fertigen Widerruf. Bitte absenden."; }
 });
 </script>
 
 <h2>Muster-Widerrufsformular</h2>
 <p>(Wenn du den Vertrag widerrufen willst, dann fülle bitte dieses Formular aus und sende es zurück.)</p>
-<p>An VXBES, Inhaber Janek Lübeck, Palmatiusstraße 5, 54292 Trier, E-Mail: jk24vapes@gmail.com</p>
+<p>An VXBES, Inhaber Janek Lübeck, Palmatiusstraße 5, 54292 Trier, E-Mail: info@vxbes.de</p>
 <p>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)<br>
 — Bestellt am (*)/erhalten am (*)<br>— Name des/der Verbraucher(s)<br>— Anschrift des/der Verbraucher(s)<br>
 — Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)<br>— Datum<br>(*) Unzutreffendes streichen.</p>

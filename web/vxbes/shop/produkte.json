@@ -12,7 +12,7 @@
       "frei_ab": 7500,
       "beispiel": true
     },
-    "kontakt_email": "jk24vapes@gmail.com",
+    "kontakt_email": "info@vxbes.de",
     "kasse": "anfrage",
     "mwst_satz": 19,
     "vorbestellung": {
@@ -24,7 +24,7 @@
     "hersteller": {
       "name": "VXBES – Inhaber Janek Lübeck",
       "adresse": "Palmatiusstraße 5, 54292 Trier, Deutschland",
-      "email": "jk24vapes@gmail.com",
+      "email": "info@vxbes.de",
       "_hinweis": "Wer unter eigener Marke verkauft, gilt nach GPSR als Hersteller. Pro Produkt mit eigenem hersteller-Feld überschreibbar."
     }
   },
