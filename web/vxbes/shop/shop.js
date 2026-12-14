@@ -184,8 +184,8 @@
     $("#back").addEventListener("click", () => { step = 1; renderCart(); });
     const pre = $("#legalPre"); pre.hidden = false;
     if (S.kasse === "anfrage") {
-      pre.innerHTML = `Das ist eine <b>unverbindliche Vorbestellungs-Anfrage</b>. Wir bestätigen sie per E-Mail mit Zahlungsinfos; erst dann kommt der Kauf zustande. Es gelten unsere <a href="agb.html">AGB</a>, dein <a href="widerruf.html">Widerrufsrecht</a> bleibt unberührt. <a href="../datenschutz.html">Datenschutz</a>.`;
-      btn.textContent = "Vorbestellung anfragen";
+      pre.innerHTML = `Mit Klick auf „Vorbestellung unverbindlich anfragen“ schickst du uns nur eine Anfrage. Du bist noch nicht gebunden. Wir schicken dir per E-Mail ein Angebot mit Gesamtpreis und Bankdaten. Der Vertrag kommt erst zustande, wenn du innerhalb von 7 Tagen überweist. Es gelten unsere <a href="agb.html">AGB</a>, das <a href="widerruf.html">Widerrufsrecht</a> und die <a href="../datenschutz.html">Datenschutzerklärung</a>.`;
+      btn.textContent = "Vorbestellung unverbindlich anfragen";
     } else {
       pre.innerHTML = `Mit Klick auf „Zahlungspflichtig bestellen“ kaufst du verbindlich. Es gelten unsere <a href="agb.html">AGB</a>. Dein <a href="widerruf.html">Widerrufsrecht</a> bleibt unberührt. Danach geht es weiter zu Stripe zur Zahlung. <a href="../datenschutz.html">Datenschutz</a>.`;
       btn.textContent = "Zahlungspflichtig bestellen";

@@ -182,7 +182,7 @@ try {
     assert.equal(await page.textContent("#cartCount"), "1");
     assert.equal(txt(await page.textContent("#total")), "63,95 €");
     await page.click("#checkout");
-    assert.equal(await page.textContent("#checkout"), "Vorbestellung anfragen");
+    assert.equal(await page.textContent("#checkout"), "Vorbestellung unverbindlich anfragen");
     assert.match(await page.textContent("#lines"), /spätestens bis 05\.03\.2027/);
     await page.fill("#orderForm [name=Name]", "Lea Test");
     await page.fill("#orderForm [name='E-Mail']", "lea@example.org");
