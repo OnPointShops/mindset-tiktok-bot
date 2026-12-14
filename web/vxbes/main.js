@@ -120,6 +120,93 @@
     } finally { btn.disabled = false; }
   }));
 
+  /* ---------- Live-Status: rechnet mit deutscher Zeit, egal wo der Besucher ist ---------- */
+  const berlinNow = () => {
+    const parts = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date());
+    const get = (t) => +parts.find((p) => p.type === t).value;
+    return get("hour") + get("minute") / 60;
+  };
+  const paintOpen = () => $$(".open-now[data-open]").forEach((el) => {
+    const [a, b] = el.dataset.open.split("-").map(Number), t = berlinNow(), open = t >= a && t < b;
+    el.classList.toggle("is-open", open);
+    el.textContent = b - a >= 24 ? "Jetzt geöffnet · rund um die Uhr"
+      : open ? `Jetzt geöffnet · bis ${b} Uhr` : `Gerade geschlossen · öffnet um ${a} Uhr`;
+  });
+  paintOpen(); setInterval(paintOpen, 60000);
+
+  /* ---------- Netzkarte: Flüsse zeichnen sich, Orte füllen das Wunsch-Formular vor ---------- */
+  const map = $(".netmap");
+  if (map) {
+    if (reduce) map.classList.add("drawn");
+    else new IntersectionObserver(([en], o) => { if (en.isIntersecting) { map.classList.add("drawn"); o.disconnect(); } }, { threshold: 0.3 }).observe(map);
+    $$(".pin[data-plz]", map).forEach((pin) => pin.addEventListener("click", () => {
+      const f = $("#wunsch"); if (!f) return;
+      f.elements.PLZ.value = pin.dataset.plz;
+      f.elements.Ort.value = $("text", pin).textContent;
+    }));
+  }
+
+  /* ---------- Flächen-Check: drei Fragen, eine ehrliche erste Einschätzung ---------- */
+  const fc = $("#fcheck");
+  if (fc) {
+    const pick = {};
+    const meter = $(".fmeter i", fc), text = $(".ftext", fc), send = $("#fsend", fc);
+    $$(".fq", fc).forEach((g) => $$("button", g).forEach((b) => {
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => {
+        $$("button", g).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        pick[g.dataset.q] = b;
+        const done = ["lage", "frequenz", "zeit"].every((k) => pick[k]);
+        const score = Object.values(pick).reduce((s, x) => s + +x.dataset.v, 0);
+        meter.style.setProperty("--fm", done ? Math.round(35 + (score - 3) / 5 * 65) + "%" : Object.keys(pick).length * 12 + "%");
+        if (!done) return;
+        text.innerHTML = score >= 7 ? "Sehr gute Chancen.<small>Genau solche Flächen suchen wir.</small>"
+          : score >= 5 ? "Gute Chancen.<small>Wir schauen uns die Fläche gerne an.</small>"
+          : "Wir prüfen das gern.<small>Auch ruhigere Lagen können passen, zum Beispiel mit Stammkundschaft.</small>";
+        send.disabled = false;
+      });
+    }));
+    send.addEventListener("click", () => {
+      const f = $("#flaeche"); if (!f) return;
+      showTab("flaeche");
+      const lage = pick.lage.dataset.l;
+      if (lage) f.elements.Lage.value = lage;
+      const line = "Flächen-Check: " + [pick.lage.dataset.t || pick.lage.textContent, pick.frequenz.textContent + " Menschen am Tag", pick.zeit.textContent].join(" · ");
+      const ta = f.elements.Beschreibung;
+      ta.value = ta.value.replace(/^Flächen-Check:.*\n?/, "");
+      ta.value = line + (ta.value ? "\n" + ta.value : "\n");
+      $("#service").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+      setTimeout(() => f.elements.Name.focus({ preventScroll: true }), reduce ? 0 : 700);
+    });
+  }
+
+  /* ---------- Streetwear-Teaser: liest dieselbe Produktliste wie der Shop ---------- */
+  const rail = $("#dropRail");
+  if (rail) {
+    const want = ["crown-splash-hoodie", "split-hoodie", "big-x-tee", "trucker-cap"];
+    const euro = (c) => (c / 100).toLocaleString("de-DE", { style: "currency", currency: "EUR" });
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    fetch("shop/produkte.json").then((r) => r.json()).then((d) => {
+      const all = (d.produkte || []).filter((p) => p.status !== "aus" && p.farben && p.farben[0] && p.farben[0].foto);
+      const list = [...want.map((id) => all.find((p) => p.id === id)).filter(Boolean), ...all].filter((p, i, a) => a.indexOf(p) === i).slice(0, 4);
+      if (!list.length) throw 0;
+      rail.innerHTML = list.map((p) => `<a class="drop-item reveal" href="shop/index.html#drop">
+        <figure><img src="${esc(p.farben[0].foto.replace(/^\.\.\//, ""))}" alt="${esc(p.name)}" loading="lazy" decoding="async">${p.status === "vorbestellung" ? '<span class="flag">Vorbestellen</span>' : ""}</figure>
+        <div class="meta"><b>${esc(p.name)}</b><span>${euro(p.preis)}</span></div></a>`).join("");
+      if (!CSS.supports("animation-timeline: view()")) $$(".reveal", rail).forEach((el) => el.classList.add("in"));
+    }).catch(() => { const s = $("#streetwear"); if (s) s.hidden = true; });
+  }
+
+  /* ---------- Aktionsleiste fürs Handy ---------- */
+  const act = $(".actbar");
+  if (act) {
+    const busy = new Set();
+    const io = new IntersectionObserver((es) => es.forEach((en) => en.isIntersecting ? busy.add(en.target) : busy.delete(en.target)) || tick(), { threshold: 0.05 });
+    ["#service", "#kontakt", "footer"].forEach((s) => { const el = $(s); if (el) io.observe(el); });
+    const tick = () => act.classList.toggle("show", scrollY > innerHeight * 0.7 && busy.size === 0);
+    addEventListener("scroll", tick, { passive: true }); tick();
+  }
+
   const y = $("#year"); if (y) y.textContent = new Date().getFullYear();
 
   /* ---------- Scroll-Reveal-Fallback (Browser ohne animation-timeline) ---------- */

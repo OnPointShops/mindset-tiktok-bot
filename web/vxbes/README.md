@@ -10,6 +10,9 @@ Reines HTML, CSS und JavaScript: kein Build-Schritt, kein Framework, keine laufe
 | `index.html` | Startseite, clean: Standorte, Fläche anbieten, Schritte, Technik, Prämie, Service-Formulare, FAQ, Kontakt |
 | `shop/` | Streetwear-Shop im Graffiti-Stil (Vorbestellung, Warenkorb, Kasse). `noindex`, rechtlich noch nicht freigegeben |
 | `shop/produkte.json` | **Die eine Datei mit allen Shop-Daten**: Produkte, Preise (in Cent), Farben, Größen, Versand, Termine, Kassen-Modus |
+| Startseite, Teil „Streetwear“ | Zeigt 4 Artikel aus `produkte.json` (Liste `want` in `main.js`). Neue Preise oder Fotos erscheinen dort automatisch |
+| Startseite, Live-Status | Öffnungszeiten stehen als `data-open="11-23"` an der Standortkarte in `index.html` (`0-24` = rund um die Uhr) |
+| Startseite, Netzkarte | SVG in `index.html`. Neuer Standort: Punkt mit Klasse `pin live` kopieren und Lage anpassen |
 | `shop/agb.html`, `widerruf.html`, `versand.html`, `danke.html` | Rechtstexte des Shops (Entwurf, pink markiert) und Danke-Seite nach Zahlung |
 | `functions/api/anfrage.js` | Schickt Formulare und Vorbestellungen per Mail (Resend), Fotos als Anhang |
 | `functions/api/checkout.js` | Startet Stripe-Zahlung; Preise kommen immer vom Server, nie aus dem Browser |

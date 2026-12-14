@@ -101,15 +101,40 @@ try {
   }
 
   console.log("Alle internen Links erreichbar");
+  // SVG-Links (Netzkarte) liefern href als Objekt, daher die Umrechnung in eine echte Adresse.
   await test("kein toter interner Link", async () => {
     const gesehen = new Set(), tot = [];
     for (const s of seiten) {
       const { page, ctx } = await seite(urlA, s);
-      const links = await page.evaluate(() => [...document.querySelectorAll("a[href], img[src], link[href], script[src]")].map((e) => e.href || e.src).filter((u) => u.startsWith(location.origin)));
+      const links = await page.evaluate(() => [...document.querySelectorAll("a[href], img[src], link[href], script[src]")].map((e) => (e.href && typeof e.href === "object" ? new URL(e.href.baseVal, location.href).href : e.href || e.src)).filter((u) => u.startsWith(location.origin)));
       for (const l of links) { const u = l.split("#")[0]; if (gesehen.has(u)) continue; gesehen.add(u); const r = await fetch(u).catch((e) => ({ status: "Fehler " + e.message })); if (typeof r.status !== "number" || r.status >= 400) tot.push(`${u} (${r.status}) auf ${s}`); }
       await ctx.close();
     }
     assert.deepEqual(tot, []);
+  });
+
+  console.log("Hauptseite: Upgrades");
+  await test("Flächen-Check füllt das Anfrageformular vor", async () => {
+    const { page, ctx } = await seite(urlA, "/");
+    for (const q of ["lage", "frequenz", "zeit"]) await page.click(`#fcheck [data-q=${q}] button:nth-of-type(3)`);
+    assert.match(await page.textContent("#fcheck .ftext"), /Chancen|prüfen/);
+    await page.click("#fsend");
+    assert.equal(await page.inputValue("#flaeche select[name=Lage]"), "Außen");
+    assert.match(await page.inputValue("#flaeche textarea"), /^Flächen-Check: Draußen, offen · über 200 Menschen am Tag · rund um die Uhr/);
+    await ctx.close();
+  });
+  await test("Streetwear-Teaser zeigt 4 Artikel aus dem Katalog", async () => {
+    const { page, ctx } = await seite(urlA, "/");
+    await page.waitForSelector("#dropRail .drop-item");
+    assert.equal(await page.locator("#dropRail .drop-item").count(), 4);
+    assert.match(await page.textContent("#dropRail"), /€/);
+    await ctx.close();
+  });
+  await test("Live-Status steht an beiden Standorten", async () => {
+    const { page, ctx } = await seite(urlA, "/");
+    const t = await page.locator(".open-now").allTextContents();
+    assert.equal(t.length, 2); assert.match(t[0], /rund um die Uhr/); assert.match(t[1], /geöffnet|geschlossen/);
+    await ctx.close();
   });
 
   console.log("Hauptseite: Formulare");
