@@ -50,8 +50,16 @@ export async function onRequestPost({ request, env }) {
   const g = (kat.einstellungen && kat.einstellungen.gewinnspiel) || {};
   // Testlauf: Solange aktiv=false ist, darf nur, wer den geheimen Schlüssel kennt (Link ?test=<GEWINNSPIEL_EXPORT_KEY>),
   // das Formular absenden. So lässt sich alles echt testen, bevor Besucher mitmachen können.
-  const testlauf = !g.aktiv && Boolean(env.GEWINNSPIEL_EXPORT_KEY) && d.test === env.GEWINNSPIEL_EXPORT_KEY;
-  if (!g.aktiv && !testlauf) return json(403, { fehler: "Das Gewinnspiel läuft gerade nicht." });
+  // Leerzeichen am Rand abschneiden: Beim Einfügen am Handy rutscht leicht eins mit in den Schlüssel.
+  const schluessel = String(env.GEWINNSPIEL_EXPORT_KEY || "").trim();
+  const versuch = String(d.test || "").trim();
+  const testlauf = !g.aktiv && Boolean(schluessel) && versuch === schluessel;
+  if (!g.aktiv && !testlauf) {
+    // Wer einen Testschlüssel mitschickt, bekommt einen genauen Grund, damit sich der Test ohne Rätselraten einrichten lässt.
+    if (versuch && !schluessel) return json(403, { fehler: "Testlauf: Der Schlüssel GEWINNSPIEL_EXPORT_KEY ist auf dem Server nicht hinterlegt." });
+    if (versuch) return json(403, { fehler: "Testlauf: Der Schlüssel im Link passt nicht zu GEWINNSPIEL_EXPORT_KEY." });
+    return json(403, { fehler: "Das Gewinnspiel läuft gerade nicht." });
+  }
   if (g.ende && Date.now() > Date.parse(g.ende)) return json(403, { fehler: "Das Gewinnspiel ist beendet." });
   if (!env.DATEN || !env.RESEND_API_KEY) return json(503, { fehler: "Anmeldung ist noch nicht eingerichtet." });
 
@@ -131,7 +139,7 @@ export async function onRequestGet({ request, env }) {
 
   const ex = url.searchParams.get("export");
   if (ex) {
-    if (!env.GEWINNSPIEL_EXPORT_KEY || ex !== env.GEWINNSPIEL_EXPORT_KEY) return json(403, { fehler: "Kein Zugriff." });
+    if (!String(env.GEWINNSPIEL_EXPORT_KEY || "").trim() || String(ex || "").trim() !== String(env.GEWINNSPIEL_EXPORT_KEY).trim()) return json(403, { fehler: "Kein Zugriff." });
     const zeilen = [["email", "vorname", "lieblingsteil", "newsletter", "angemeldet", "bestaetigt", "abgemeldet", "test"]];
     let cursor;
     do {
