@@ -285,3 +285,29 @@ img.foto { width: 100%; height: 100%; object-fit: cover; display: block; backgro
   .nav .nav-sub { font-size: 14px; }
   .nav .cart-btn { width: 42px; height: 42px; }
 }
+
+/* Mitmachen-Leiste direkt unter dem Kopf: Voting, Gewinnspiel, Instagram sofort sichtbar */
+.wall-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn span[data-i] { width: 18px; height: 18px; display: inline-grid; }
+.hub { padding: 46px 0 10px; }
+.hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .hub-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+.hub-card { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card);
+  color: #fff; text-decoration: none; transition: border-color .3s, transform .4s var(--ease), box-shadow .4s; }
+.hub-card:hover { border-color: var(--pink); transform: translateY(-4px); box-shadow: 0 14px 40px rgba(255,45,122,.18); }
+.hub-card.hot { border-color: rgba(255,45,122,.55); background: linear-gradient(135deg, rgba(255,45,122,.18), var(--card) 65%); }
+.hub-i { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: rgba(255,45,122,.12); color: var(--pink); }
+.hub-i svg { width: 26px; height: 26px; }
+.hub-card small { display: block; color: var(--pink); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.hub-card b { display: block; font-size: 16px; margin: 4px 0 2px; line-height: 1.3; }
+.hub-card em { font-style: normal; font-size: 13px; color: var(--muted); }
+.hub-card.hot .hub-i { animation: wackel 3.2s ease-in-out infinite; }
+@keyframes wackel { 0%, 86%, 100% { transform: rotate(0); } 90% { transform: rotate(-10deg); } 94% { transform: rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .hub-card.hot .hub-i { animation: none; } }
+.win-soon { text-align: center; justify-items: center; }
+.win-soon h3 { font-size: 30px; font-weight: 400; margin: 4px 0 0; }
+.win-soon p { color: var(--muted); margin: 0 0 6px; }
+.win-soon .btn { width: 100%; justify-content: center; }
+button.pick { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; }
+button.pick:hover .pick-pic { border-color: var(--pink); }
+.win-form[hidden], .hub[hidden] { display: none; }

@@ -273,12 +273,23 @@ try {
     assert.equal((await fetch(urlA + "/api/gewinnspiel?export=falsch")).status, 403);
     await ctx.close();
   });
-  await test("Gewinnspiel aus: Abschnitt versteckt, Server lehnt ab", async () => {
+  await test("Gewinnspiel aus: Ankündigung ohne Formular, Server lehnt ab", async () => {
     const { page, ctx } = await seite(urlB, "/shop/");
-    assert.equal(await page.locator("#gewinnspiel").isHidden(), true);
+    assert.equal(await page.locator("#winSoon").isVisible(), true);
+    assert.equal(await page.locator("#winForm").isHidden(), true);
+    assert.match(await page.textContent("#hubWinTag"), /bald/);
     const r = await fetch(urlB + "/api/gewinnspiel", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
     assert.equal(r.status, 403);
     await ctx.close();
+  });
+
+  await test("Instagram und Facebook auf Hauptseite und Shop verlinkt", async () => {
+    for (const pfad of ["/", "/shop/"]) {
+      const { page, ctx } = await seite(urlA, pfad);
+      assert.ok(await page.locator('a[href*="instagram.com/vxbes_trier"]').count() >= 1, pfad + " ohne Instagram");
+      assert.ok(await page.locator('a[href*="facebook.com"]').count() >= 1, pfad + " ohne Facebook");
+      await ctx.close();
+    }
   });
 
   console.log("Shop mit Kasse 'stripe'");

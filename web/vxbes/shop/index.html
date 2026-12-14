@@ -12,8 +12,8 @@
 <meta property="og:image" content="https://vxbes.de/img/og-shop.jpg">
 <link rel="icon" href="../favicon.png">
 <link rel="preload" href="../fonts/PermanentMarker.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=202612141935">
-<link rel="stylesheet" href="shop.css?v=202612141935">
+<link rel="stylesheet" href="../styles.css?v=202612141944">
+<link rel="stylesheet" href="shop.css?v=202612141944">
 </head>
 <body class="street">
 <div class="progress" aria-hidden="true"></div>
@@ -25,7 +25,7 @@
       <li><a href="#drop">Drop 01</a></li>
       <li><a href="#lookbook">Lookbook</a></li>
       <li><a href="#voting">Voting</a></li>
-      <li><a href="#gewinnspiel" id="navWin" hidden>Gewinnspiel</a></li>
+      <li><a href="#gewinnspiel" id="navWin">Gewinnspiel</a></li>
       <li><a href="#faq-shop">Versand &amp; Fragen</a></li>
       <li class="home-li"><a href="../index.html">← Zurück zu vxbes.de</a></li>
     </ul>
@@ -50,7 +50,7 @@
       <img class="spray-logo" src="../img/vxbes-graffiti-logo.webp" alt="VXBES – More than Vibes." width="1200" height="600" fetchpriority="high">
       <p class="marker claim">Crown it. <span>X</span> it. Wear it.</p>
       <p class="lead">Streetwear aus Trier. Krone, X, Sprühfarbe. Limitierte Drops statt Massenware.</p>
-      <a class="btn btn-pink can-btn magnetic" href="#drop">Zum Drop ↓</a>
+      <div class="wall-cta"><a class="btn btn-pink can-btn magnetic" href="#drop">Zum Drop ↓</a><a class="btn btn-ghost can-btn" href="#voting"><span data-i="heart"></span> Abstimmen</a></div>
     </div>
   </section>
 
@@ -62,6 +62,14 @@
       <span>VXBES ✕</span><span>JETZT VORBESTELLEN ✕</span><span>VXBES ✕</span><span>JETZT VORBESTELLEN ✕</span><span>VXBES ✕</span><span>JETZT VORBESTELLEN ✕</span><span>VXBES ✕</span><span>JETZT VORBESTELLEN ✕</span>
     </div></div>
   </div>
+
+  <section class="hub" id="mitmachen" aria-label="Mitmachen">
+    <div class="wrap hub-grid">
+      <a class="hub-card" href="#voting"><span class="hub-i" data-i="heart"></span><span><small>Community-Voting</small><b>Du entscheidest, was gedruckt wird</b><em>Herz an dein Lieblingsteil →</em></span></a>
+      <a class="hub-card hot" href="#gewinnspiel"><span class="hub-i" data-i="gift"></span><span><small id="hubWinTag">Gewinnspiel</small><b>Gewinn dein Lieblingsteil</b><em id="hubWinCta">Gleich mitmachen →</em></span></a>
+      <a class="hub-card" href="https://www.instagram.com/vxbes_trier/" target="_blank" rel="noopener"><span class="hub-i" data-i="insta"></span><span><small>Instagram</small><b>@vxbes_trier</b><em>Drops &amp; Gewinner zuerst sehen ↗</em></span></a>
+    </div>
+  </section>
 
   <section id="drop">
     <div class="wrap">
@@ -113,13 +121,20 @@
     </div>
   </section>
 
-  <section id="gewinnspiel" hidden>
+  <section id="gewinnspiel">
     <div class="wrap win">
       <div class="win-copy">
         <span class="eyebrow">Gewinnspiel</span>
         <h2 class="marker" style="font-weight:400" id="winHead">Abonnier den Newsletter und gewinn dein <span class="pink">Lieblingsteil.</span></h2>
         <p class="lead" id="winLead"></p>
         <div class="win-pick" id="winPick" role="radiogroup" aria-label="Dein Lieblingsteil"></div>
+      </div>
+      <div class="win-form card win-soon" id="winSoon" hidden>
+        <span class="hub-i" data-i="gift"></span>
+        <h3 class="marker">Startet in Kürze</h3>
+        <p>Das Gewinnspiel ist in Vorbereitung. Stimm schon jetzt für dein Lieblingsteil ab und folg uns, dann verpasst du den Start nicht.</p>
+        <a class="btn btn-pink" href="https://www.instagram.com/vxbes_trier/" target="_blank" rel="noopener"><span data-i="insta"></span> @vxbes_trier folgen</a>
+        <a class="btn btn-ghost" href="#voting"><span data-i="heart"></span> Jetzt abstimmen</a>
       </div>
       <form class="win-form card" id="winForm" novalidate>
         <p class="win-vorschau" id="winVorschau" hidden>Vorschau: Das Gewinnspiel ist noch nicht gestartet. Absenden ist gesperrt.</p>
@@ -207,11 +222,12 @@
 <footer>
   <div class="wrap legal-line" style="margin:0;border:0;padding:0">
     <span>© <span id="year">2026</span> VXBES Streetwear · More than Vibes.</span>
+    <div class="social" aria-label="VXBES in sozialen Netzwerken"><a href="https://www.instagram.com/vxbes_trier/" target="_blank" rel="noopener" aria-label="VXBES auf Instagram"><span data-i="insta"></span></a><a href="https://www.facebook.com/share/1DPmWwskj6/" target="_blank" rel="noopener" aria-label="VXBES auf Facebook"><span data-i="fb"></span></a></div>
     <span><a href="../index.html">Über das Unternehmen</a> · <a href="agb.html">AGB</a> · <a href="widerruf.html">Widerruf</a> · <a href="versand.html">Versand &amp; Zahlung</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></span>
   </div>
 </footer>
 
-<script src="../main.js?v=202612141935" defer></script>
-<script src="shop.js?v=202612141935" defer></script>
+<script src="../main.js?v=202612141944" defer></script>
+<script src="shop.js?v=202612141944" defer></script>
 </body>
 </html>

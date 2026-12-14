@@ -575,3 +575,16 @@ input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 14px
 @keyframes swipeNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .swipe-hint::after { animation: none; } }
 #spots h3 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+
+/* Social-Links (nur Verlinkung, kein eingebetteter Feed: so lädt die Seite nichts von Meta und bleibt ohne Tracking) */
+.social { display: flex; gap: 10px; margin-top: 18px; }
+.social a { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: #fff; transition: border-color .3s, color .3s, transform .3s; }
+.social a:hover { border-color: var(--pink); color: var(--pink); transform: translateY(-2px); }
+.social svg { width: 19px; height: 19px; }
+.legal-line .social { margin-top: 0; }
+.drop-win { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 16px 20px; border-radius: var(--radius); border: 1px solid rgba(255,45,122,.5);
+  background: linear-gradient(135deg, rgba(255,45,122,.16), transparent 70%); color: #fff; text-decoration: none; transition: border-color .3s, transform .3s; }
+.drop-win:hover { border-color: var(--pink); transform: translateY(-2px); }
+.drop-win .icon { flex: 0 0 auto; margin: 0; color: var(--pink); }
+.drop-win small { display: block; color: var(--pink); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.drop-win b { font-size: 15px; }

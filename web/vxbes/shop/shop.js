@@ -343,7 +343,11 @@
   const loadVotes = () => fetch("/api/vote", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => {
     if (!j || !j.stimmen) throw 0;
     votes = j; renderGrid(); paintVotes();
-  }).catch(() => { votes = null; $("#voting").hidden = true; const l = $('a[href="#voting"]'); if (l) l.parentElement.hidden = true; });
+  }).catch(() => {
+    // Ohne Speicher keine Zahlen: Abschnitt bleibt sichtbar, sagt aber ehrlich, dass es gleich losgeht
+    votes = null;
+    $("#rank").innerHTML = `<li class="rank-leer">Das Voting startet in Kürze. Schau dir schon mal die Teile an und merk dir deinen Favoriten.</li>`;
+  });
 
   const toast = (t) => {
     let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
@@ -357,8 +361,16 @@
   const renderWin = () => {
     const g = S.gewinnspiel || {}, vorschau = new URLSearchParams(location.search).has("vorschau");
     const offen = g.aktiv && !(g.ende && Date.now() > Date.parse(g.ende));
-    if (!offen && !vorschau) return;
-    $("#gewinnspiel").hidden = false; $("#navWin").hidden = false;
+    if (!offen && !vorschau) {
+      // Noch nicht gestartet: Ankündigung statt Formular. Es werden keine Daten abgefragt.
+      $("#winForm").hidden = true; $("#winSoon").hidden = false;
+      $("#winHead").innerHTML = `Gewinn dein <span class="pink">Lieblingsteil.</span>`;
+      $("#hubWinTag").textContent = "Gewinnspiel · bald"; $("#hubWinCta").textContent = "Infos ansehen →";
+      $("#winLead").textContent = `Bald verlosen wir ${g.anzahl || 1} × dein Lieblingsteil aus dem Drop, in deiner Größe und versandkostenfrei. Teilnahme ab 18, kostenlos, ohne Kauf.`;
+      $("#winPick").innerHTML = P.filter((p) => p.status !== "bald").map((p) => `<button type="button" class="pick" data-open="${esc(p.id)}"><span class="pick-pic">${mockup(p)}</span><span class="pick-n">${esc(p.name)}</span></button>`).join("");
+      $$("#winPick [data-open]").forEach((b) => b.addEventListener("click", () => openProduct(b.dataset.open)));
+      return;
+    }
     $("#winVorschau").hidden = offen;
     const ende = g.ende ? new Date(g.ende).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }) : "";
     // Kopplung offen benennen (Vorprüfung recht, OLG Frankfurt 6 U 6/19): Überschrift, Untertitel, eigenes Pflicht-Häkchen
