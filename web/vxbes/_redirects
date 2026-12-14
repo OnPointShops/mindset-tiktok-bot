@@ -16,6 +16,8 @@
 /events           /#kontakt             301
 /crew             /shop/                301
 /shop             /shop/                301
+/shop/unternehmen /                     301
+/unternehmen      /                     301
 /merch            /shop/                301
 /merch.html       /shop/                301
 /agb              /shop/agb             301

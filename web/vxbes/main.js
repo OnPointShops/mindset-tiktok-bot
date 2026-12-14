@@ -4,6 +4,7 @@
    Jeder Effekt schaltet sich ab, wenn das Gerät "Bewegung reduzieren" verlangt. */
 (() => {
   "use strict";
+  document.documentElement.classList.add("js"); // erst jetzt dürfen Einblend-Effekte Inhalte verstecken
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(pointer: fine)").matches;
   const $ = (s, r = document) => r.querySelector(s);
@@ -120,7 +121,7 @@
       if (files.length) lines.push("", "(Fotos bitte an diese E-Mail anhängen)");
       lines.push("", "Gesendet über vxbes.de · " + new Date().toLocaleString("de-DE"));
       location.href = `mailto:${MAIL}?subject=${encodeURIComponent("VXBES · " + f.dataset.subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-      say(`Dein E-Mail-Programm öffnet sich mit der fertigen Nachricht. Falls nicht: ${MAIL}`);
+      say(`Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Falls nicht: ${MAIL}`);
     } finally { btn.disabled = false; }
   }));
 
@@ -228,7 +229,7 @@
     const el = en.target, end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || "";
     countIO.unobserve(el);
     if (reduce) return;
-    const t0 = performance.now(), dur = 1400;
+    const t0 = performance.now(), dur = 700;
     const tick = (t) => {
       const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
       el.textContent = fmt(end * e, dec) + suf;

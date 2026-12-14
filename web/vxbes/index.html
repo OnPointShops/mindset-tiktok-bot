@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VXBES · 24/7 Verkaufsautomaten in Trier &amp; Umgebung</title>
 <meta name="claude:search" content="Website der Marke VXBES für 24/7 Verkaufsautomaten in der Region Trier. Dunkles, cleanes Design mit pinkem X, Neon-Rauch und Scroll-Effekten; zeigt Live-Standorte, ein Angebot für Flächengeber, FAQ und Service-Formulare. Dazu eine Streetwear-Seite im Graffiti-Stil.">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://vxbes.de/img/og.jpg">
 <link rel="icon" href="favicon.png">
 <link rel="preload" href="fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612142016">
+<link rel="stylesheet" href="styles.css?v=202612142023">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"VXBES","url":"https://vxbes.de/","telephone":"+491749313530","email":"info@vxbes.de",
  "address":{"@type":"PostalAddress","streetAddress":"Palmatiusstraße 5","postalCode":"54292","addressLocality":"Trier","addressCountry":"DE"},
@@ -119,13 +119,13 @@
           <div class="loc-body">
             <h3>Restaurant Café Tarforst</h3>
 <p class="open-now" data-open="11-23"></p>
-            <p class="addr">Trier-Tarforst · <a class="pink" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+Caf%C3%A9+Tarforst+Trier" target="_blank" rel="noopener">Route planen ↗</a></p>
+            <p class="addr">Kohlenstraße 64, Trier-Tarforst · <a class="pink" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kohlenstra%C3%9Fe+64%2C+Trier" target="_blank" rel="noopener">Route planen ↗</a></p>
             <p>Im Restaurant, während der Öffnungszeiten erreichbar.</p>
             <div class="chips"><span class="chip">Täglich 11–23 Uhr</span><span class="chip">Bargeld möglich</span><span class="chip">Gängige Kartenzahlung</span></div>
           </div>
         </article>
       </div>
-      <p class="hint reveal" style="margin-top:24px">Automat leer oder gestört? <a href="#service" data-tab="stoerung" class="pink">Hier melden</a>. Wunschstandort in deiner Nähe? <a href="#service" data-tab="wunsch" class="pink">Vorschlagen</a>.</p>
+      <p class="hint reveal" style="margin-top:24px">Automat leer oder gestört? <a href="#service" data-tab="stoerung" class="pink">Hier melden</a>. Wunschstandort in Ihrer Nähe? <a href="#service" data-tab="wunsch" class="pink">Vorschlagen</a>.</p>
 <div class="card netmap reveal">
 <div class="netmap-copy">
 <span class="eyebrow">Unser Netz</span>
@@ -301,7 +301,7 @@
 <a class="btn btn-pink magnetic" href="shop/index.html#drop">Zum Shop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
 <div class="drop-rail" id="dropRail"></div>
-<a class="drop-win reveal" href="shop/index.html#gewinnspiel"><span class="icon" data-i="gift"></span><span><small>Gewinnspiel</small><b>Gewinn dein Lieblingsteil aus dem Drop. Stimm im Shop ab und mach mit →</b></span></a>
+<a class="drop-win reveal" href="shop/index.html#gewinnspiel"><span class="icon" data-i="gift"></span><span><small>Gewinnspiel</small><b>Gewinnen Sie Ihr Lieblingsteil aus dem Drop. Im Shop abstimmen und mitmachen →</b></span></a>
 </div>
 </section>
 
@@ -310,7 +310,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Service</span>
-        <h2>Was können wir für <span class="pink">dich</span> tun?</h2>
+        <h2>Was können wir für <span class="pink">Sie</span> tun?</h2>
         <p class="lead">Kurz ausfüllen, absenden, fertig. Wir melden uns in der Regel am selben Werktag.</p>
       </div>
       <div class="card reveal" style="padding:clamp(22px,4vw,44px)">
@@ -332,12 +332,13 @@
           <label>Fotos (optional, bis 3 Bilder)<input name="fotos" type="file" accept="image/*" multiple data-max="3"></label>
           <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
           <button class="btn btn-pink" type="submit">Absenden</button>
+          <p class="hint form-privacy">Ihre Angaben nutzen wir nur zur Bearbeitung Ihrer Anfrage. Mehr in der <a href="datenschutz.html#formulare" class="pink">Datenschutzerklärung</a>.</p>
           <p class="hint form-msg" role="status"></p>
         </form>
 
         <form class="form panel" id="stoerung" data-subject="Störung melden" hidden>
           <div class="row">
-            <label>Standort<select name="Standort" required><option>Gusterath, Triererstraße 26</option><option>Restaurant Café Tarforst</option><option>Anderer Standort</option></select></label>
+            <label>Standort<select name="Standort" required><option>Gusterath, Triererstraße 26</option><option>Restaurant Café Tarforst, Kohlenstraße 64</option><option>Anderer Standort</option></select></label>
             <label>Was ist los?<select name="Problem"><option>Automat leer</option><option>Automat defekt</option><option>Zahlung hat nicht geklappt</option><option>Vandalismus</option><option>Sonstiges</option></select></label>
           </div>
           <label>Beschreibung (Uhrzeit, was ist passiert?)<textarea name="Beschreibung" required></textarea></label>
@@ -346,22 +347,27 @@
           <p class="hint">Bei Zahlungsproblemen hilft ein Foto des Displays oder der Kontobuchung.</p>
           <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
           <button class="btn btn-pink" type="submit">Absenden</button>
+          <p class="hint form-privacy">Ihre Angaben nutzen wir nur zur Bearbeitung Ihrer Anfrage. Mehr in der <a href="datenschutz.html#formulare" class="pink">Datenschutzerklärung</a>.</p>
           <p class="hint form-msg" role="status"></p>
         </form>
 
         <form class="form panel" id="wunsch" data-subject="Wunschstandort" hidden>
           <div class="row"><label>PLZ<input name="PLZ" required inputmode="numeric" pattern="[0-9]{5}"></label><label>Straße / Ortsteil<input name="Ort"></label></div>
           <label>Warum dort? (optional)<textarea name="Grund"></textarea></label>
+          <label>E-Mail für Rückfragen (optional)<input name="E-Mail" type="email" autocomplete="email"></label>
           <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
           <button class="btn btn-pink" type="submit">Absenden</button>
+          <p class="hint form-privacy">Ihre Angaben nutzen wir nur zur Bearbeitung Ihrer Anfrage. Mehr in der <a href="datenschutz.html#formulare" class="pink">Datenschutzerklärung</a>.</p>
           <p class="hint form-msg" role="status"></p>
         </form>
 
         <form class="form panel" id="sorte" data-subject="Sortenwunsch" hidden>
-          <label>Welche Sorte fehlt dir am Automaten?<input name="Wunsch" required></label>
+          <label>Welche Sorte fehlt Ihnen am Automaten?<input name="Wunsch" required></label>
           <label>Standort<select name="Standort"><option>Gusterath</option><option>Restaurant Café Tarforst</option><option>Egal</option></select></label>
+          <label>E-Mail für Rückfragen (optional)<input name="E-Mail" type="email" autocomplete="email"></label>
           <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
           <button class="btn btn-pink" type="submit">Absenden</button>
+          <p class="hint form-privacy">Ihre Angaben nutzen wir nur zur Bearbeitung Ihrer Anfrage. Mehr in der <a href="datenschutz.html#formulare" class="pink">Datenschutzerklärung</a>.</p>
           <p class="hint form-msg" role="status"></p>
         </form>
       </div>
@@ -393,7 +399,7 @@
         <a class="card contact-item" href="https://wa.me/491749313530" target="_blank" rel="noopener"><span class="icon" data-i="chat"></span><span><small>WhatsApp</small><b>0174 9313530</b></span></a>
         <a class="card contact-item" href="mailto:info@vxbes.de"><span class="icon" data-i="mail"></span><span><small>E-Mail</small><b>info@vxbes.de</b></span></a>
         <a class="card contact-item" href="https://www.instagram.com/vxbes_trier/" target="_blank" rel="noopener"><span class="icon" data-i="insta"></span><span><small>Instagram</small><b>@vxbes_trier</b></span></a>
-        <a class="card contact-item" href="https://www.facebook.com/share/1DPmWwskj6/" target="_blank" rel="noopener"><span class="icon" data-i="fb"></span><span><small>Facebook</small><b>VXBES Trier</b></span></a>
+        <a class="card contact-item" href="https://www.facebook.com/p/JK24-VXBES-Trier-61597610635454/" target="_blank" rel="noopener"><span class="icon" data-i="fb"></span><span><small>Facebook</small><b>VXBES Trier</b></span></a>
       </div>
     </div>
   </section>
@@ -405,7 +411,7 @@
       <div>
         <img src="img/vxbes-wordmark.svg" alt="VXBES" width="150" height="31">
         <p style="color:var(--muted);margin-top:14px;max-width:300px">24/7 Verkaufsautomaten in Trier, Kreis Trier-Saarburg und Umgebung. Verkauf nur ab 18 Jahren mit Altersprüfung am Gerät.</p>
-        <div class="social" aria-label="VXBES in sozialen Netzwerken"><a href="https://www.instagram.com/vxbes_trier/" target="_blank" rel="noopener" aria-label="VXBES auf Instagram"><span data-i="insta"></span></a><a href="https://www.facebook.com/share/1DPmWwskj6/" target="_blank" rel="noopener" aria-label="VXBES auf Facebook"><span data-i="fb"></span></a></div>
+        <div class="social" aria-label="VXBES in sozialen Netzwerken"><a href="https://www.instagram.com/vxbes_trier/" target="_blank" rel="noopener" aria-label="VXBES auf Instagram"><span data-i="insta"></span></a><a href="https://www.facebook.com/p/JK24-VXBES-Trier-61597610635454/" target="_blank" rel="noopener" aria-label="VXBES auf Facebook"><span data-i="fb"></span></a></div>
       </div>
       <div><h4>Kunden</h4><ul><li><a href="#standorte">Standorte</a></li><li><a href="#service" data-tab="stoerung">Störung melden</a></li><li><a href="#service" data-tab="wunsch">Wunschstandort</a></li><li><a href="shop/index.html">Streetwear</a></li></ul></div>
       <div><h4>Partner</h4><ul><li><a href="#partner">Fläche anbieten</a></li><li><a href="#service" data-tab="flaeche">Standort vermitteln</a></li><li><a href="#faq">FAQ</a></li></ul></div>
@@ -424,7 +430,7 @@
 <a class="go" href="#service" data-tab="flaeche">Fläche anbieten</a>
 </nav>
 
-<script src="explosion.js?v=202612142016" defer></script>
-<script src="main.js?v=202612142016" defer></script>
+<script src="explosion.js?v=202612142023" defer></script>
+<script src="main.js?v=202612142023" defer></script>
 </body>
 </html>
