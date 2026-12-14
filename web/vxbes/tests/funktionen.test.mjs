@@ -93,7 +93,7 @@ const mailEnv = { RESEND_API_KEY: "re_x", MAIL_TO: "kai@example.org" };
 
 await test("Honigtopf ausgefüllt: 200, aber keine Mail", async () => {
   calls = [];
-  const r = await anfrage.onRequestPost({ request: formReq(fd({ Name: "Bot", website: "spam.example" })), env: mailEnv });
+  const r = await anfrage.onRequestPost({ request: formReq(fd({ Name: "Bot", zx_ignore: "spam.example" })), env: mailEnv });
   assert.equal(r.status, 200); assert.equal(calls.length, 0);
 });
 await test("ohne Resend-Schlüssel: 503 (Seite öffnet dann die E-Mail)", async () => {

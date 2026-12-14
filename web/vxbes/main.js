@@ -117,7 +117,7 @@
       if (!r.ok) throw new Error(String(r.status));
       f.reset(); say("Danke! Ist angekommen. Wir melden uns.", "ok");
     } catch {
-      const lines = [...fd].filter(([k, v]) => k !== "website" && k !== "fotos" && k !== "art" && String(v).trim()).map(([k, v]) => `${k}: ${v}`);
+      const lines = [...fd].filter(([k, v]) => k !== "zx_ignore" && k !== "fotos" && k !== "art" && String(v).trim()).map(([k, v]) => `${k}: ${v}`);
       if (files.length) lines.push("", "(Fotos bitte an diese E-Mail anhängen)");
       lines.push("", "Gesendet über vxbes.de · " + new Date().toLocaleString("de-DE"));
       location.href = `mailto:${MAIL}?subject=${encodeURIComponent("VXBES · " + f.dataset.subject)}&body=${encodeURIComponent(lines.join("\n"))}`;

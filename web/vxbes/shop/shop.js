@@ -180,7 +180,7 @@
           <label>Name<input name="Name" required autocomplete="name"></label>
           <label>E-Mail<input name="E-Mail" type="email" required autocomplete="email"></label>
           <label>Lieferadresse<textarea name="Adresse" required autocomplete="street-address" style="min-height:70px"></textarea></label>
-          <input name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"></form></li>` : "");
+          <input name="zx_ignore" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"></form></li>` : "");
     $("#back").addEventListener("click", () => { step = 1; renderCart(); });
     const pre = $("#legalPre"); pre.hidden = false;
     if (S.kasse === "anfrage") {
@@ -214,7 +214,7 @@
         return;
       } catch {
         /* Fallback ohne Server: fertige E-Mail öffnen. Ehrlich benannt, kein vorgetäuschtes "gesendet". */
-        const body = [...fd].filter(([k]) => k !== "website").map(([k, v]) => `${k}: ${v}`).join("\n");
+        const body = [...fd].filter(([k]) => k !== "zx_ignore").map(([k, v]) => `${k}: ${v}`).join("\n");
         location.href = `mailto:${S.kontakt_email}?subject=${encodeURIComponent("VXBES Vorbestellung")}&body=${encodeURIComponent(body)}`;
         msg.textContent = `Dein E-Mail-Programm öffnet sich. Falls nicht: schreib an ${S.kontakt_email}.`; btn.disabled = false;
         return;
@@ -400,7 +400,7 @@
       const btn = $("#winSend"); btn.disabled = true; btn.textContent = "Wird gesendet …";
       try {
         const r = await fetch("/api/gewinnspiel", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
-          vorname: d.get("vorname"), email: d.get("email"), website: d.get("website"), lieblingsteil: teil.value,
+          vorname: d.get("vorname"), email: d.get("email"), zx_ignore: d.get("zx_ignore"), lieblingsteil: teil.value,
           volljaehrig: Boolean(d.get("bedingungen")), bedingungen: Boolean(d.get("bedingungen")), newsletter: Boolean(d.get("newsletter")), test: testKey || undefined }) });
         const j = await r.json().catch(() => ({}));
         if (r.ok) { f.reset(); say("Fast geschafft! Schau in dein Postfach (auch im Spam-Ordner) und bestätige deine Anmeldung.", true); }

@@ -26,13 +26,13 @@ export async function onRequestPost({ request, env }) {
   try { form = await request.formData(); } catch { return json(400, { fehler: "Ungültige Anfrage." }); }
 
   // Honigtopf: Bots füllen das unsichtbare Feld aus. Wir tun freundlich, verschicken aber nichts.
-  if (String(form.get("website") || "").trim()) return json(200, { ok: true });
+  if (String(form.get("zx_ignore") || "").trim()) return json(200, { ok: true });
 
   const felder = [];
   const fotos = [];
   let bytes = 0;
   for (const [k, v] of form) {
-    if (k === "website") continue;
+    if (k === "zx_ignore") continue;
     if (typeof v === "string") {
       if (felder.length >= MAX_FELDER) return json(413, { fehler: "Zu viele Felder." });
       const t = v.trim();

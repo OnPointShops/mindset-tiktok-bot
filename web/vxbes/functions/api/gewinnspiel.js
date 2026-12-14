@@ -44,7 +44,7 @@ async function mail(env, an, betreff, html, text) {
 export async function onRequestPost({ request, env }) {
   let d;
   try { d = await request.json(); } catch { return json(400, { fehler: "Ungültige Anfrage." }); }
-  if (String(d.website || "").trim()) return json(200, { ok: true }); // Honigtopf: Bots bekommen ein freundliches Nichts
+  if (String(d.zx_ignore || "").trim()) return json(200, { ok: true }); // Honigtopf: Bots bekommen ein freundliches Nichts. Bewusst kein Name wie "website": iPhones füllen so ein Feld automatisch aus.
 
   const kat = await katalog(request, env);
   const g = (kat.einstellungen && kat.einstellungen.gewinnspiel) || {};
