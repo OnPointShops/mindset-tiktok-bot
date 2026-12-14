@@ -36,13 +36,16 @@ async function kopie(kasse) {
   const k = JSON.parse(await readFile(join(d, "shop/produkte.json"), "utf8"));
   k.einstellungen.kasse = kasse;
   k.produkte.find((p) => p.id === "trucker-cap").status = "bald"; // Testfall für "noch nicht bestellbar"
+  k.einstellungen.gewinnspiel.aktiv = kasse === "anfrage"; // A: Gewinnspiel läuft, B: aus
+  k.einstellungen.gewinnspiel.ende = "2099-01-01T00:00:00+01:00";
   await writeFile(join(d, "shop/produkte.json"), JSON.stringify(k));
   return d;
 }
 async function starte(dir, port) {
   const p = spawn(WRANGLER, ["pages", "dev", dir, "--port", String(port), "--ip", "127.0.0.1",
     "--binding", "RESEND_API_KEY=re_test", "--binding", "MAIL_TO=test@example.org", "--binding", `RESEND_API_BASE=http://localhost:${MOCK}`,
-    "--binding", "STRIPE_SECRET_KEY=sk_test_x", "--binding", `STRIPE_API_BASE=http://localhost:${MOCK}`], { stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" } });
+    "--binding", "STRIPE_SECRET_KEY=sk_test_x", "--binding", `STRIPE_API_BASE=http://localhost:${MOCK}`,
+    "--binding", "GEWINNSPIEL_EXPORT_KEY=export-test", "--kv", "DATEN", "--persist-to", join(dir, ".zustand")], { stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" } });
   let log = ""; p.stdout.on("data", (c) => (log += c)); p.stderr.on("data", (c) => (log += c));
   for (let i = 0; i < 120; i++) {
     try { const r = await fetch(`http://127.0.0.1:${port}/`); if (r.ok) return p; } catch {}
@@ -75,7 +78,7 @@ async function seite(base, pfad, breite = 1280) {
 
 try {
   console.log("Seiten laden (Handy 390 px und Desktop 1280 px)");
-  const seiten = ["/", "/shop/", "/impressum.html", "/datenschutz.html", "/shop/agb.html", "/shop/widerruf.html", "/shop/versand.html", "/shop/danke.html"];
+  const seiten = ["/", "/shop/", "/impressum.html", "/datenschutz.html", "/shop/agb.html", "/shop/widerruf.html", "/shop/versand.html", "/shop/danke.html", "/shop/gewinnspiel.html"];
   for (const s of seiten) for (const w of [390, 1280]) {
     await test(`${s} @${w}: lädt, keine Fehler, kein seitliches Überlaufen`, async () => {
       const { page, ctx, fehler, status } = await seite(urlA, s, w);
@@ -214,6 +217,67 @@ try {
     const { page, ctx } = await seite(urlA, "/shop/");
     await page.click(".filters .tab[data-cat=hoodies]");
     assert.equal(await page.locator(".item").count(), 6);
+    await ctx.close();
+  });
+
+  console.log("Shop: Voting, Zoom, Gewinnspiel");
+  await test("Herz zählt echte Stimme, Rangliste zeigt sie, zweite Stimme gesperrt", async () => {
+    const { page, ctx, fehler } = await seite(urlA, "/shop/");
+    await page.waitForSelector(".cell [data-vote=split-hoodie]");
+    const vor = +(await page.textContent(".cell [data-vote=split-hoodie] b"));
+    await page.click(".cell [data-vote=split-hoodie]");
+    await page.waitForFunction((n) => +document.querySelector(".cell [data-vote=split-hoodie] b").textContent === n + 1, vor);
+    assert.equal(await page.getAttribute(".cell [data-vote=split-hoodie]", "aria-pressed"), "true");
+    assert.match(await page.textContent("#rank"), /Pink \/ Black Split Hoodie/);
+    const r = await fetch(urlA + "/api/vote", { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": "1.2.3.4" }, body: '{"id":"split-hoodie"}' });
+    const r2 = await fetch(urlA + "/api/vote", { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": "1.2.3.4" }, body: '{"id":"split-hoodie"}' });
+    assert.equal(r.status, 200); assert.equal(r2.status, 409);
+    assert.equal((await fetch(urlA + "/api/vote", { method: "POST", headers: { "content-type": "application/json" }, body: '{"id":"gibts-nicht"}' })).status, 404);
+    assert.deepEqual(fehler, []);
+    await ctx.close();
+  });
+  await test("Produktfoto öffnet Vollbild-Zoom, Mausrad zoomt", async () => {
+    const { page, ctx } = await seite(urlA, "/shop/");
+    await page.click(".item[data-id=minimal-hoodie]");
+    await page.click("#pdView .zoom-btn");
+    await page.waitForSelector("#zoom[open]");
+    const box = await page.locator("#zoomStage").boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.wheel(0, -400);
+    await page.waitForFunction(() => /scale\((?!1\))/.test(document.querySelector("#zoomImg").style.transform));
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator("#zoom[open]").count(), 0);
+    await ctx.close();
+  });
+  await test("Gewinnspiel: Double-Opt-in, erst nach Klick in der Mail im Export", async () => {
+    empfangen.length = 0;
+    const { page, ctx } = await seite(urlA, "/shop/#gewinnspiel");
+    await page.waitForSelector("#gewinnspiel:not([hidden]) .pick");
+    await page.click(".pick:nth-child(2) .pick-pic");
+    await page.fill("#winForm [name=vorname]", "Lea"); await page.fill("#winForm [name=email]", "lea@example.org");
+    await page.click("#winForm [name=bedingungen]");
+    await page.click("#winSend");
+    assert.equal(empfangen.filter((e) => e.url === "/emails").length, 0, "ohne Newsletter-Häkchen darf nichts rausgehen");
+    await page.click("#winForm [name=newsletter]");
+    await page.click("#winSend");
+    await page.waitForSelector("#winMsg.ok", { timeout: 8000 });
+    const m = JSON.parse(empfangen.find((e) => e.url === "/emails").body);
+    assert.equal(m.to[0], "lea@example.org"); assert.match(m.subject, /bestätige/);
+    const csv0 = await (await fetch(urlA + "/api/gewinnspiel?export=export-test")).text();
+    assert.doesNotMatch(csv0, /lea@example.org/);
+    const link = m.text.match(/http\S+bestaetigen=\w+/)[0].replace(/^http:\/\/[^/]+/, urlA);
+    await page.goto(link);
+    await page.waitForSelector("#winMsg.ok");
+    assert.match(await page.textContent("#winMsg"), /Bestätigt/);
+    const csv = await (await fetch(urlA + "/api/gewinnspiel?export=export-test")).text();
+    assert.match(csv, /"lea@example.org";"Lea";"[\w-]+";"ja"/);
+    assert.equal((await fetch(urlA + "/api/gewinnspiel?export=falsch")).status, 403);
+    await ctx.close();
+  });
+  await test("Gewinnspiel aus: Abschnitt versteckt, Server lehnt ab", async () => {
+    const { page, ctx } = await seite(urlB, "/shop/");
+    assert.equal(await page.locator("#gewinnspiel").isHidden(), true);
+    const r = await fetch(urlB + "/api/gewinnspiel", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+    assert.equal(r.status, 403);
     await ctx.close();
   });
 

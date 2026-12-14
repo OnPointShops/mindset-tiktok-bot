@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Datenschutz · VXBES</title><meta name="robots" content="noindex"><link rel="icon" href="favicon.png"><link rel="stylesheet" href="styles.css?v=20261214c"></head>
+<title>Datenschutz · VXBES</title><meta name="robots" content="noindex"><link rel="icon" href="favicon.png"><link rel="stylesheet" href="styles.css?v=202612141935"></head>
 <body><header class="nav scrolled" id="nav"><div class="wrap"><a class="nav-logo" href="index.html"><img src="img/vxbes-wordmark.svg" alt="VXBES" width="168" height="35"></a><a class="btn" href="index.html">← Zur Startseite</a></div></header>
 <main class="page"><div class="wrap" style="max-width:820px">
 <h1>Datenschutz­erklärung</h1>
@@ -11,7 +11,7 @@
 <ul>
 <li>Keine Cookies, kein Tracking, keine Analyse-Tools, keine Werbe-Pixel.</li>
 <li>Schriften und Bilder liegen auf unserem eigenen Server. Es werden keine Daten an Google Fonts o. Ä. übertragen.</li>
-<li>Was du in ein Formular schreibst, kommt als E-Mail bei uns an. Wir speichern es nicht in einer Datenbank.</li>
+<li>Was du in ein Kontaktformular schreibst, kommt als E-Mail bei uns an. Wir speichern es nicht in einer Datenbank. Ausnahmen sind Gewinnspiel und Newsletter (Abschnitt 8): Dort speichern wir deine Anmeldung, weil wir deine Einwilligung belegen müssen.</li>
 <li>Der Warenkorb im Shop liegt nur in deinem Browser (lokaler Speicher), nicht bei uns.</li>
 </ul>
 <h2>3. Hosting und Server-Logdateien</h2>
@@ -22,7 +22,34 @@
 <h2>5. Shop und Zahlung</h2>
 <p>Bestellst du im Shop, verarbeiten wir Name, Lieferadresse, E-Mail und Bestelldaten zur Vertragsabwicklung (Art. 6 Abs. 1 lit. b DSGVO) und bewahren Rechnungsdaten nach den gesetzlichen Fristen auf (Art. 6 Abs. 1 lit. c DSGVO, § 147 AO, § 257 HGB). Die Zahlung wickelt <strong>Stripe Payments Europe, Ltd.</strong> (Dublin, Irland) ab; Stripe erhebt dafür die Zahlungsdaten selbst und ist für diese Verarbeitung teils eigenständig verantwortlich (Datenschutz von Stripe: stripe.com/de/privacy). Für den Versand geben wir Name und Adresse an den Versanddienstleister bzw. Druckpartner weiter.</p>
 <p class="todo">Druck-/Versandpartner namentlich eintragen, sobald gewählt (mit Auftragsverarbeitungsvertrag).</p>
-<h2>6. Deine Rechte</h2>
+<h2 id="voting">6. Abstimmung (Community-Voting)</h2>
+<p>Im Shop kannst du ohne Anmeldung abstimmen, welche Teile dir am besten gefallen. Die Ergebnisse zeigen wir als Rangliste.</p>
+<p><strong>Welche Daten:</strong> Wenn du abstimmst, speichern wir den Zählerstand des Artikels (ohne Personenbezug). Damit niemand mehrfach abstimmt, erstellen wir aus deiner IP-Adresse und einem geheimen, täglich wechselnden Zufallswert eine nicht umkehrbare Prüfsumme (Hash) und speichern sie zusammen mit dem Artikel. Die IP-Adresse selbst speichern wir nicht. In deinem Browser (lokaler Speicher) legen wir einen Vermerk ab, für welche Teile du abgestimmt hast. Wir setzen dafür keine Cookies und keine Tracking-Dienste ein.<br>
+<strong>Zweck:</strong> Durchführung der Abstimmung und Schutz vor Mehrfachabstimmung und Manipulation.<br>
+<strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist ein faires, nicht manipuliertes Ergebnis. Der Vermerk in deinem Browser ist für die von dir gewünschte Abstimmungsfunktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).<br>
+<strong>Speicherdauer:</strong> Die Prüfsumme wird nach 24 Stunden automatisch gelöscht, der tägliche Zufallswert nach 2 Tagen. Der Vermerk in deinem Browser bleibt, bis du ihn in deinen Browsereinstellungen löschst.<br>
+<strong>Empfänger:</strong> Cloudflare Pages und Cloudflare Workers KV (Cloudflare, Inc., siehe Abschnitt 3) als Auftragsverarbeiter.<br>
+<strong>Widerspruch:</strong> Du kannst der Verarbeitung nach Art. 21 DSGVO widersprechen. Am einfachsten ist es, nicht abzustimmen.</p>
+
+<h2 id="gewinnspiel">7. Gewinnspiel „Gewinn dein Lieblingsteil“</h2>
+<p><strong>Welche Daten:</strong> Vorname, E-Mail-Adresse, das gewählte Lieblingsteil, deine Bestätigung zu Mindestalter und Teilnahmebedingungen, Zeitpunkte von Anmeldung und Bestätigung. Von Gewinnern zusätzlich Lieferadresse, Größe und gegebenenfalls ein Altersnachweis.<br>
+<strong>Zweck:</strong> Durchführung des Gewinnspiels, Auslosung, Benachrichtigung und Versand des Gewinns.<br>
+<strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Teilnahme nach unseren <a href="shop/gewinnspiel.html">Teilnahmebedingungen</a>). Für die Aufbewahrung von Versandbelegen gilt Art. 6 Abs. 1 lit. c DSGVO in Verbindung mit den handels- und steuerrechtlichen Aufbewahrungspflichten.<br>
+<strong>Speicherdauer:</strong> Deine Anmeldung speichern wir bei Cloudflare (siehe Abschnitt 8). Unbestätigte Anmeldungen verfallen nach 48 Stunden automatisch. Die Gewinnspieldaten (gewähltes Teil, Adresse der Gewinner) löschen wir spätestens 4 Wochen nach Abschluss der Gewinnvergabe. Den Altersnachweis löschen wir sofort nach der Prüfung. Versandunterlagen zu Gewinnen bewahren wir auf, solange es das Gesetz verlangt (bis zu 10 Jahre).<br>
+<strong>Empfänger:</strong> Cloudflare (Speicherung), Resend (Versand der Bestätigungsmail), Google (unser Postfach), für den Versand des Gewinns der Paketdienst. Alle außer dem Paketdienst als Auftragsverarbeiter.<br>
+<strong>Pflichtangaben:</strong> Ohne Vorname und E-Mail-Adresse kannst du nicht teilnehmen.</p>
+
+<h2 id="newsletter">8. Newsletter</h2>
+<p><strong>Welche Daten:</strong> E-Mail-Adresse, Vorname, Zeitpunkt von Anmeldung und Bestätigung, Wortlaut und Version deiner Einwilligung, Anmeldequelle (z. B. Gewinnspiel) sowie, falls zutreffend, Zeitpunkt der Abmeldung.<br>
+<strong>Zweck:</strong> Versand unseres Newsletters mit Neuigkeiten zu VXBES Streetwear (neue Drops, Rabatte, Gewinnspiele) und Nachweis deiner Einwilligung.<br>
+<strong>Rechtsgrundlage:</strong> Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 7 Abs. 2 Nr. 2 UWG). Den Nachweis bewahren wir auf Grundlage von Art. 6 Abs. 1 lit. c und f DSGVO auf, weil wir die Einwilligung belegen müssen.<br>
+<strong>Double-Opt-in:</strong> Nach der Anmeldung schicken wir dir eine Mail mit Bestätigungslink. Erst nach deinem Klick nehmen wir dich in die Liste auf.<br>
+<strong>Gewinnspiel:</strong> Die Teilnahme am Gewinnspiel „Gewinn dein Lieblingsteil“ setzt die Newsletter-Anmeldung voraus, darauf weisen wir im Formular deutlich hin. Meldest du dich vor der Auslosung ab, bleibst du trotzdem im Lostopf.<br>
+<strong>Widerruf:</strong> Du kannst die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, über den Abmeldelink in jeder Mail oder per Mail an info@vxbes.de (Art. 7 Abs. 3 DSGVO).<br>
+<strong>Speicherdauer:</strong> Unbestätigte Anmeldungen löschen wir nach 48 Stunden. Nach deiner Abmeldung nehmen wir dich sofort aus der Versandliste. Den Nachweis deiner Einwilligung (E-Mail, Zeitpunkte, Einwilligungstext) bewahren wir noch 3 Jahre auf, damit wir sie bei Bedarf belegen können.<br>
+<strong>Empfänger:</strong> Gespeichert wird bei Cloudflare (Cloudflare Workers KV), verschickt über Resend (Resend, Inc., USA), beide als Auftragsverarbeiter. Wir geben deine Daten nicht an Dritte weiter und werten nicht aus, ob du Mails öffnest oder Links klickst.</p>
+<p class="todo">Vor Livegang: AV-Vertrag mit Resend abschließen, Rechtsgrundlage der US-Übermittlung (DPF oder Standardvertragsklauseln) bei Resend prüfen, in Resend Open- und Click-Tracking ausschalten.</p>
+<h2>9. Deine Rechte</h2>
 <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Außerdem kannst du dich bei einer Aufsichtsbehörde beschweren, in Rheinland-Pfalz beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit.</p>
 <p class="hint">Stand: Dezember 2026</p>
 </div></main><footer><div class="wrap legal-line" style="margin:0;border:0;padding:0"><span>© 2026 VXBES</span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div></footer></body></html>

@@ -26,6 +26,18 @@
       "adresse": "Palmatiusstraße 5, 54292 Trier, Deutschland",
       "email": "info@vxbes.de",
       "_hinweis": "Wer unter eigener Marke verkauft, gilt nach GPSR als Hersteller. Pro Produkt mit eigenem hersteller-Feld überschreibbar."
+    },
+    "gewinnspiel": {
+      "aktiv": false,
+      "_hinweis": "Erst auf true setzen, wenn Platzhalter ausgefüllt, Anwalt (TabakerzG/Markennähe) gefragt und Kai + Janek Ja gesagt haben. Vorschau ohne Absenden: vxbes.de/shop/?vorschau=1#gewinnspiel",
+      "ende": "2027-01-31T23:59:00+01:00",
+      "auslosung_bis": "2027-02-07",
+      "anzahl": 3,
+      "newsletter_pflicht": true,
+      "bedingungen_version": "2026-12-14",
+      "text_teilnahme": "Ich bin mindestens 18 Jahre alt und akzeptiere die Teilnahmebedingungen.",
+      "text_newsletter": "Ja, ich möchte den Newsletter von VXBES Streetwear per E-Mail erhalten: neue Drops, Rabatte und Gewinnspiele rund um VXBES-Kleidung. Die Einwilligung kann ich jederzeit über den Abmeldelink in jeder Mail oder an info@vxbes.de widerrufen.",
+      "quelle": "Gewinnspiel Lieblingsteil 2026/27"
     }
   },
   "produkte": [
@@ -187,114 +199,6 @@
       ],
       "text": "Halb Schwarz, halb Pink, darüber ein gesprühtes X. Fällt auf, garantiert.",
       "material": "80 % Baumwolle, 20 % Polyester",
-      "beispiel_material": true,
-      "extern_url": "",
-      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
-    },
-    {
-      "id": "big-x-sweater",
-      "name": "Big X Sweater",
-      "kategorie": "pullover",
-      "preis": 5500,
-      "beispiel": true,
-      "status": "vorbestellung",
-      "farben": [
-        {
-          "name": "Schwarz",
-          "hex": "#111113",
-          "foto": "../img/ware/bigx-sweater-schwarz.webp"
-        }
-      ],
-      "groessen": [
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL"
-      ],
-      "text": "Rundhals-Sweater mit dem vollen VXBES-Motiv auf der Front: Krone, Drip-X, „More than Vibes“.",
-      "material": "80 % Baumwolle, 20 % Polyester",
-      "beispiel_material": true,
-      "extern_url": "",
-      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
-    },
-    {
-      "id": "clean-sweater",
-      "name": "Clean Sweater",
-      "kategorie": "pullover",
-      "preis": 4900,
-      "beispiel": true,
-      "status": "vorbestellung",
-      "farben": [
-        {
-          "name": "Schwarz",
-          "hex": "#111113",
-          "foto": "../img/ware/clean-sweater-schwarz.webp"
-        }
-      ],
-      "groessen": [
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL"
-      ],
-      "text": "Rundhals-Sweater mit cleanem Schriftzug auf der Brust.",
-      "material": "80 % Baumwolle, 20 % Polyester",
-      "beispiel_material": true,
-      "extern_url": "",
-      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
-    },
-    {
-      "id": "crew-fleece-herren",
-      "name": "Crew Fleece Jacke Herren",
-      "kategorie": "pullover",
-      "preis": 6900,
-      "beispiel": true,
-      "status": "vorbestellung",
-      "farben": [
-        {
-          "name": "Schwarz",
-          "hex": "#1a1a1c",
-          "foto": "../img/ware/crew-fleece-herren.webp"
-        }
-      ],
-      "groessen": [
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL"
-      ],
-      "text": "Funktions-Fleecejacke mit Stehkragen und Reißverschlusstaschen, gesticktes Krone-X auf der Brust.",
-      "material": "Material laut Hersteller",
-      "beispiel_material": true,
-      "extern_url": "",
-      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."
-    },
-    {
-      "id": "crew-fleece-damen",
-      "name": "Crew Fleece Jacke Damen",
-      "kategorie": "pullover",
-      "preis": 6900,
-      "beispiel": true,
-      "status": "vorbestellung",
-      "farben": [
-        {
-          "name": "Schwarz",
-          "hex": "#1a1a1c",
-          "foto": "../img/ware/crew-fleece-damen.webp"
-        }
-      ],
-      "groessen": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "text": "Tailliert geschnittene Fleecejacke mit gesticktem VXBES-Schriftzug auf der Brust.",
-      "material": "Material laut Hersteller",
       "beispiel_material": true,
       "extern_url": "",
       "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln."

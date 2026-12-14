@@ -48,9 +48,9 @@ body.street { background: #070707; }
 @media (max-width: 920px) { .drops { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .drops { grid-template-columns: minmax(0, 1fr); } }
 .item { padding: 0; background: #0e0e10; cursor: pointer; text-align: left; color: inherit; font: inherit; transition: transform .5s var(--ease), border-color .3s; }
-.item:nth-child(3n+1) { transform: rotate(-1deg); }
-.item:nth-child(3n+2) { transform: rotate(.7deg); }
-.item:hover, .item:focus-visible { transform: rotate(0) translateY(-8px) scale(1.02); border-color: var(--pink); }
+.cell:nth-child(3n+1) .item { transform: rotate(-1deg); }
+.cell:nth-child(3n+2) .item { transform: rotate(.7deg); }
+.drops .item:hover, .drops .item:focus-visible { transform: rotate(0) translateY(-8px) scale(1.02); border-color: var(--pink); }
 .item .pic { aspect-ratio: 1; position: relative; overflow: hidden; background: radial-gradient(circle at 50% 40%, #1d1d22, #0b0b0d 70%); }
 .item .pic svg { width: 100%; height: 100%; transition: transform 1s var(--ease); }
 .item:hover .pic svg { transform: scale(1.06) rotate(-1.5deg); }
@@ -178,3 +178,110 @@ img.foto { width: 100%; height: 100%; object-fit: cover; display: block; backgro
 .look b { position: absolute; left: 16px; bottom: 14px; z-index: 1; font-size: 15px; }
 .look .tag { position: absolute; top: 14px; left: 14px; z-index: 1; background: var(--pink); color: #000; padding: 4px 12px; font-size: 18px; rotate: -4deg; }
 @media (max-width: 800px) { .pview img.foto { object-fit: contain; } .look:last-child { display: none; } .look b { font-size: 13px; left: 12px; right: 10px; } .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .look.tall { grid-row: span 1; aspect-ratio: 1; } }
+
+/* ===== High-End-Paket Dez 2026: Foto-Hover, Herz-Voting, Zoom, Rangliste, Gewinnspiel ===== */
+.cell { position: relative; }
+.cell .item { width: 100%; height: 100%; }
+.item .pic img.foto { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter .6s; }
+.drops .item:hover .pic img.foto { transform: scale(1.07); filter: saturate(1.08) contrast(1.04); }
+.peek { position: absolute; left: 50%; bottom: 18px; transform: translate(-50%, 14px); opacity: 0; z-index: 2; padding: 9px 18px; border-radius: 999px;
+  background: rgba(5,5,5,.72); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.18); font: 700 12px/1 "Montserrat"; letter-spacing: .16em; text-transform: uppercase; transition: .45s var(--ease); }
+.drops .item:hover .peek, .drops .item:focus-visible .peek { opacity: 1; transform: translate(-50%, 0); }
+@media (hover: none) { .peek { display: none; } }
+
+.heart { position: absolute; z-index: 4; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px 0 10px;
+  border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(5,5,5,.62); backdrop-filter: blur(8px); color: #fff; cursor: pointer;
+  font: 800 13px/1 "Montserrat"; transition: border-color .3s, background .3s; }
+.heart svg { width: 19px; height: 19px; fill: none; stroke: #fff; stroke-width: 2; transition: fill .3s, stroke .3s, transform .3s var(--ease); }
+.heart:hover { border-color: var(--pink); }
+.heart[aria-pressed="true"] svg { fill: var(--pink); stroke: var(--pink); }
+.heart[aria-pressed="true"] { border-color: rgba(255,45,122,.6); }
+.heart.pop svg { animation: herz .6s var(--ease); }
+@keyframes herz { 0% { transform: scale(1); } 35% { transform: scale(1.5); } 70% { transform: scale(.9); } 100% { transform: scale(1); } }
+.heart.big { top: auto; bottom: 16px; left: 16px; height: 46px; }
+
+.pview { position: relative; overflow: hidden; }
+.pview img.foto { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; transition: transform .35s var(--ease); }
+.pview.lupe img.foto { transform: scale(2.1); }
+.zoom-btn { position: absolute; right: 16px; bottom: 16px; z-index: 3; height: 46px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2);
+  background: rgba(5,5,5,.62); backdrop-filter: blur(8px); color: #fff; font: 700 13px/1 "Montserrat"; cursor: pointer; }
+.zoom-btn:hover { border-color: var(--pink); }
+
+.zoom { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(3,3,4,.96); color: #fff; overflow: hidden; }
+.zoom::backdrop { background: rgba(0,0,0,.8); backdrop-filter: blur(6px); }
+.zoom[open] { animation: zin .35s var(--ease); }
+@keyframes zin { from { opacity: 0; } }
+.zoom-stage { position: absolute; inset: 0; display: grid; place-items: center; touch-action: none; cursor: zoom-in; user-select: none; }
+.zoom-stage.zoomed { cursor: grab; }
+.zoom-stage.zoomed:active { cursor: grabbing; }
+.zoom-stage img { max-width: min(100vw, 1100px); max-height: 92dvh; object-fit: contain; transform-origin: center; will-change: transform; transition: transform .08s linear; -webkit-user-drag: none; }
+.zoom-x, .zoom-nav { position: absolute; z-index: 2; width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(10,10,12,.7);
+  backdrop-filter: blur(8px); color: #fff; font-size: 22px; cursor: pointer; }
+.zoom-x { top: max(14px, env(safe-area-inset-top)); right: 14px; }
+.zoom-nav { top: 50%; transform: translateY(-50%); font-size: 30px; line-height: 1; }
+.zoom-nav.prev { left: 14px; } .zoom-nav.next { right: 14px; }
+.zoom-x:hover, .zoom-nav:hover { border-color: var(--pink); }
+.zoom-cap { position: absolute; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); margin: 0; text-align: center; font-size: 13px; color: var(--muted); pointer-events: none; }
+.zoom-cap::after { content: " · Doppeltippen oder zwei Finger zum Zoomen"; }
+@media (pointer: fine) { .zoom-cap::after { content: " · Mausrad zum Zoomen, ziehen zum Verschieben"; } }
+
+#voting { position: relative; }
+.rank { list-style: none; margin: 0 auto; padding: 0; max-width: 760px; display: grid; gap: 12px; }
+.rank li > button { width: 100%; display: grid; grid-template-columns: 44px 64px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 12px 18px 12px 12px;
+  border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color .3s, transform .4s var(--ease); }
+.rank li > button:hover { border-color: var(--pink); transform: translateX(4px); }
+.rank-n { font-size: 30px; text-align: center; color: var(--muted); }
+.rank li:first-child .rank-n { color: var(--pink); }
+.rank-pic { width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: #0b0b0d; }
+.rank-pic img, .rank-pic svg { width: 100%; height: 100%; object-fit: cover; }
+.rank-t b { display: block; font-size: 15px; margin-bottom: 8px; }
+.rank-bar { display: block; height: 6px; border-radius: 3px; background: #1d1d22; overflow: hidden; }
+.rank-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--pink), var(--pink-2)); border-radius: 3px; transition: width .8s var(--ease); }
+.rank-c { font-weight: 800; font-size: 14px; white-space: nowrap; }
+.rank-leer { text-align: center; padding: 26px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
+#rankNote { margin-top: 16px; font-size: 12px; }
+@media (max-width: 560px) { .rank li > button { grid-template-columns: 30px 52px minmax(0, 1fr); gap: 12px; } .rank-pic { width: 52px; height: 52px; } .rank-c { grid-column: 3; font-size: 12px; color: var(--muted); margin-top: -4px; } .rank-n { font-size: 24px; } }
+
+#gewinnspiel { background: radial-gradient(ellipse at 80% 0%, rgba(255,45,122,.16), transparent 60%), var(--bg); }
+.win { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+@media (max-width: 900px) { .win { grid-template-columns: minmax(0, 1fr); } }
+.win-pick { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 14px; margin-top: 22px; scrollbar-width: thin; }
+.pick { flex: 0 0 132px; scroll-snap-align: start; cursor: pointer; position: relative; }
+.pick input { position: absolute; opacity: 0; }
+.pick-pic { display: block; aspect-ratio: 1; border-radius: 14px; overflow: hidden; border: 2px solid var(--line); background: #0b0b0d; transition: border-color .25s, transform .35s var(--ease); }
+.pick-pic img, .pick-pic svg { width: 100%; height: 100%; object-fit: cover; }
+.pick-n { display: block; font-size: 12px; font-weight: 700; margin-top: 8px; line-height: 1.3; }
+.pick input:checked + .pick-pic { border-color: var(--pink); transform: translateY(-4px); box-shadow: 0 10px 30px var(--pink-glow); }
+.pick input:focus-visible + .pick-pic { outline: 2px solid var(--pink); outline-offset: 3px; }
+.win-form { padding: 28px; display: grid; gap: 14px; }
+.win-form label:not(.chk) { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.win-form input:not([type=checkbox]):not([type=radio]) { height: 50px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: #0b0b0d; color: #fff; font: 500 16px "Montserrat"; }
+.win-form input:focus { outline: none; border-color: var(--pink); }
+.chk { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 13px; line-height: 1.5; color: var(--muted); cursor: pointer; }
+.chk input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--pink); }
+.chk i { font-style: normal; }
+.win-form .btn { width: 100%; justify-content: center; }
+.win-form .hint { font-size: 12px; margin: 0; }
+.win-vorschau { margin: 0; padding: 10px 14px; border-radius: 10px; background: rgba(255,200,0,.12); color: #ffd54a; font-size: 13px; font-weight: 700; }
+.win-msg { margin: 0; font-size: 14px; font-weight: 700; min-height: 1em; }
+.win-msg.ok { color: #4ade80; } .win-msg.err { color: #ff6b8f; }
+
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 200; transform: translate(-50%, 30px); opacity: 0; pointer-events: none; padding: 12px 20px; border-radius: 999px;
+  background: #111114; border: 1px solid var(--pink); color: #fff; font: 700 14px "Montserrat"; box-shadow: 0 12px 40px rgba(0,0,0,.6); transition: .4s var(--ease); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.win-copy { min-width: 0; }
+/* Zurück zur Hauptseite: oben als Pille neben dem Warenkorb, auf dem Handy zusätzlich im Menü */
+.home-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line);
+  color: #fff; text-decoration: none; font: 700 13px/1 "Montserrat"; white-space: nowrap; transition: border-color .3s, background .3s; }
+.home-btn:hover { border-color: var(--pink); background: rgba(255,45,122,.08); }
+.home-btn + .cart-btn { margin-left: 0; }
+.home-li { display: none; }
+@media (max-width: 920px) { .home-li { display: block; } .home-li a { color: var(--pink) !important; } }
+.home-btn svg { width: 17px; height: 17px; }
+@media (max-width: 620px) {
+  .home-btn { width: 42px; height: 42px; padding: 0; justify-content: center; }
+  .home-btn span { display: none; }
+  .nav .nav-logo img { width: 104px; height: auto; }
+  .nav .nav-sub { font-size: 14px; }
+  .nav .cart-btn { width: 42px; height: 42px; }
+}

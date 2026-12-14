@@ -15,6 +15,9 @@ Reines HTML, CSS und JavaScript: kein Build-Schritt, kein Framework, keine laufe
 | Startseite, Netzkarte | SVG in `index.html`. Neuer Standort: Punkt mit Klasse `pin live` kopieren und Lage anpassen |
 | `shop/agb.html`, `widerruf.html`, `versand.html`, `danke.html` | Rechtstexte des Shops (Entwurf, pink markiert) und Danke-Seite nach Zahlung |
 | `functions/api/anfrage.js` | Schickt Formulare und Vorbestellungen per Mail (Resend), Fotos als Anhang |
+| `functions/api/vote.js` | Community-Voting (Herzen + Rangliste im Shop). Braucht KV-Bindung `DATEN`; ohne sie verschwindet das Voting, es werden nie erfundene Zahlen gezeigt |
+| `functions/api/gewinnspiel.js` | Gewinnspiel + Newsletter mit Double-Opt-in. Speichert in `DATEN`, Bestätigungsmail über Resend. Liste als Tabelle: `vxbes.de/api/gewinnspiel?export=<GEWINNSPIEL_EXPORT_KEY>` |
+| `shop/gewinnspiel.html` | Teilnahmebedingungen (Entwurf). Termine und Anzahl kommen aus `produkte.json` → `einstellungen.gewinnspiel` |
 | `functions/api/checkout.js` | Startet Stripe-Zahlung; Preise kommen immer vom Server, nie aus dem Browser |
 | `_redirects`, `_headers`, `404.html`, `robots.txt`, `sitemap.xml` | Alte Lovable-Adressen umleiten, Sicherheitsheader, Suchmaschinen |
 | `img/ware/` | Produktfotos mit aufgesetztem Druck (aus Herstellerfotos gebaut; Bildrechte beim Lieferanten bestätigen) |
@@ -45,6 +48,12 @@ Story, die Wort für Wort aufleuchtet, Produktbilder in Live-Farbe.
    Schlüssel, öffnet die Seite automatisch das Mailprogramm. Nichts geht verloren.
 5. **Den Adminbereich aus Lovable** (Buchhaltung, Belege, Bestand) erst danach und getrennt neu bauen.
 
+## Gewinnspiel starten
+
+1. In `shop/produkte.json` unter `einstellungen.gewinnspiel` Ende, Auslosung und Anzahl eintragen.
+2. Vorschau ansehen: `vxbes.de/shop/?vorschau=1#gewinnspiel` (Absenden ist dort gesperrt).
+3. Nach Anwalt-Check und Ja von Kai und Janek: `"aktiv": true`. Nach dem Ende schließt das Formular von selbst.
+
 ## Shop: drei Kassen-Modi (`kasse` in `produkte.json`)
 
 | Modus | Was passiert | Wann |
@@ -61,7 +70,9 @@ Umschalten heißt: ein Wort in `produkte.json` ändern. `kleinunternehmer` true/
 |---|---|
 | `RESEND_API_KEY` | Mails verschicken |
 | `MAIL_TO` | Wohin Anfragen gehen |
-| `MAIL_FROM` | Absender, z. B. `VXBES <shop@vxbes.de>` (optional) |
+| `MAIL_FROM` | Absender, z. B. `VXBES <info@vxbes.de>` (Domain muss bei Resend bestätigt sein) |
+| `GEWINNSPIEL_EXPORT_KEY` | Langes Zufallswort für den Export der Gewinnspiel-Liste |
+| Bindung `DATEN` (KV) | Speicher für Voting und Gewinnspiel (Einstellungen → Bindungen → KV-Namespace) |
 | `STRIPE_SECRET_KEY` | Nur im Modus `stripe` |
 | `STRIPE_AGB_HAKEN` | `1` = Kunde muss bei Stripe AGB anhaken (optional) |
 

@@ -12,8 +12,8 @@
 <meta property="og:image" content="https://vxbes.de/img/og-shop.jpg">
 <link rel="icon" href="../favicon.png">
 <link rel="preload" href="../fonts/PermanentMarker.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=20261214c">
-<link rel="stylesheet" href="shop.css?v=20261214c">
+<link rel="stylesheet" href="../styles.css?v=202612141935">
+<link rel="stylesheet" href="shop.css?v=202612141935">
 </head>
 <body class="street">
 <div class="progress" aria-hidden="true"></div>
@@ -24,8 +24,12 @@
     <ul class="nav-links" id="menu">
       <li><a href="#drop">Drop 01</a></li>
       <li><a href="#lookbook">Lookbook</a></li>
+      <li><a href="#voting">Voting</a></li>
+      <li><a href="#gewinnspiel" id="navWin" hidden>Gewinnspiel</a></li>
       <li><a href="#faq-shop">Versand &amp; Fragen</a></li>
+      <li class="home-li"><a href="../index.html">← Zurück zu vxbes.de</a></li>
     </ul>
+    <a class="home-btn" href="../index.html" aria-label="Zurück zur Startseite vxbes.de"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>vxbes.de</span></a>
     <button class="cart-btn" id="cartOpen" aria-label="Warenkorb öffnen">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
       <span class="cart-count" id="cartCount" hidden>0</span>
@@ -69,7 +73,6 @@
       <div class="filters" role="tablist" aria-label="Kategorie">
         <button class="tab" role="tab" aria-selected="true" data-cat="alle">Alle</button>
         <button class="tab" role="tab" aria-selected="false" data-cat="hoodies">Hoodies</button>
-        <button class="tab" role="tab" aria-selected="false" data-cat="pullover">Sweater &amp; Jacken</button>
         <button class="tab" role="tab" aria-selected="false" data-cat="shirts">Shirts</button>
         <button class="tab" role="tab" aria-selected="false" data-cat="accessoires">Caps &amp; Co.</button>
       </div>
@@ -98,6 +101,40 @@
     </div>
   </section>
 
+  <section id="voting">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Community-Voting</span>
+        <h2 class="marker" style="font-weight:400">Was soll <span class="pink">gedruckt</span> werden?</h2>
+        <p class="lead">Tipp auf das Herz an deinen Favoriten. Hier siehst du live, was der Community gefällt.</p>
+      </div>
+      <ol class="rank" id="rank"></ol>
+      <p class="hint center" id="rankNote">Community-Voting: zeigt, was euch gefällt, keine Verkaufszahlen. Eine Stimme pro Teil. Was wir produzieren, entscheiden wir selbst.</p>
+    </div>
+  </section>
+
+  <section id="gewinnspiel" hidden>
+    <div class="wrap win">
+      <div class="win-copy">
+        <span class="eyebrow">Gewinnspiel</span>
+        <h2 class="marker" style="font-weight:400" id="winHead">Abonnier den Newsletter und gewinn dein <span class="pink">Lieblingsteil.</span></h2>
+        <p class="lead" id="winLead"></p>
+        <div class="win-pick" id="winPick" role="radiogroup" aria-label="Dein Lieblingsteil"></div>
+      </div>
+      <form class="win-form card" id="winForm" novalidate>
+        <p class="win-vorschau" id="winVorschau" hidden>Vorschau: Das Gewinnspiel ist noch nicht gestartet. Absenden ist gesperrt.</p>
+        <label>Vorname*<input name="vorname" autocomplete="given-name" required maxlength="60"></label>
+        <label>E-Mail*<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="chk" id="nlRow"><input type="checkbox" name="newsletter"> <span><span id="nlText"></span> Mehr in der <a href="../datenschutz.html#newsletter" class="pink" target="_blank">Datenschutzerklärung</a>.<i id="nlStar">*</i></span></label>
+        <label class="chk"><input type="checkbox" name="bedingungen" required> <span>Ich bin mindestens 18 Jahre alt und akzeptiere die <a href="gewinnspiel.html" class="pink" target="_blank">Teilnahmebedingungen</a>.*</span></label>
+        <button class="btn btn-pink" type="submit" id="winSend">Anmelden und teilnehmen</button>
+        <p class="hint">* Pflichtfeld. Du bekommst gleich eine Mail mit einem Bestätigungslink. Erst mit dem Klick darauf bist du im Lostopf und im Newsletter.</p>
+        <p class="win-msg" id="winMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
   <section id="story" style="background:var(--bg-2)">
     <div class="wrap split">
       <p class="story" id="storyText">Wir sind keine Modemarke von der Stange. VXBES kommt von der Straße, aus Trier, mit Krone und X. More than vibes.</p>
@@ -116,6 +153,15 @@
   </section>
 
 </main>
+
+<!-- Bild-Zoom: Mausrad, Zwei-Finger, Doppeltipp, Ziehen -->
+<dialog class="zoom" id="zoom" aria-label="Bild vergrößert">
+  <div class="zoom-stage" id="zoomStage"><img id="zoomImg" alt=""></div>
+  <button class="zoom-x" type="button" id="zoomClose" aria-label="Schließen">✕</button>
+  <button class="zoom-nav prev" type="button" id="zoomPrev" aria-label="Vorheriges Bild">‹</button>
+  <button class="zoom-nav next" type="button" id="zoomNext" aria-label="Nächstes Bild">›</button>
+  <p class="zoom-cap" id="zoomCap"></p>
+</dialog>
 
 <!-- Produkt-Ansicht -->
 <dialog class="pdialog" id="pdialog" aria-labelledby="pdName">
@@ -165,7 +211,7 @@
   </div>
 </footer>
 
-<script src="../main.js?v=20261214c" defer></script>
-<script src="shop.js?v=20261214c" defer></script>
+<script src="../main.js?v=202612141935" defer></script>
+<script src="shop.js?v=202612141935" defer></script>
 </body>
 </html>

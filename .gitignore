@@ -26,3 +26,4 @@ content/used_clips.json
 content/posted_slots.json
 public/
 brain/
+.wrangler/

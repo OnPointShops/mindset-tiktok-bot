@@ -68,11 +68,15 @@
   const renderGrid = () => {
     const list = P.filter((p) => cat === "alle" || p.kategorie === cat);
     $("#grid").innerHTML = list.map((p) => `
-      <button class="card item" type="button" data-id="${esc(p.id)}">
-        <div class="pic"><span class="sticker${p.status === "bald" ? " grey" : ""}">${statusLabel[p.status] || ""}</span>${mockup(p)}</div>
-        <div class="meta"><span><h3>${esc(p.name)}</h3><span class="dots">${p.farben.map((f) => `<i style="background:${esc(f.hex)}" title="${esc(f.name)}"></i>`).join("")}</span></span><span class="price">${eur(p.preis)}</span></div>
-      </button>`).join("") || `<p class="hint">In dieser Kategorie gibt es gerade nichts.</p>`;
+      <div class="cell">
+        <button class="card item" type="button" data-id="${esc(p.id)}">
+          <div class="pic"><span class="sticker${p.status === "bald" ? " grey" : ""}">${statusLabel[p.status] || ""}</span>${mockup(p)}<span class="peek">Ansehen</span></div>
+          <div class="meta"><span><h3>${esc(p.name)}</h3><span class="dots">${p.farben.map((f) => `<i style="background:${esc(f.hex)}" title="${esc(f.name)}"></i>`).join("")}</span></span><span class="price">${eur(p.preis)}</span></div>
+        </button>
+        ${heart(p.id)}
+      </div>`).join("") || `<p class="hint">In dieser Kategorie gibt es gerade nichts.</p>`;
     $$(".item", $("#grid")).forEach((b) => b.addEventListener("click", () => openProduct(b.dataset.id)));
+    bindHearts($("#grid"));
   };
 
   /* ---------- Produkt-Dialog ---------- */
@@ -99,7 +103,11 @@
   };
   const paint = () => {
     const hinweis = sel.farbe.bild_hinweis || cur.bild_hinweis;
-    $("#pdView").innerHTML = mockup(cur, sel.farbe) + (hinweis ? `<small class="sim">${esc(hinweis)}</small>` : "");
+    const foto = sel.farbe.foto || cur.foto;
+    $("#pdView").innerHTML = mockup(cur, sel.farbe) + (hinweis ? `<small class="sim">${esc(hinweis)}</small>` : "")
+      + (foto ? `<button type="button" class="zoom-btn" aria-label="Bild vergrößern">⤢ Zoom</button>` : "") + heart(cur.id, true);
+    bindHearts($("#pdView"));
+    const zb = $(".zoom-btn", dlg); if (zb) zb.addEventListener("click", () => openZoom(cur, sel.farbe));
     $("#pdColorName").textContent = sel.farbe.name;
     $("#pdQty").textContent = sel.menge;
     const add = $("#pdAdd");
@@ -221,6 +229,173 @@
     } catch { fail("Keine Verbindung zur Kasse. Bitte später erneut versuchen."); }
   });
 
+  /* ---------- Bild-Zoom: Lupe am Rechner, Vollbild mit Zwei-Finger-Zoom am Handy ----------
+     Nur echte Fotos sind zoombar; die SVG-Skizzen hätten vergrößert nichts zu zeigen. */
+  const pv = $("#pdView");
+  if (matchMedia("(pointer: fine)").matches) {
+    pv.addEventListener("pointermove", (e) => {
+      const img = $("img.foto", pv); if (!img) return;
+      const r = pv.getBoundingClientRect();
+      img.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+      pv.classList.add("lupe");
+    });
+    pv.addEventListener("pointerleave", () => pv.classList.remove("lupe"));
+  }
+  pv.addEventListener("click", (e) => { if (e.target.matches("img.foto") && cur) openZoom(cur, sel.farbe); });
+
+  const zd = $("#zoom"), zs = $("#zoomStage"), zi = $("#zoomImg");
+  let zList = [], zIdx = 0, z = { k: 1, x: 0, y: 0 };
+  const zApply = () => { zi.style.transform = `translate(${z.x}px, ${z.y}px) scale(${z.k})`; zs.classList.toggle("zoomed", z.k > 1.01); };
+  const zClamp = () => {
+    z.k = Math.min(5, Math.max(1, z.k));
+    const mx = (zi.offsetWidth * (z.k - 1)) / 2, my = (zi.offsetHeight * (z.k - 1)) / 2;
+    z.x = Math.min(mx, Math.max(-mx, z.x)); z.y = Math.min(my, Math.max(-my, z.y));
+    if (z.k === 1) z.x = z.y = 0;
+  };
+  const zShow = () => {
+    const b = zList[zIdx]; z = { k: 1, x: 0, y: 0 }; zApply();
+    zi.src = b.src; zi.alt = b.alt; $("#zoomCap").textContent = b.alt + (zList.length > 1 ? ` · ${zIdx + 1}/${zList.length}` : "");
+    $("#zoomPrev").hidden = $("#zoomNext").hidden = zList.length < 2;
+  };
+  const openZoom = (p, farbe) => {
+    zList = p.farben.filter((f) => f.foto || p.foto).map((f) => ({ src: f.foto || p.foto, alt: `${p.name} in ${f.name}` }))
+      .filter((b, i, a) => a.findIndex((x) => x.src === b.src) === i);
+    if (!zList.length) return;
+    zIdx = Math.max(0, zList.findIndex((b) => b.src === (farbe.foto || p.foto)));
+    zShow(); zd.showModal ? zd.showModal() : zd.setAttribute("open", "");
+  };
+  const zStep = (d) => { zIdx = (zIdx + d + zList.length) % zList.length; zShow(); };
+  $("#zoomPrev").addEventListener("click", () => zStep(-1));
+  $("#zoomNext").addEventListener("click", () => zStep(1));
+  $("#zoomClose").addEventListener("click", () => zd.close());
+  zd.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") zStep(-1); if (e.key === "ArrowRight") zStep(1); });
+  zs.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const r = zs.getBoundingClientRect(), cx = e.clientX - r.left - r.width / 2, cy = e.clientY - r.top - r.height / 2;
+    const k0 = z.k; z.k *= e.deltaY < 0 ? 1.15 : 1 / 1.15; zClamp();
+    const f = z.k / k0; z.x = cx - (cx - z.x) * f; z.y = cy - (cy - z.y) * f; zClamp(); zApply();
+  }, { passive: false });
+  // Zeiger: ein Finger/Maus verschiebt, zwei Finger zoomen, Doppeltipp schaltet 1x ↔ 2,5x
+  const pts = new Map(); let pinch = null, lastTap = 0, moved = false;
+  zs.addEventListener("pointerdown", (e) => {
+    zs.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false;
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), k: z.k }; }
+  });
+  zs.addEventListener("pointermove", (e) => {
+    const p = pts.get(e.pointerId); if (!p) return;
+    if (pts.size === 2 && pinch) {
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const [a, b] = [...pts.values()]; z.k = pinch.k * (Math.hypot(a.x - b.x, a.y - b.y) / pinch.d); moved = true;
+    } else if (z.k > 1) {
+      z.x += e.clientX - p.x; z.y += e.clientY - p.y; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (Math.abs(e.movementX) + Math.abs(e.movementY) > 2) moved = true;
+    } else { if (Math.abs(e.clientX - p.x) > 8) moved = true; p.dx = e.clientX - p.x; }
+    zClamp(); zApply();
+  });
+  const up = (e) => {
+    const p = pts.get(e.pointerId); pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
+    if (!p) return;
+    if (z.k === 1 && p.dx && Math.abs(p.dx) > 60 && zList.length > 1) { zStep(p.dx < 0 ? 1 : -1); return; } // Wischen = nächstes Bild
+    if (!moved && pts.size === 0) {
+      const now = Date.now();
+      if (now - lastTap < 300) {
+        const r = zs.getBoundingClientRect();
+        if (z.k > 1) z = { k: 1, x: 0, y: 0 }; else { z.k = 2.5; z.x = -(e.clientX - r.left - r.width / 2) * 1.5; z.y = -(e.clientY - r.top - r.height / 2) * 1.5; }
+        zClamp(); zApply(); lastTap = 0;
+      } else lastTap = now;
+    }
+  };
+  zs.addEventListener("pointerup", up); zs.addEventListener("pointercancel", up);
+
+  /* ---------- Community-Voting ----------
+     Zahlen kommen nur von /api/vote. Antwortet die Schnittstelle nicht, verschwinden Herzen und
+     Rangliste: lieber keine Funktion als ausgedachte Zahlen. Im Browser steht nur, für welche
+     Teile schon abgestimmt wurde (für die gewünschte Funktion nötig, § 25 Abs. 2 Nr. 2 TDDDG). */
+  const VKEY = "vxbes_votes_v1";
+  let votes = null, mine = [];
+  try { mine = JSON.parse(localStorage.getItem(VKEY)) || []; } catch {}
+  const heart = (id, gross) => votes ? `<button type="button" class="heart${gross ? " big" : ""}" data-vote="${esc(id)}" aria-pressed="${mine.includes(id)}" aria-label="Gefällt mir: ${esc((prod(id) || {}).name || id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.5c2.3 0 3.6 1.3 4.4 2.5h3.2c.8-1.2 2.1-2.5 4.4-2.5 3.7 0 5.6 3.9 4 7.2C19.5 16.4 12 21 12 21z"/></svg><b>${votes.stimmen[id] || 0}</b></button>` : "";
+  const bindHearts = (root) => $$("[data-vote]", root).forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); vote(b.dataset.vote); }));
+  const paintVotes = () => {
+    $$("[data-vote]").forEach((b) => { const id = b.dataset.vote; b.setAttribute("aria-pressed", mine.includes(id)); $("b", b).textContent = votes.stimmen[id] || 0; });
+    const top = P.filter((p) => p.status !== "bald").map((p) => [p, votes.stimmen[p.id] || 0]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const max = Math.max(1, top[0] ? top[0][1] : 1);
+    $("#rank").innerHTML = votes.gesamt === 0
+      ? `<li class="rank-leer">Noch keine Stimmen. Sei die erste Stimme und tipp auf ein Herz.</li>`
+      : top.map(([p, n], i) => `<li><button type="button" data-open="${esc(p.id)}"><span class="rank-n marker">${i + 1}</span>
+          <span class="rank-pic">${mockup(p)}</span><span class="rank-t"><b>${esc(p.name)}</b><span class="rank-bar"><i style="width:${(n / max) * 100}%"></i></span></span>
+          <span class="rank-c">${n} ${n === 1 ? "Stimme" : "Stimmen"}</span></button></li>`).join("");
+    $$("#rank [data-open]").forEach((b) => b.addEventListener("click", () => openProduct(b.dataset.open)));
+  };
+  const vote = async (id) => {
+    if (mine.includes(id)) { toast("Für dieses Teil hast du schon abgestimmt ♥"); return; }
+    mine.push(id); try { localStorage.setItem(VKEY, JSON.stringify(mine)); } catch {}
+    votes.stimmen[id] = (votes.stimmen[id] || 0) + 1; votes.gesamt++; paintVotes();
+    $$(`[data-vote="${CSS.escape(id)}"]`).forEach((b) => { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); });
+    try {
+      const r = await fetch("/api/vote", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) { votes.stimmen[id] = j.stimmen; paintVotes(); toast("Danke für deine Stimme ♥"); }
+      else if (r.status === 409) toast(j.fehler || "Heute schon abgestimmt.");
+      else throw 0;
+    } catch { votes.stimmen[id]--; votes.gesamt--; mine = mine.filter((x) => x !== id); try { localStorage.setItem(VKEY, JSON.stringify(mine)); } catch {} paintVotes(); toast("Stimme konnte nicht gezählt werden. Bitte später nochmal."); }
+  };
+  const loadVotes = () => fetch("/api/vote", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+    if (!j || !j.stimmen) throw 0;
+    votes = j; renderGrid(); paintVotes();
+  }).catch(() => { votes = null; $("#voting").hidden = true; const l = $('a[href="#voting"]'); if (l) l.parentElement.hidden = true; });
+
+  const toast = (t) => {
+    let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+    el.textContent = t; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2600);
+  };
+
+  /* ---------- Gewinnspiel "Gewinn dein Lieblingsteil" ----------
+     Läuft nur, wenn einstellungen.gewinnspiel.aktiv true ist. Mit ?vorschau=1 kann Kai den Abschnitt
+     vorher ansehen, Absenden bleibt dann gesperrt. Teilnahme und Newsletter sind zwei getrennte
+     Häkchen (Kopplungsverbot Art. 7 Abs. 4 DSGVO); gültig wird beides erst nach Klick in der Mail. */
+  const renderWin = () => {
+    const g = S.gewinnspiel || {}, vorschau = new URLSearchParams(location.search).has("vorschau");
+    const offen = g.aktiv && !(g.ende && Date.now() > Date.parse(g.ende));
+    if (!offen && !vorschau) return;
+    $("#gewinnspiel").hidden = false; $("#navWin").hidden = false;
+    $("#winVorschau").hidden = offen;
+    const ende = g.ende ? new Date(g.ende).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }) : "";
+    // Kopplung offen benennen (Vorprüfung recht, OLG Frankfurt 6 U 6/19): Überschrift, Untertitel, eigenes Pflicht-Häkchen
+    const pf = Boolean(g.newsletter_pflicht);
+    if (!pf) $("#winHead").innerHTML = `Gewinn dein <span class="pink">Lieblingsteil.</span>`;
+    $("#winLead").textContent = `Wir verlosen ${g.anzahl || 1} × dein Lieblingsteil aus dem Drop, in deiner Größe und versandkostenfrei. Teilnahme ab 18, kostenlos, ohne Kauf.`
+      + (pf ? " Mitmachen kannst du mit der Newsletter-Anmeldung. Abmelden geht jederzeit, du bleibst trotzdem im Lostopf." : "")
+      + (ende ? ` Teilnahmeschluss: ${ende} Uhr.` : "");
+    $("#nlText").textContent = g.text_newsletter || "";
+    $("#nlStar").hidden = !pf; $('[name="newsletter"]').required = pf;
+    const teile = P.filter((p) => p.status !== "bald");
+    $("#winPick").innerHTML = teile.map((p, i) => `<label class="pick"><input type="radio" name="teil" value="${esc(p.id)}"${i === 0 ? " required" : ""}><span class="pick-pic">${mockup(p)}</span><span class="pick-n">${esc(p.name)}</span></label>`).join("");
+    const f = $("#winForm"), msg = $("#winMsg");
+    const st = new URLSearchParams(location.search).get("gewinnspiel");
+    const meld = { bestaetigt: `Bestätigt! Du bist im Lostopf${g.newsletter_pflicht ? " und bekommst ab jetzt den VXBES-Newsletter" : ""}.${g.auslosung_bis ? ` Wir losen bis ${datum(g.auslosung_bis)} aus.` : ""}`, abgelaufen: "Der Bestätigungslink ist abgelaufen. Bitte melde dich einfach nochmal an.", abgemeldet: "Du bist vom Newsletter abgemeldet. Deine Gewinnspiel-Teilnahme bleibt bestehen." };
+    if (meld[st]) { msg.textContent = meld[st]; msg.className = "win-msg ok"; }
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const d = new FormData(f), teil = $("#winPick input:checked");
+      const say = (t, ok) => { msg.textContent = t; msg.className = "win-msg " + (ok ? "ok" : "err"); };
+      if (!offen) return say("Das ist nur die Vorschau. Das Gewinnspiel ist noch nicht gestartet.");
+      if (!teil) return say("Wähl oben zuerst dein Lieblingsteil.");
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      const btn = $("#winSend"); btn.disabled = true; btn.textContent = "Wird gesendet …";
+      try {
+        const r = await fetch("/api/gewinnspiel", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
+          vorname: d.get("vorname"), email: d.get("email"), website: d.get("website"), lieblingsteil: teil.value,
+          volljaehrig: Boolean(d.get("bedingungen")), bedingungen: Boolean(d.get("bedingungen")), newsletter: Boolean(d.get("newsletter")) }) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok) { f.reset(); say("Fast geschafft! Schau in dein Postfach (auch im Spam-Ordner) und bestätige deine Anmeldung.", true); }
+        else say(j.fehler || "Das hat nicht geklappt. Bitte später nochmal.");
+      } catch { say("Keine Verbindung. Bitte später nochmal."); }
+      btn.disabled = false; btn.textContent = "Anmelden und teilnehmen";
+    });
+    if (st || location.hash === "#gewinnspiel") setTimeout(() => $("#gewinnspiel").scrollIntoView(), 300);
+  };
+
   /* ---------- Filter ---------- */
   $$(".filters .tab").forEach((t) => t.addEventListener("click", () => {
     cat = t.dataset.cat; $$(".filters .tab").forEach((x) => x.setAttribute("aria-selected", x === t)); renderGrid();
@@ -263,7 +438,7 @@
     S = d.einstellungen; P = d.produkte.filter((p) => p.aktiv !== false);
     if (S.kasse === "extern") $("#cartOpen").hidden = true;
     $("#priceNote").textContent = `Alle Preise ${steuerText()} ${versandText()}.`;
-    load(); renderGrid(); renderCart(); renderFaq();
+    load(); renderGrid(); renderCart(); renderFaq(); renderWin(); loadVotes();
     // Lookbook und Polaroids öffnen direkt das Produkt
     $$("[data-open]").forEach((b) => b.addEventListener("click", () => openProduct(b.dataset.open)));
     if (location.hash === "#warenkorb") openCart();
