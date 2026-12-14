@@ -48,7 +48,10 @@ export async function onRequestPost({ request, env }) {
 
   const kat = await katalog(request, env);
   const g = (kat.einstellungen && kat.einstellungen.gewinnspiel) || {};
-  if (!g.aktiv) return json(403, { fehler: "Das Gewinnspiel läuft gerade nicht." });
+  // Testlauf: Solange aktiv=false ist, darf nur, wer den geheimen Schlüssel kennt (Link ?test=<GEWINNSPIEL_EXPORT_KEY>),
+  // das Formular absenden. So lässt sich alles echt testen, bevor Besucher mitmachen können.
+  const testlauf = !g.aktiv && Boolean(env.GEWINNSPIEL_EXPORT_KEY) && d.test === env.GEWINNSPIEL_EXPORT_KEY;
+  if (!g.aktiv && !testlauf) return json(403, { fehler: "Das Gewinnspiel läuft gerade nicht." });
   if (g.ende && Date.now() > Date.parse(g.ende)) return json(403, { fehler: "Das Gewinnspiel ist beendet." });
   if (!env.DATEN || !env.RESEND_API_KEY) return json(503, { fehler: "Anmeldung ist noch nicht eingerichtet." });
 
@@ -68,7 +71,7 @@ export async function onRequestPost({ request, env }) {
   await env.DATEN.put("g:w:" + t, JSON.stringify({
     email, vorname, lieblingsteil: produkt.id, newsletter,
     einwilligung: { teilnahme: g.text_teilnahme || "", newsletter: newsletter ? (g.text_newsletter || "") : "" },
-    bedingungen_version: g.bedingungen_version || "", quelle: g.quelle || "Gewinnspiel", angemeldet: new Date().toISOString(),
+    bedingungen_version: g.bedingungen_version || "", quelle: g.quelle || "Gewinnspiel", test: testlauf, angemeldet: new Date().toISOString(),
   }), { expirationTtl: 2 * TAG });
 
   const origin = new URL(request.url).origin;
@@ -113,7 +116,7 @@ export async function onRequestGet({ request, env }) {
         `<p>${esc(w.vorname)} (${esc(w.email)}) nimmt teil. Lieblingsteil: ${esc(w.lieblingsteil)}. Newsletter: ${eintrag.newsletter ? "ja" : "nein"}.</p>`,
         `${w.vorname} (${w.email}) nimmt teil. Lieblingsteil: ${w.lieblingsteil}. Newsletter: ${eintrag.newsletter ? "ja" : "nein"}.`).catch(() => {});
     }
-    return weiter(origin, "bestaetigt");
+    return weiter(origin, w.test ? "bestaetigt&test=1" : "bestaetigt");
   }
 
   const ab = url.searchParams.get("abmelden");
@@ -129,13 +132,13 @@ export async function onRequestGet({ request, env }) {
   const ex = url.searchParams.get("export");
   if (ex) {
     if (!env.GEWINNSPIEL_EXPORT_KEY || ex !== env.GEWINNSPIEL_EXPORT_KEY) return json(403, { fehler: "Kein Zugriff." });
-    const zeilen = [["email", "vorname", "lieblingsteil", "newsletter", "angemeldet", "bestaetigt", "abgemeldet"]];
+    const zeilen = [["email", "vorname", "lieblingsteil", "newsletter", "angemeldet", "bestaetigt", "abgemeldet", "test"]];
     let cursor;
     do {
       const l = await env.DATEN.list({ prefix: "g:e:", cursor });
       for (const k of l.keys) {
         const e = JSON.parse((await env.DATEN.get(k.name)) || "null");
-        if (e) zeilen.push([e.email, e.vorname, e.lieblingsteil, e.newsletter ? "ja" : "nein", e.angemeldet, e.bestaetigt, e.abgemeldet || ""]);
+        if (e) zeilen.push([e.email, e.vorname, e.lieblingsteil, e.newsletter ? "ja" : "nein", e.angemeldet, e.bestaetigt, e.abgemeldet || "", e.test ? "ja" : ""]);
       }
       cursor = l.list_complete ? null : l.cursor;
     } while (cursor);

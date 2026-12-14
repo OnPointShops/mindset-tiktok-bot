@@ -359,8 +359,10 @@
      vorher ansehen, Absenden bleibt dann gesperrt. Teilnahme und Newsletter sind zwei getrennte
      Häkchen (Kopplungsverbot Art. 7 Abs. 4 DSGVO); gültig wird beides erst nach Klick in der Mail. */
   const renderWin = () => {
-    const g = S.gewinnspiel || {}, vorschau = new URLSearchParams(location.search).has("vorschau");
-    const offen = g.aktiv && !(g.ende && Date.now() > Date.parse(g.ende));
+    const q = new URLSearchParams(location.search), g = S.gewinnspiel || {};
+    // Testlauf: ?test=<Schlüssel> öffnet das Formular für Kai, bevor es für alle startet (Server prüft den Schlüssel)
+    const testKey = q.get("test"), vorschau = q.has("vorschau") || Boolean(testKey);
+    const offen = (g.aktiv || (testKey && testKey !== "1")) && !(g.ende && Date.now() > Date.parse(g.ende));
     if (!offen && !vorschau) {
       // Noch nicht gestartet: Ankündigung statt Formular. Es werden keine Daten abgefragt.
       $("#winForm").hidden = true; $("#winSoon").hidden = false;
@@ -371,7 +373,8 @@
       $$("#winPick [data-open]").forEach((b) => b.addEventListener("click", () => openProduct(b.dataset.open)));
       return;
     }
-    $("#winVorschau").hidden = offen;
+    $("#winVorschau").hidden = offen && !testKey;
+    if (testKey) $("#winVorschau").textContent = offen ? "Testlauf: Nur du siehst dieses Formular. Einträge werden in der Liste als Test markiert." : "Testlauf abgeschlossen. Dein Ergebnis steht unten.";
     const ende = g.ende ? new Date(g.ende).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }) : "";
     // Kopplung offen benennen (Vorprüfung recht, OLG Frankfurt 6 U 6/19): Überschrift, Untertitel, eigenes Pflicht-Häkchen
     const pf = Boolean(g.newsletter_pflicht);
@@ -398,7 +401,7 @@
       try {
         const r = await fetch("/api/gewinnspiel", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
           vorname: d.get("vorname"), email: d.get("email"), website: d.get("website"), lieblingsteil: teil.value,
-          volljaehrig: Boolean(d.get("bedingungen")), bedingungen: Boolean(d.get("bedingungen")), newsletter: Boolean(d.get("newsletter")) }) });
+          volljaehrig: Boolean(d.get("bedingungen")), bedingungen: Boolean(d.get("bedingungen")), newsletter: Boolean(d.get("newsletter")), test: testKey || undefined }) });
         const j = await r.json().catch(() => ({}));
         if (r.ok) { f.reset(); say("Fast geschafft! Schau in dein Postfach (auch im Spam-Ordner) und bestätige deine Anmeldung.", true); }
         else say(j.fehler || "Das hat nicht geklappt. Bitte später nochmal.");

@@ -283,6 +283,26 @@ try {
     await ctx.close();
   });
 
+  await test("Testlauf: geheimer Link öffnet Formular, Eintrag als Test markiert", async () => {
+    empfangen.length = 0;
+    const { page, ctx } = await seite(urlB, "/shop/?test=export-test#gewinnspiel");
+    await page.waitForSelector("#winForm:not([hidden])");
+    assert.match(await page.textContent("#winVorschau"), /Testlauf/);
+    await page.click(".pick:nth-child(1) .pick-pic");
+    await page.fill("#winForm [name=vorname]", "Kai"); await page.fill("#winForm [name=email]", "kai@example.org");
+    await page.click("#winForm [name=newsletter]"); await page.click("#winForm [name=bedingungen]");
+    await page.click("#winSend");
+    await page.waitForSelector("#winMsg.ok", { timeout: 8000 });
+    const m = JSON.parse(empfangen.find((e) => e.url === "/emails").body);
+    const link = m.text.match(/http\S+bestaetigen=\w+/)[0].replace(/^http:\/\/[^/]+/, urlB);
+    await page.goto(link); await page.waitForSelector("#winMsg.ok");
+    assert.match(page.url(), /test=1/);
+    const csv = await (await fetch(urlB + "/api/gewinnspiel?export=export-test")).text();
+    assert.match(csv, /"kai@example.org".*"ja"$/m);
+    const falsch = await fetch(urlB + "/api/gewinnspiel", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ test: "rate", vorname: "X", email: "x@example.org", lieblingsteil: "split-hoodie", volljaehrig: true, bedingungen: true, newsletter: true }) });
+    assert.equal(falsch.status, 403);
+    await ctx.close();
+  });
   await test("Instagram und Facebook auf Hauptseite und Shop verlinkt", async () => {
     for (const pfad of ["/", "/shop/"]) {
       const { page, ctx } = await seite(urlA, pfad);
