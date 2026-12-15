@@ -600,3 +600,14 @@ input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 14px
 .hero-pills { justify-content: center; margin-bottom: 26px; }
 .hero-pills .live-pill { margin-bottom: 0; }
 .age-pill { opacity: 0; animation: fadeUp .7s var(--ease) .3s forwards; }
+
+/* Standortfinder: Reiter und Hinweis auf der Startseite (eigene Seite unter /standortfinder/) */
+.nav-links .sf-link { color: #fff; }
+.new-tag { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: var(--pink); color: #000; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; vertical-align: 2px; }
+.sf-teaser-sec { padding: 0 0 clamp(50px, 7vw, 80px); background: var(--bg-2); }
+.sf-teaser { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: var(--radius); border: 1px solid rgba(255,45,122,.5);
+  background: linear-gradient(135deg, rgba(255,45,122,.16), transparent 70%); color: #fff; text-decoration: none; transition: border-color .3s, transform .3s; }
+.sf-teaser:hover { border-color: var(--pink); transform: translateY(-2px); }
+.sf-teaser svg { width: 34px; height: 34px; flex: 0 0 auto; }
+.sf-teaser small { display: block; color: var(--pink); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.sf-teaser b { font-size: 16px; }

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Standortfinder by VXBES · Automatenstandorte per Foto prüfen</title>
+<meta name="description" content="Foto machen, Standort-Steckbrief bekommen: Adresse, Liegenschaftskarte, Umfeld-Check und Bewertung für alle, die Standorte für Automaten suchen. Jetzt auf die Warteliste.">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://vxbes.de/standortfinder/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Standortfinder by VXBES">
+<meta property="og:description" content="Vom Handyfoto zum fertigen Standort-Steckbrief. Jetzt kostenlos auf die Warteliste.">
+<meta property="og:image" content="https://vxbes.de/img/og.jpg">
+<link rel="icon" href="../favicon.png">
+<link rel="preload" href="../fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css?v=202612151246">
+<link rel="stylesheet" href="standortfinder.css?v=202612151246">
+</head>
+<body class="sf">
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav sf-nav scrolled">
+  <div class="wrap">
+    <a class="sf-logo" href="#top" aria-label="Standortfinder by VXBES, nach oben">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="var(--pink)"/><circle cx="12" cy="10" r="2.6" fill="#050505"/></svg>
+      <span>Standortfinder <small>by <b>VXBES</b></small></span>
+    </a>
+    <a class="sf-home" href="../" aria-label="Zurück zu vxbes.de">← vxbes.de</a>
+    <a class="btn btn-pink sf-navcta" href="#warteliste">Auf die Warteliste</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ HERO ============ -->
+  <section class="sf-hero">
+    <div class="wrap sf-hero-grid">
+      <div>
+        <p class="sf-badge"><span class="dot"></span> Bald verfügbar · Warteliste offen</p>
+        <h1>Foto machen. Standort checken. <em>Ansprechpartner</em> recherchieren.</h1>
+        <p class="lead">Für alle, die Standorte für Automaten suchen: Ein Handyfoto genügt. Adresse, Karte, Liegenschaftskarte, Umfeld-Check und Bewertung landen Sekunden später sortiert in deinem Postfach.</p>
+        <div class="sf-ctas">
+          <a class="btn btn-pink" href="#warteliste">Kostenlos auf die Warteliste</a>
+          <a class="btn" href="#so-gehts">So funktioniert’s</a>
+        </div>
+        <p class="sf-small">Die ersten 100 bestätigten Einträge bekommen zum Start 3 Monate einen Tarif ihrer Wahl kostenlos. Danach endet das automatisch, ohne Abo. Weiter geht es nur, wenn du aktiv buchst.</p>
+      </div>
+      <div class="sf-phone" aria-label="Beispiel: So sieht ein Standort-Steckbrief aus" role="img">
+        <div class="sf-screen">
+          <div class="sf-mailhead"><span class="sf-from">Standortfinder</span><span class="sf-time">jetzt</span></div>
+          <p class="sf-subj">Standort SF-0427 · Musterstraße 12, Trier</p>
+          <div class="sf-score"><div class="sf-ring" style="--s:78"><b>78</b></div><div><b>Guter Standort</b><span>Haltestelle 40 m · Supermarkt 120 m</span></div></div>
+          <div class="sf-map" aria-hidden="true">
+            <svg viewBox="0 0 200 110"><g fill="none" stroke="#3a3a42" stroke-width="1.2"><path d="M0 30h200M0 78h200M62 0v110M140 0v110"/></g>
+              <g fill="#17171b" stroke="#55555f" stroke-width=".8"><rect x="8" y="36" width="48" height="36"/><rect x="68" y="36" width="30" height="36"/><rect x="100" y="36" width="34" height="36"/><rect x="146" y="36" width="46" height="36"/><rect x="8" y="84" width="48" height="22"/><rect x="68" y="84" width="66" height="22"/></g>
+              <g fill="#8a8a95" font-size="7" font-family="Montserrat"><text x="78" y="57">10</text><text x="110" y="57">12</text><text x="160" y="57">14</text></g>
+              <circle cx="116" cy="46" r="9" fill="rgba(255,45,122,.25)"/><circle cx="116" cy="46" r="3.5" fill="#ff2d7a"/></svg>
+          </div>
+          <ul class="sf-checks"><li class="ok">Bushaltestelle in Sichtweite</li><li class="ok">Viel Fußverkehr abends</li><li class="warn">Schule in 210 m Entfernung</li></ul>
+          <p class="sf-tiny">Beispiel mit erfundenen Daten · Karte schematisch</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEM ============ -->
+  <section class="sf-sec">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Das Problem</span><h2>Standortsuche kostet mehr Zeit als das Aufstellen selbst.</h2></div>
+      <div class="sf-grid4">
+        <div class="card reveal"><span class="sf-ico">📸</span><h3>Fotos ohne Adresse</h3><p>Hunderte Wände in der Galerie, aber welche war wo?</p></div>
+        <div class="card reveal"><span class="sf-ico">🏠</span><h3>Wem gehört das Haus?</h3><p>Gute Fläche gefunden, aber kein Ansprechpartner.</p></div>
+        <div class="card reveal"><span class="sf-ico">🚸</span><h3>Schule um die Ecke</h3><p>Erst beim Amt gemerkt, dass der Standort nicht passt.</p></div>
+        <div class="card reveal"><span class="sf-ico">🗂️</span><h3>Zettelwirtschaft</h3><p>Notizen auf Papier, in WhatsApp und im Kopf.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SO GEHT'S ============ -->
+  <section class="sf-sec sf-alt" id="so-gehts">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">So funktioniert’s</span><h2>Drei Schritte. Ein Foto.</h2></div>
+      <ol class="sf-steps">
+        <li class="reveal"><b>1</b><h3>Foto machen</h3><p>Standortfinder im Handy-Browser öffnen, Wand fotografieren. Auch mehrere Fotos pro Standort.</p></li>
+        <li class="reveal"><b>2</b><h3>Kurz ergänzen</h3><p>Optional: Montageart, Sichtbarkeit, Passanten. Je ein Tipp.</p></li>
+        <li class="reveal"><b>3</b><h3>Mail bekommen</h3><p>Sekunden später liegt der fertige Standort-Steckbrief in deinem Postfach.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ WAS DU BEKOMMST ============ -->
+  <section class="sf-sec">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Was du bekommst</span><h2>Ein Standort. Eine Mail. Alles drin.</h2></div>
+      <div class="sf-grid3">
+        <div class="card reveal"><h3>Standort-Score 0–100</h3><p>Lage, Umfeld und Frequenz auf einen Blick, mit Ampel.</p></div>
+        <div class="card reveal"><h3>Adresse &amp; Karte</h3><p>Mit Hausnummer, Kartenausschnitt und Link zur Route.</p></div>
+        <div class="card reveal"><h3>Liegenschaftskarte</h3><p>Ausschnitt mit Flurstücken und Hausnummern drumherum. Zunächst nur für Rheinland-Pfalz.</p></div>
+        <div class="card reveal"><h3>Umfeld-Check</h3><p>Was dafür spricht (Haltestelle, Supermarkt, Gastro) und was dagegen (Konkurrenz, Schule, Kita, Spielplatz).</p></div>
+        <div class="card reveal"><h3>Kontakt-Hinweise</h3><p>Öffentlich auffindbare Firmen im Gebäude, zum Beispiel Hausverwaltungen, als Startpunkt für deine Anfrage. Kein Eigentümernachweis.</p></div>
+        <div class="card reveal"><h3>Ordnung im Postfach</h3><p>Alle Fotos im Anhang, jeder Standort mit Nummer, durchsuchbar.</p></div>
+      </div>
+      <div class="sf-mid reveal"><a class="btn btn-pink" href="#warteliste">Auf die Warteliste</a></div>
+    </div>
+  </section>
+
+  <!-- ============ FUNKTIONEN ============ -->
+  <section class="sf-sec sf-alt">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Funktionen</span><h2>Gebaut für die Straße.</h2></div>
+      <ul class="sf-feat">
+        <li class="reveal"><b>Umfeld-Hinweise</b><span>Zeigt Schulen, Kitas, Jugendzentren und Spielplätze in der Nähe. Das ist keine rechtliche Prüfung.</span></li>
+        <li class="reveal"><b>Konkurrenz-Radar</b><span>Zeigt Kioske, Läden und andere Automaten im Umkreis.</span></li>
+        <li class="reveal"><b>Ohne App-Store</b><span>Läuft im Handy-Browser und liegt wie eine App auf dem Startbildschirm.</span></li>
+        <li class="reveal"><b>Mehrere Fotos</b><span>Alle Bilder eines Standorts landen zusammen in einer Mail.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ FÜR WEN ============ -->
+  <section class="sf-sec">
+    <div class="wrap">
+      <div class="sec-head center reveal"><span class="eyebrow">Für wen?</span><h2>Gemacht für Automatenaufsteller. Nützlich für alle, die Standorte suchen.</h2></div>
+      <ul class="sf-chips reveal">
+        <li>Snack- &amp; Getränkeautomaten</li><li>Automaten für altersbeschränkte Ware</li><li>Hof- &amp; Regionalautomaten</li><li>Paket- &amp; Abholstationen</li><li>Werbeflächen</li><li>Ladesäulen</li><li>Filialexpansion</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PREISE ============ -->
+  <section class="sf-sec sf-alt" id="preise">
+    <div class="wrap">
+      <div class="sec-head center reveal"><span class="eyebrow">Preise</span><h2>Geplante Preise</h2><p class="lead">Stand 12/2026, unverbindlich. Auf der Warteliste zahlst du nichts und gehst keine Verpflichtung ein. Standortfinder richtet sich an Gewerbetreibende.</p></div>
+      <div class="sf-prices">
+        <div class="sf-price reveal"><h3>Starter</h3><p class="sf-eur">19 €<small>/Monat</small></p><p class="sf-net">inkl. 19 % MwSt. · netto 15,97 €</p><ul><li>30 Standorte im Monat</li><li>Score &amp; Umfeld-Check</li><li>Liegenschaftskarte</li></ul></div>
+        <div class="sf-price sf-top reveal"><span class="sf-flag">Beliebt</span><h3>Profi</h3><p class="sf-eur">39 €<small>/Monat</small></p><p class="sf-net">inkl. 19 % MwSt. · netto 32,77 €</p><ul><li>Unbegrenzt Standorte</li><li>Score &amp; Umfeld-Check</li><li>Liegenschaftskarte</li><li>Kontakt-Hinweise</li><li>Export als Excel/CSV</li></ul></div>
+        <div class="sf-price reveal"><h3>Team</h3><p class="sf-eur">79 €<small>/Monat</small></p><p class="sf-net">inkl. 19 % MwSt. · netto 66,39 €</p><ul><li>Wie Profi</li><li>Bis zu 5 Nutzer</li></ul></div>
+      </div>
+      <p class="sf-small center">Die ersten 100 bestätigten Wartelisten-Einträge bekommen zum Start 3 Monate einen Tarif ihrer Wahl kostenlos. Danach endet der Gratiszeitraum automatisch, ohne Abo. Weiter geht es nur, wenn du aktiv buchst.</p>
+    </div>
+  </section>
+
+  <!-- ============ GESCHICHTE ============ -->
+  <section class="sf-sec">
+    <div class="wrap sf-story reveal">
+      <span class="eyebrow">Unsere Geschichte</span>
+      <h2>Von Aufstellern. Für Aufsteller.</h2>
+      <p class="lead">Wir stellen selbst Automaten auf. Jeden Tag sind wir durch die Straßen gefahren, haben Wände fotografiert und abends stundenlang gesucht, wer der richtige Ansprechpartner ist und ob der Standort überhaupt passt. Also haben wir uns ein Werkzeug gebaut. Jetzt wollen wir es mit allen teilen, die das gleiche Problem haben.</p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="sf-sec sf-alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">FAQ</span><h2>Häufige Fragen</h2></div>
+      <div class="sf-faq">
+        <details class="reveal"><summary>Brauche ich eine App?</summary><p>Nein. Standortfinder läuft im Handy-Browser. Du legst ihn wie eine App auf den Startbildschirm.</p></details>
+        <details class="reveal"><summary>Wo funktioniert es?</summary><p>Adresse, Karte, Umfeld und Score sollen deutschlandweit funktionieren. Die Liegenschaftskarte gibt es zum Start für Rheinland-Pfalz, weitere Bundesländer sollen folgen.</p></details>
+        <details class="reveal"><summary>Finde ich damit sicher den Eigentümer?</summary><p>Nein. Standortfinder zeigt nur öffentlich auffindbare Hinweise, zum Beispiel Firmen an der Adresse. Wer Eigentümer ist, steht im Grundbuch. Einsicht gibt das Grundbuchamt nur, wenn man ein berechtigtes Interesse nachweist.</p></details>
+        <details class="reveal"><summary>Wie genau ist der Standort?</summary><p>GPS ist direkt an Hauswänden oft 5 bis 20 Meter ungenau. Darum zeigt die Liegenschaftskarte die Hausnummern rundherum, und du kannst die Adresse korrigieren.</p></details>
+        <details class="reveal"><summary>Was passiert mit meinen Fotos?</summary><p>Die Steckbriefe kommen per Mail in dein Postfach, und wir verkaufen keine Daten. Wie Fotos und Standortdaten im fertigen Werkzeug verarbeitet werden, steht vor dem Start in einer eigenen Datenschutzerklärung.</p></details>
+        <details class="reveal"><summary>Wann geht es los?</summary><p>Wir starten mit einer kleinen Testgruppe aus der Warteliste. Wer früher eingetragen ist, ist früher dabei.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WARTELISTE ============ -->
+  <section class="sf-sec" id="warteliste">
+    <div class="wrap">
+      <div class="sf-form-card reveal">
+        <span class="eyebrow">Warteliste</span>
+        <h2>Sei bei den Ersten dabei.</h2>
+        <p class="sf-done" id="wlDone" hidden></p>
+        <form id="wl" novalidate>
+          <label>E-Mail*<input type="email" name="email" autocomplete="email" required maxlength="120" placeholder="name@beispiel.de"></label>
+          <fieldset><legend>Was suchst du für Standorte?</legend>
+            <div class="sf-opts">
+              <label><input type="checkbox" name="art" value="Automaten"> Automaten</label>
+              <label><input type="checkbox" name="art" value="Paketstation"> Paketstation</label>
+              <label><input type="checkbox" name="art" value="Werbefläche"> Werbefläche</label>
+              <label><input type="checkbox" name="art" value="Ladesäule"> Ladesäule</label>
+              <label><input type="checkbox" name="art" value="Filialen"> Filialen</label>
+              <label><input type="checkbox" name="art" value="Sonstiges"> Sonstiges</label>
+            </div></fieldset>
+          <fieldset><legend>Wie viele Standorte prüfst du im Monat?</legend>
+            <div class="sf-opts">
+              <label><input type="radio" name="anzahl" value="1–10"> 1–10</label>
+              <label><input type="radio" name="anzahl" value="11–50"> 11–50</label>
+              <label><input type="radio" name="anzahl" value="über 50"> über 50</label>
+            </div></fieldset>
+          <fieldset><legend>Welcher Tarif würde passen?</legend>
+            <div class="sf-opts">
+              <label><input type="radio" name="tarif" value="Starter"> Starter</label>
+              <label><input type="radio" name="tarif" value="Profi"> Profi</label>
+              <label><input type="radio" name="tarif" value="Team"> Team</label>
+              <label><input type="radio" name="tarif" value="keiner"> keiner</label>
+            </div></fieldset>
+          <label>Was ist dein größtes Problem bei der Standortsuche? <i>(optional, bitte keine Namen oder Daten anderer Personen)</i><textarea name="problem" rows="3" maxlength="1000"></textarea></label>
+          <label class="sf-chk"><input type="checkbox" name="einwilligung" required> <span><span id="wlText">Ja, schickt mir Infos zum Start des Standortfinders und zum Gratis-Angebot per E-Mail (höchstens 1 Mail pro Monat). Abmeldung jederzeit per Link in jeder Mail.</span> Details in der <a class="pink" href="../datenschutz.html#warteliste" target="_blank">Datenschutzerklärung</a>.*</span></label>
+          <button class="btn btn-pink" id="wlSend" type="submit">Jetzt eintragen</button>
+          <p class="sf-small">* Pflichtfeld. Du bekommst gleich eine Mail mit einem Bestätigungslink. Erst mit dem Klick darauf stehst du auf der Liste.</p>
+          <p class="sf-msg" id="wlMsg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="legal-line">
+      <span>Standortfinder ist ein Angebot von <a href="../">VXBES</a> · More than Vibes.</span>
+      <span><a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html#warteliste">Datenschutz</a> · <a href="mailto:info@vxbes.de">info@vxbes.de</a></span>
+    </div>
+  </div>
+</footer>
+<script src="standortfinder.js?v=202612151246"></script>
+</body>
+</html>

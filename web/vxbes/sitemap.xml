@@ -3,4 +3,5 @@
   <url><loc>https://vxbes.de/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://vxbes.de/impressum.html</loc><priority>0.2</priority></url>
   <url><loc>https://vxbes.de/datenschutz.html</loc><priority>0.2</priority></url>
+  <url><loc>https://vxbes.de/standortfinder/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 </urlset>

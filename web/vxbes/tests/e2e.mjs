@@ -78,7 +78,7 @@ async function seite(base, pfad, breite = 1280) {
 
 try {
   console.log("Seiten laden (Handy 390 px und Desktop 1280 px)");
-  const seiten = ["/", "/shop/", "/impressum.html", "/datenschutz.html", "/shop/agb.html", "/shop/widerruf.html", "/shop/versand.html", "/shop/danke.html", "/shop/gewinnspiel.html"];
+  const seiten = ["/", "/shop/", "/impressum.html", "/datenschutz.html", "/shop/agb.html", "/shop/widerruf.html", "/shop/versand.html", "/shop/danke.html", "/shop/gewinnspiel.html", "/standortfinder/"];
   for (const s of seiten) for (const w of [390, 1280]) {
     await test(`${s} @${w}: lädt, keine Fehler, kein seitliches Überlaufen`, async () => {
       const { page, ctx, fehler, status } = await seite(urlA, s, w);
@@ -325,6 +325,40 @@ try {
     const body = new URLSearchParams(empfangen.find((e) => e.url.startsWith("/v1/checkout")).body);
     assert.equal(body.get("line_items[0][price_data][unit_amount]"), "2900");
     await ctx.close();
+  });
+
+  console.log("Standortfinder: Warteliste");
+  await test("Startseite verlinkt den Standortfinder", async () => {
+    const { page, ctx } = await seite(urlA, "/");
+    assert.ok(await page.$("#menu a[href='standortfinder/']"));
+    await ctx.close();
+  });
+  await test("Warteliste: Double-Opt-in, erst nach Klick im Export, Abmelden löscht", async () => {
+    empfangen.length = 0;
+    const { page, ctx } = await seite(urlA, "/standortfinder/#warteliste", 390);
+    await page.fill("#wl [name=email]", "max@example.org");
+    await page.click("#wl [value=Automaten]"); await page.click("#wl [value='11–50']"); await page.click("#wl [value=Profi]");
+    await page.click("#wlSend");
+    assert.equal(empfangen.filter((e) => e.url === "/emails").length, 0, "ohne Einwilligung darf nichts rausgehen");
+    await page.click("#wl [name=einwilligung]");
+    await page.click("#wlSend");
+    await page.waitForSelector("#wlMsg.ok", { timeout: 8000 });
+    const m = JSON.parse(empfangen.find((e) => e.url === "/emails").body);
+    assert.equal(m.to[0], "max@example.org"); assert.match(m.subject, /Warteliste/);
+    assert.doesNotMatch(await (await fetch(urlA + "/api/warteliste?export=export-test")).text(), /max@example.org/);
+    await page.goto(m.text.match(/http\S+bestaetigen=\w+/)[0].replace(/^http:\/\/[^/]+/, urlA));
+    await page.waitForSelector("#wlDone:not([hidden])");
+    const csv = await (await fetch(urlA + "/api/warteliste?export=export-test")).text();
+    assert.match(csv, /"max@example.org";"Automaten";"11–50";"Profi"/);
+    assert.equal((await fetch(urlA + "/api/warteliste?export=falsch")).status, 403);
+    const info = empfangen.filter((e) => e.url === "/emails").map((e) => JSON.parse(e.body)).find((x) => x.to[0] === "test@example.org");
+    assert.ok(info, "Info an MAIL_TO fehlt");
+    await ctx.close();
+  });
+  await test("Warteliste: Anfrage ohne Seite (Bot) verschickt nichts", async () => {
+    empfangen.length = 0;
+    const r = await fetch(urlA + "/api/warteliste", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: "bot@example.org", einwilligung: true }) });
+    assert.equal(r.status, 200); assert.equal(empfangen.length, 0);
   });
 
   console.log("Widerrufsbutton");
