@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Standortfinder by VXBES · Automatenstandorte per Foto prüfen</title>
-<meta name="description" content="Foto machen, Standort-Steckbrief bekommen: Adresse, Liegenschaftskarte, Umfeld-Check und Bewertung für alle, die Standorte für Automaten suchen. Jetzt auf die Warteliste.">
+<title>Standortfinder by VXBES · Standorte per Foto prüfen</title>
+<meta name="description" content="Foto machen, Standort-Steckbrief bekommen: Adresse, Flurstück, Umfeld-Check und Bewertung in Sekunden. Für alle, die Flächen und Standorte suchen. Spart den Umweg über Geoportal und Katasterkarte. Jetzt auf die Warteliste.">
 <meta name="theme-color" content="#050505">
 <link rel="canonical" href="https://vxbes.de/standortfinder/">
 <meta property="og:type" content="website">
@@ -13,8 +13,8 @@
 <meta property="og:image" content="https://vxbes.de/img/og.jpg">
 <link rel="icon" href="../favicon.png">
 <link rel="preload" href="../fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=202612151246">
-<link rel="stylesheet" href="standortfinder.css?v=202612151246">
+<link rel="stylesheet" href="../styles.css?v=202612151302">
+<link rel="stylesheet" href="standortfinder.css?v=202612151302">
 </head>
 <body class="sf">
 <div class="progress" aria-hidden="true"></div>
@@ -35,14 +35,15 @@
   <section class="sf-hero">
     <div class="wrap sf-hero-grid">
       <div>
-        <p class="sf-badge"><span class="dot"></span> Bald verfügbar · Warteliste offen</p>
-        <h1>Foto machen. Standort checken. <em>Ansprechpartner</em> recherchieren.</h1>
-        <p class="lead">Für alle, die Standorte für Automaten suchen: Ein Handyfoto genügt. Adresse, Karte, Liegenschaftskarte, Umfeld-Check und Bewertung landen Sekunden später sortiert in deinem Postfach.</p>
+        <p class="sf-badge"><span class="dot"></span> Bald verfügbar · Jetzt Platz auf der Warteliste sichern</p>
+        <h1>Foto machen. Steckbrief bekommen. <em>Stunden sparen.</em></h1>
+        <p class="lead">Für alle, die Flächen und Standorte suchen: Automat, Werbefläche, Ladesäule, Pop-up oder neue Filiale. Statt dich durch Geoportal, Katasterkarte und Kartendienste zu klicken, machst du ein Foto. Adresse, Flurstück, Umfeld und Bewertung kommen Sekunden später per Mail.</p>
+        <ul class="sf-stats"><li><b>30–60&nbsp;Min.</b><span>dauert die Handrecherche pro Standort, bei uns*</span></li><li><b>Sekunden</b><span>bis der Steckbrief im Postfach liegt</span></li><li><b>0</b><span>Apps installieren</span></li></ul>
         <div class="sf-ctas">
           <a class="btn btn-pink" href="#warteliste">Kostenlos auf die Warteliste</a>
           <a class="btn" href="#so-gehts">So funktioniert’s</a>
         </div>
-        <p class="sf-small">Die ersten 100 bestätigten Einträge bekommen zum Start 3 Monate einen Tarif ihrer Wahl kostenlos. Danach endet das automatisch, ohne Abo. Weiter geht es nur, wenn du aktiv buchst.</p>
+        <p class="sf-small">* Unsere eigene Erfahrung, keine Messung.<br>Die ersten 100 bestätigten Einträge bekommen zum Start 3 Monate einen Tarif ihrer Wahl kostenlos. Danach endet das automatisch, ohne Abo. Weiter geht es nur, wenn du aktiv buchst.</p>
       </div>
       <div class="sf-phone" aria-label="Beispiel: So sieht ein Standort-Steckbrief aus" role="img">
         <div class="sf-screen">
@@ -65,12 +66,45 @@
   <!-- ============ PROBLEM ============ -->
   <section class="sf-sec">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="eyebrow">Das Problem</span><h2>Standortsuche kostet mehr Zeit als das Aufstellen selbst.</h2></div>
+      <div class="sec-head reveal"><span class="eyebrow">Das Problem</span><h2>Die Fläche findest du in Sekunden. Die Recherche danach kostet dich eine Stunde.</h2></div>
       <div class="sf-grid4">
-        <div class="card reveal"><span class="sf-ico">📸</span><h3>Fotos ohne Adresse</h3><p>Hunderte Wände in der Galerie, aber welche war wo?</p></div>
-        <div class="card reveal"><span class="sf-ico">🏠</span><h3>Wem gehört das Haus?</h3><p>Gute Fläche gefunden, aber kein Ansprechpartner.</p></div>
-        <div class="card reveal"><span class="sf-ico">🚸</span><h3>Schule um die Ecke</h3><p>Erst beim Amt gemerkt, dass der Standort nicht passt.</p></div>
+        <div class="card reveal"><span class="sf-ico">📸</span><h3>Fotos ohne Adresse</h3><p>Hunderte Flächen in der Galerie, aber welche war wo?</p></div>
+        <div class="card reveal"><span class="sf-ico">🏠</span><h3>Ewig im Geoportal</h3><p>Flurstück suchen, Karten vergleichen, Hausnummern raten. Jedes Mal von vorn.</p></div>
+        <div class="card reveal"><span class="sf-ico">🚸</span><h3>Umfeld unklar</h3><p>Konkurrenz nebenan? Schule gegenüber? Erst hinterher gemerkt.</p></div>
         <div class="card reveal"><span class="sf-ico">🗂️</span><h3>Zettelwirtschaft</h3><p>Notizen auf Papier, in WhatsApp und im Kopf.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VORHER / NACHHER ============ -->
+  <section class="sf-sec sf-alt">
+    <div class="wrap">
+      <div class="sec-head center reveal"><span class="eyebrow">Zeit ist Geld</span><h2>Der alte Weg gegen den neuen.</h2></div>
+      <div class="sf-vs">
+        <div class="sf-vs-old reveal"><h3>Ohne Standortfinder</h3><ol>
+          <li>Foto machen, Adresse notieren oder raten</li><li>Abends Geoportal und Katasterkarte öffnen</li><li>Flurstück und Hausnummer suchen</li><li>Kartendienste vergleichen, Umfeld abklicken</li><li>Konkurrenz und Schulen in der Nähe googeln</li><li>Alles in Notizen sortieren</li></ol>
+          <p class="sf-vs-time">≈ 30–60 Minuten pro Standort*</p></div>
+        <div class="sf-vs-new reveal"><h3>Mit Standortfinder</h3><ol>
+          <li>Foto machen</li><li>Der Steckbrief mit Flurstück, Umfeld und Score liegt in Sekunden in deinem Postfach.</li><li>Prüfen musst du nur noch, was für dich zählt.</li></ol>
+          <p class="sf-vs-time">Steckbrief in Sekunden</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RECHNER ============ -->
+  <section class="sf-sec" id="rechner">
+    <div class="wrap">
+      <div class="sf-calc reveal">
+        <div><span class="eyebrow">Rechne selbst</span><h2>Was dich die Handrecherche jeden Monat kostet.</h2><p class="lead">Schieb die Regler auf deine Werte.</p></div>
+        <div class="sf-calc-in">
+          <label>Standorte pro Monat <output id="cN">20</output><input type="range" id="rN" min="1" max="100" value="20"></label>
+          <label>Minuten Recherche pro Standort <output id="cM">45</output><input type="range" id="rM" min="10" max="90" step="5" value="45"></label>
+          <label>Was ist dir eine Stunde wert? <output id="cE">30 €</output><input type="range" id="rE" min="15" max="120" step="5" value="30"></label>
+          <div class="sf-calc-out"><div><span>Recherche pro Monat</span><b id="cH">15 Stunden</b></div><div><span>Im Wert von</span><b id="cV" class="pink">450 €</b></div></div>
+          <p class="sf-calc-note">Standortfinder nimmt dir davon den Weg über Geoportal und Katasterkarte ab.</p>
+          <p class="sf-small">Rechenbeispiel mit deinen eigenen Werten, keine Zusage. Zum Vergleich: Der geplante Profi-Tarif kostet 39 € im Monat.</p>
+          <a class="btn btn-pink" href="#warteliste">Diese Zeit will ich zurück</a>
+        </div>
       </div>
     </div>
   </section>
@@ -103,13 +137,24 @@
     </div>
   </section>
 
+  <!-- ============ EHRLICH GESAGT ============ -->
+  <section class="sf-sec">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Ehrlich gesagt</span><h2>Was Standortfinder kann, und was nicht.</h2></div>
+      <div class="sf-honest">
+        <div class="reveal"><h3>✓ Das nimmt er dir ab</h3><ul><li>Den ganzen Weg über Geoportal und Katasterkarte: Flurstück und Hausnummern kommen direkt mit.</li><li>Das Suchen auf Karten und Abklicken des Umfelds.</li><li>Das Sortieren: Jeder Standort mit Nummer, Fotos und Notizen an einem Ort.</li><li>Den ersten Schritt zum Ansprechpartner: öffentlich auffindbare Firmen im Gebäude, zum Beispiel Hausverwaltungen.</li></ul></div>
+        <div class="reveal"><h3>✕ Das kann er nicht</h3><ul><li>Den Eigentümer per Knopfdruck nennen. Der steht im Grundbuch, und dort bekommt nur Einsicht, wer ein berechtigtes Interesse nachweist.</li><li>Dir eine Genehmigung abnehmen oder rechtlich prüfen, ob du dort aufstellen darfst.</li><li>Jede Adresse auf den Meter genau treffen: GPS ist an Hauswänden oft 5–20 m ungenau, darum zeigt er die Hausnummern rundherum.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ FUNKTIONEN ============ -->
   <section class="sf-sec sf-alt">
     <div class="wrap">
       <div class="sec-head reveal"><span class="eyebrow">Funktionen</span><h2>Gebaut für die Straße.</h2></div>
       <ul class="sf-feat">
         <li class="reveal"><b>Umfeld-Hinweise</b><span>Zeigt Schulen, Kitas, Jugendzentren und Spielplätze in der Nähe. Das ist keine rechtliche Prüfung.</span></li>
-        <li class="reveal"><b>Konkurrenz-Radar</b><span>Zeigt Kioske, Läden und andere Automaten im Umkreis.</span></li>
+        <li class="reveal"><b>Konkurrenz-Radar</b><span>Zeigt Läden, Automaten und ähnliche Angebote im Umkreis.</span></li>
         <li class="reveal"><b>Ohne App-Store</b><span>Läuft im Handy-Browser und liegt wie eine App auf dem Startbildschirm.</span></li>
         <li class="reveal"><b>Mehrere Fotos</b><span>Alle Bilder eines Standorts landen zusammen in einer Mail.</span></li>
       </ul>
@@ -117,12 +162,20 @@
   </section>
 
   <!-- ============ FÜR WEN ============ -->
-  <section class="sf-sec">
+  <section class="sf-sec" id="fuer-wen">
     <div class="wrap">
-      <div class="sec-head center reveal"><span class="eyebrow">Für wen?</span><h2>Gemacht für Automatenaufsteller. Nützlich für alle, die Standorte suchen.</h2></div>
-      <ul class="sf-chips reveal">
-        <li>Snack- &amp; Getränkeautomaten</li><li>Automaten für altersbeschränkte Ware</li><li>Hof- &amp; Regionalautomaten</li><li>Paket- &amp; Abholstationen</li><li>Werbeflächen</li><li>Ladesäulen</li><li>Filialexpansion</li>
-      </ul>
+      <div class="sec-head center reveal"><span class="eyebrow">Für wen?</span><h2>Nicht nur für Automaten. Für alle, die Flächen suchen.</h2><p class="lead">Entstanden beim Aufstellen unserer eigenen Automaten. Hilft jedem, der draußen Standorte sichtet und danach wissen muss: Wo genau ist das, was ist drumherum, und wen frage ich?</p></div>
+      <div class="sf-who">
+        <div class="card reveal"><span class="sf-ico">🏪</span><h3>Automatenaufsteller</h3><p>Snack, Getränke, Hofladen oder Automaten für altersbeschränkte Ware: Flächen sichten, Umfeld prüfen, erste Kontakt-Hinweise mitnehmen.</p></div>
+        <div class="card reveal"><span class="sf-ico">🪧</span><h3>Werbeflächen</h3><p>Plakat, Fassade, Bauzaun oder Screen: Wand fotografieren, Flurstück und Ansprechpartner-Hinweise direkt dabei.</p></div>
+        <div class="card reveal"><span class="sf-ico">⚡</span><h3>Ladesäulen &amp; E-Mobilität</h3><p>Parkplätze und Flächen für Ladepunkte erfassen und Grundstücke sauber zuordnen.</p></div>
+        <div class="card reveal"><span class="sf-ico">📦</span><h3>Paket- &amp; Abholstationen</h3><p>Viele Standorte in kurzer Zeit prüfen und vergleichbar machen.</p></div>
+        <div class="card reveal"><span class="sf-ico">🍔</span><h3>Gastro, Food-Trucks &amp; Pop-up</h3><p>Leerstand, Stellplätze und Laufkundschaft auf einen Blick, bevor du anfragst.</p></div>
+        <div class="card reveal"><span class="sf-ico">🏢</span><h3>Filialen &amp; Franchise</h3><p>Expansion planen mit einheitlichen Steckbriefen statt Zettelwirtschaft im Team.</p></div>
+        <div class="card reveal"><span class="sf-ico">🔑</span><h3>Makler &amp; Immobilien-Scouts</h3><p>Objekte unterwegs sichten und das Flurstück schon kennen, bevor du zurück im Büro bist.</p></div>
+        <div class="card reveal"><span class="sf-ico">☀️</span><h3>Solar- &amp; Dachflächen</h3><p>Vorauswahl von Gebäuden und Freiflächen: fotografieren, Grundstück zuordnen, Kontakt-Hinweise mitnehmen.</p></div>
+      </div>
+      <div class="sf-mid reveal"><a class="btn btn-pink" href="#warteliste">Klingt nach mir: Auf die Warteliste</a></div>
     </div>
   </section>
 
@@ -132,7 +185,7 @@
       <div class="sec-head center reveal"><span class="eyebrow">Preise</span><h2>Geplante Preise</h2><p class="lead">Stand 12/2026, unverbindlich. Auf der Warteliste zahlst du nichts und gehst keine Verpflichtung ein. Standortfinder richtet sich an Gewerbetreibende.</p></div>
       <div class="sf-prices">
         <div class="sf-price reveal"><h3>Starter</h3><p class="sf-eur">19 €<small>/Monat</small></p><p class="sf-net">inkl. 19 % MwSt. · netto 15,97 €</p><ul><li>30 Standorte im Monat</li><li>Score &amp; Umfeld-Check</li><li>Liegenschaftskarte</li></ul></div>
-        <div class="sf-price sf-top reveal"><span class="sf-flag">Beliebt</span><h3>Profi</h3><p class="sf-eur">39 €<small>/Monat</small></p><p class="sf-net">inkl. 19 % MwSt. · netto 32,77 €</p><ul><li>Unbegrenzt Standorte</li><li>Score &amp; Umfeld-Check</li><li>Liegenschaftskarte</li><li>Kontakt-Hinweise</li><li>Export als Excel/CSV</li></ul></div>
+        <div class="sf-price sf-top reveal"><span class="sf-flag">Unser Tipp</span><h3>Profi</h3><p class="sf-eur">39 €<small>/Monat</small></p><p class="sf-net">inkl. 19 % MwSt. · netto 32,77 €</p><ul><li>Unbegrenzt Standorte</li><li>Score &amp; Umfeld-Check</li><li>Liegenschaftskarte</li><li>Kontakt-Hinweise</li><li>Export als Excel/CSV</li></ul></div>
         <div class="sf-price reveal"><h3>Team</h3><p class="sf-eur">79 €<small>/Monat</small></p><p class="sf-net">inkl. 19 % MwSt. · netto 66,39 €</p><ul><li>Wie Profi</li><li>Bis zu 5 Nutzer</li></ul></div>
       </div>
       <p class="sf-small center">Die ersten 100 bestätigten Wartelisten-Einträge bekommen zum Start 3 Monate einen Tarif ihrer Wahl kostenlos. Danach endet der Gratiszeitraum automatisch, ohne Abo. Weiter geht es nur, wenn du aktiv buchst.</p>
@@ -144,7 +197,7 @@
     <div class="wrap sf-story reveal">
       <span class="eyebrow">Unsere Geschichte</span>
       <h2>Von Aufstellern. Für Aufsteller.</h2>
-      <p class="lead">Wir stellen selbst Automaten auf. Jeden Tag sind wir durch die Straßen gefahren, haben Wände fotografiert und abends stundenlang gesucht, wer der richtige Ansprechpartner ist und ob der Standort überhaupt passt. Also haben wir uns ein Werkzeug gebaut. Jetzt wollen wir es mit allen teilen, die das gleiche Problem haben.</p>
+      <p class="lead">Wir stellen selbst Automaten auf. Wochenlang sind wir durch die Straßen gefahren, haben Wände fotografiert und abends stundenlang gesucht, wer der richtige Ansprechpartner ist und ob der Standort überhaupt passt. Die Fläche war in einer Sekunde gefunden, die Recherche danach hat jedes Mal eine halbe bis ganze Stunde gekostet. Also haben wir uns ein Werkzeug gebaut. Jetzt teilen wir es mit allen, die Flächen suchen.</p>
     </div>
   </section>
 
@@ -169,6 +222,7 @@
       <div class="sf-form-card reveal">
         <span class="eyebrow">Warteliste</span>
         <h2>Sei bei den Ersten dabei.</h2>
+        <p class="lead">Eintragen kostet nichts und verpflichtet zu nichts. Die ersten 100 bestätigten Einträge testen zum Start 3 Monate kostenlos.</p>
         <p class="sf-done" id="wlDone" hidden></p>
         <form id="wl" novalidate>
           <label>E-Mail*<input type="email" name="email" autocomplete="email" required maxlength="120" placeholder="name@beispiel.de"></label>
@@ -179,6 +233,9 @@
               <label><input type="checkbox" name="art" value="Werbefläche"> Werbefläche</label>
               <label><input type="checkbox" name="art" value="Ladesäule"> Ladesäule</label>
               <label><input type="checkbox" name="art" value="Filialen"> Filialen</label>
+              <label><input type="checkbox" name="art" value="Gastro &amp; Pop-up"> Gastro &amp; Pop-up</label>
+              <label><input type="checkbox" name="art" value="Immobilien"> Immobilien</label>
+              <label><input type="checkbox" name="art" value="Solar &amp; Dach"> Solar &amp; Dach</label>
               <label><input type="checkbox" name="art" value="Sonstiges"> Sonstiges</label>
             </div></fieldset>
           <fieldset><legend>Wie viele Standorte prüfst du im Monat?</legend>
@@ -213,6 +270,7 @@
     </div>
   </div>
 </footer>
-<script src="standortfinder.js?v=202612151246"></script>
+<a class="sf-sticky" href="#warteliste" id="sfSticky">Kostenlos auf die Warteliste →</a>
+<script src="standortfinder.js?v=202612151302"></script>
 </body>
 </html>

@@ -336,6 +336,7 @@ try {
   await test("Warteliste: Double-Opt-in, erst nach Klick im Export, Abmelden löscht", async () => {
     empfangen.length = 0;
     const { page, ctx } = await seite(urlA, "/standortfinder/#warteliste", 390);
+    await page.waitForTimeout(1000); // Bot-Schutz: Menschen brauchen länger als 0,8 s
     await page.fill("#wl [name=email]", "max@example.org");
     await page.click("#wl [value=Automaten]"); await page.click("#wl [value='11–50']"); await page.click("#wl [value=Profi]");
     await page.click("#wlSend");

@@ -31,7 +31,7 @@ async function sha256(text) {
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // Erlaubte Antworten: Was nicht in der Liste steht, wird verworfen statt gespeichert.
-const ART = ["Automaten", "Paketstation", "Werbefläche", "Ladesäule", "Filialen", "Sonstiges"];
+const ART = ["Automaten", "Paketstation", "Werbefläche", "Ladesäule", "Filialen", "Gastro & Pop-up", "Immobilien", "Solar & Dach", "Sonstiges"];
 const ANZAHL = ["1–10", "11–50", "über 50"];
 const TARIF = ["Starter", "Profi", "Team", "keiner"];
 // Der Einwilligungstext steht hier und auf der Seite gleich. Ändert er sich, die Version hochzählen.

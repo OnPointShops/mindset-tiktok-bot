@@ -9,6 +9,25 @@
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
   }
 
+  // Zeitrechner: rechnet nur mit den Werten, die der Besucher selbst einstellt
+  const rN = $("#rN"), rM = $("#rM"), rE = $("#rE");
+  const fmt = (n) => n.toLocaleString("de-DE", { maximumFractionDigits: 0 });
+  const rechne = () => {
+    const h = (rN.value * rM.value) / 60;
+    $("#cN").textContent = rN.value; $("#cM").textContent = rM.value; $("#cE").textContent = rE.value + " €";
+    $("#cH").textContent = (h < 10 ? h.toLocaleString("de-DE", { maximumFractionDigits: 1 }) : fmt(h)) + (h === 1 ? " Stunde" : " Stunden");
+    $("#cV").textContent = fmt(h * rE.value) + " €";
+  };
+  if (rN) { [rN, rM, rE].forEach((r) => r.addEventListener("input", rechne)); rechne(); }
+
+  // Knopf unten am Handy: nur zeigen, wenn weder der Hero noch das Formular im Bild ist
+  const sticky = $("#sfSticky");
+  if (sticky) {
+    const sicht = new Set();
+    const io2 = new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? sicht.add(e.target) : sicht.delete(e.target)); sticky.classList.toggle("zeigen", sicht.size === 0); });
+    [$(".sf-hero"), $("#warteliste"), $("footer")].forEach((el) => el && io2.observe(el));
+  }
+
   // Rückmeldung nach dem Klick auf den Bestätigungslink in der Mail
   const st = new URLSearchParams(location.search).get("warteliste");
   const texte = {
