@@ -96,7 +96,7 @@ try {
   });
 
   console.log("Alte Lovable-Adressen");
-  for (const [alt, neu] of [["/standorte", "/#standorte"], ["/standort-vorschlagen", "/#partner"], ["/problem-melden", "/#service"], ["/merch.html", "/shop/"], ["/legal/impressum", "/impressum"], ["/businessplan", "/"]]) {
+  for (const [alt, neu] of [["/standorte", "/#standorte"], ["/standort-vorschlagen", "/flaeche-anbieten/"], ["/problem-melden", "/?tab=stoerung#service"], ["/sorten", "/?tab=sorte#service"], ["/merch.html", "/shop/"], ["/legal/impressum", "/impressum"], ["/businessplan", "/"]]) {
     await test(`${alt} → ${neu}`, async () => {
       const r = await fetch(urlA + alt, { redirect: "manual" });
       assert.equal(r.status, 301); assert.ok((r.headers.get("location") || "").endsWith(neu), r.headers.get("location"));
