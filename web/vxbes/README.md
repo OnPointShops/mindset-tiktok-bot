@@ -108,3 +108,10 @@ Wer eine CSS- oder JS-Datei ändert, setzt die Nummer in allen HTML-Dateien neu,
 Handys noch die alte Gestaltung mit dem neuen Inhalt:
 
     cd web/vxbes && V=$(date +%Y%m%d%H%M) && sed -i -E "s/\?v=[0-9a-z]+/?v=$V/g" *.html shop/*.html
+
+## Suchmaschinen (SEO)
+
+- Eine Adresse für Google: `functions/_middleware.js` leitet `www.vxbes.de` und `vxbes.pages.dev` per 301 auf `vxbes.de` um.
+- Unterseiten mit eigenem Suchbegriff: `standorte/gusterath/`, `standorte/trier-tarforst/`, `flaeche-anbieten/`, `standortfinder/`. Jede hat Titel, Beschreibung, Canonical und strukturierte Daten (LocalBusiness, FAQ, Brotkrumen).
+- `sitemap.xml` enthält nur Seiten, die Google finden soll. Impressum und Datenschutz sind `noindex`, der Shop bleibt bis zur Anwaltsfreigabe gesperrt (robots.txt und `noindex`).
+- Keine Produktbegriffe und keine Fotos, auf denen Produkte oder Werbeflächen am Automaten lesbar sind (§ 19 TabakerzG). Neue Automatenfotos vor dem Hochladen unkenntlich machen.

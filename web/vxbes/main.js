@@ -78,7 +78,7 @@
     ["Bekomme ich eine Prämie, wenn ich einen Standort vermittle?", "Ja, 50 € je Standort. Ausgezahlt wird, sobald dort ein Automat aufgestellt ist."],
   ];
   const faqBox = $("#faqList");
-  if (faqBox) faqBox.innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+  if (faqBox && !faqBox.children.length) faqBox.innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 
   /* ---------- Navigation ---------- */
   const nav = $("#nav"), burger = $("#burger");
@@ -96,6 +96,9 @@
   };
   $$(".tab[data-panel]").forEach((t) => t.addEventListener("click", () => showTab(t.dataset.panel)));
   $$("[data-tab]").forEach((a) => a.addEventListener("click", () => showTab(a.dataset.tab)));
+  // Unterseiten verlinken auf /?tab=flaeche#service: dann gleich das richtige Formular zeigen
+  const tabParam = new URLSearchParams(location.search).get("tab");
+  if (tabParam && document.getElementById(tabParam)) showTab(tabParam);
 
   /* ---------- Formulare: gehen an /api/anfrage (Cloudflare Function, schickt eine E-Mail mit Fotos).
      Ist der Server noch nicht eingerichtet oder offline, öffnet sich stattdessen eine fertig

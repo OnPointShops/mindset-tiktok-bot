@@ -78,7 +78,7 @@ async function seite(base, pfad, breite = 1280) {
 
 try {
   console.log("Seiten laden (Handy 390 px und Desktop 1280 px)");
-  const seiten = ["/", "/shop/", "/impressum.html", "/datenschutz.html", "/shop/agb.html", "/shop/widerruf.html", "/shop/versand.html", "/shop/danke.html", "/shop/gewinnspiel.html", "/standortfinder/"];
+  const seiten = ["/", "/shop/", "/impressum.html", "/datenschutz.html", "/shop/agb.html", "/shop/widerruf.html", "/shop/versand.html", "/shop/danke.html", "/shop/gewinnspiel.html", "/standortfinder/", "/flaeche-anbieten/", "/standorte/gusterath/", "/standorte/trier-tarforst/"];
   for (const s of seiten) for (const w of [390, 1280]) {
     await test(`${s} @${w}: lädt, keine Fehler, kein seitliches Überlaufen`, async () => {
       const { page, ctx, fehler, status } = await seite(urlA, s, w);
