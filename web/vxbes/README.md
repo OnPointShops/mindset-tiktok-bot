@@ -114,4 +114,4 @@ Handys noch die alte Gestaltung mit dem neuen Inhalt:
 - Eine Adresse für Google: `functions/_middleware.js` leitet `www.vxbes.de` und `vxbes.pages.dev` per 301 auf `vxbes.de` um.
 - Unterseiten mit eigenem Suchbegriff: `standorte/gusterath/`, `standorte/trier-tarforst/`, `flaeche-anbieten/`, `standortfinder/`. Jede hat Titel, Beschreibung, Canonical und strukturierte Daten (LocalBusiness, FAQ, Brotkrumen).
 - `sitemap.xml` enthält nur Seiten, die Google finden soll. Impressum und Datenschutz sind `noindex`, der Shop bleibt bis zur Anwaltsfreigabe gesperrt (robots.txt und `noindex`).
-- Keine Produktbegriffe und keine Fotos, auf denen Produkte oder Werbeflächen am Automaten lesbar sind (§ 19 TabakerzG). Neue Automatenfotos vor dem Hochladen unkenntlich machen.
+- Keine Produktbegriffe im Text (§ 19 TabakerzG). Die Automatenfotos zeigen auf Kais Entscheidung die Originalbeklebung; ob das zulässig ist, klärt der Anwalt.
