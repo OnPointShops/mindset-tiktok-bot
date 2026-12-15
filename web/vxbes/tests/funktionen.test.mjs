@@ -88,12 +88,12 @@ await test("Stripe meldet Fehler: 502 statt Absturz", async () => {
 
 console.log("Formulare (/api/anfrage)");
 const formReq = (fd) => new Request("https://vxbes.de/api/anfrage", { method: "POST", body: fd });
-const fd = (o, files = []) => { const f = new FormData(); for (const [k, v] of Object.entries(o)) f.append(k, v); files.forEach((x) => f.append("fotos", x)); return f; };
+const fd = (o, files = []) => { const f = new FormData(); if (o.Name !== "Bot") f.append("zx_zeit", "5000"); for (const [k, v] of Object.entries(o)) f.append(k, v); files.forEach((x) => f.append("fotos", x)); return f; };
 const mailEnv = { RESEND_API_KEY: "re_x", MAIL_TO: "kai@example.org" };
 
-await test("Honigtopf ausgefüllt: 200, aber keine Mail", async () => {
+await test("ohne Zeitangabe der Seite (Bot): 200, aber keine Mail", async () => {
   calls = [];
-  const r = await anfrage.onRequestPost({ request: formReq(fd({ Name: "Bot", zx_ignore: "spam.example" })), env: mailEnv });
+  const r = await anfrage.onRequestPost({ request: formReq(fd({ Name: "Bot" })), env: mailEnv });
   assert.equal(r.status, 200); assert.equal(calls.length, 0);
 });
 await test("ohne Resend-Schlüssel: 503 (Seite öffnet dann die E-Mail)", async () => {

@@ -44,7 +44,6 @@ async function mail(env, an, betreff, html, text) {
 export async function onRequestPost({ request, env }) {
   let d;
   try { d = await request.json(); } catch { return json(400, { fehler: "Ungültige Anfrage." }); }
-  if (String(d.zx_ignore || "").trim()) return json(200, { ok: true }); // Honigtopf: Bots bekommen ein freundliches Nichts. Bewusst kein Name wie "website": iPhones füllen so ein Feld automatisch aus.
 
   const kat = await katalog(request, env);
   const g = (kat.einstellungen && kat.einstellungen.gewinnspiel) || {};
@@ -60,6 +59,10 @@ export async function onRequestPost({ request, env }) {
     if (versuch) return json(403, { fehler: "Testlauf: Der Schlüssel im Link passt nicht zu GEWINNSPIEL_EXPORT_KEY." });
     return json(403, { fehler: "Das Gewinnspiel läuft gerade nicht." });
   }
+  // Bot-Schutz: Die Seite schickt mit, wie lange sie offen war (Millisekunden). Fehlt das, kam die Anfrage nicht von
+  // unserer Seite: freundliches Nichts. Im Testlauf sagen wir es offen, damit ein Fehlschlag nicht still bleibt.
+  // (Kein unsichtbares Formularfeld mehr: Das hat das iPhone beim automatischen Ausfüllen mitbefüllt.)
+  if (!(Number(d.zeit) >= 800)) return testlauf ? json(400, { fehler: "Testlauf: Als Bot erkannt (zu schnell oder ohne unsere Seite gesendet)." }) : json(200, { ok: true });
   if (g.ende && Date.now() > Date.parse(g.ende)) return json(403, { fehler: "Das Gewinnspiel ist beendet." });
   if (!env.DATEN || !env.RESEND_API_KEY) return json(503, { fehler: "Anmeldung ist noch nicht eingerichtet." });
 

@@ -25,14 +25,16 @@ export async function onRequestPost({ request, env }) {
   let form;
   try { form = await request.formData(); } catch { return json(400, { fehler: "Ungültige Anfrage." }); }
 
-  // Honigtopf: Bots füllen das unsichtbare Feld aus. Wir tun freundlich, verschicken aber nichts.
-  if (String(form.get("zx_ignore") || "").trim()) return json(200, { ok: true });
+  // Bot-Schutz: Unsere Seite schickt mit, wie viele Millisekunden sie offen war. Fehlt das (Skript schickt direkt
+  // an die Adresse) oder ging es schneller, als ein Mensch tippen kann, tun wir freundlich und verschicken nichts.
+  // Früher war das ein unsichtbares Formularfeld; das hat das iPhone beim automatischen Ausfüllen mitbefüllt.
+  if (!(Number(form.get("zx_zeit")) >= 800)) return json(200, { ok: true });
 
   const felder = [];
   const fotos = [];
   let bytes = 0;
   for (const [k, v] of form) {
-    if (k === "zx_ignore") continue;
+    if (k === "zx_zeit") continue;
     if (typeof v === "string") {
       if (felder.length >= MAX_FELDER) return json(413, { fehler: "Zu viele Felder." });
       const t = v.trim();

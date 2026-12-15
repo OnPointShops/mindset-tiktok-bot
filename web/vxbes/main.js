@@ -111,13 +111,14 @@
     if (files.reduce((s, x) => s + x.size, 0) > MAX_BYTES) return say("Die Fotos sind zusammen größer als 8 MB. Bitte kleinere wählen.", "bad");
     const fd = new FormData(f);
     fd.append("art", f.dataset.subject);
+    fd.append("zx_zeit", Math.round(performance.now())); // Bot-Schutz: wie lange die Seite offen war, siehe functions/api/anfrage.js
     btn.disabled = true; say("Wird gesendet …");
     try {
       const r = await fetch("/api/anfrage", { method: "POST", body: fd });
       if (!r.ok) throw new Error(String(r.status));
       f.reset(); say("Danke! Ist angekommen. Wir melden uns.", "ok");
     } catch {
-      const lines = [...fd].filter(([k, v]) => k !== "zx_ignore" && k !== "fotos" && k !== "art" && String(v).trim()).map(([k, v]) => `${k}: ${v}`);
+      const lines = [...fd].filter(([k, v]) => k !== "zx_zeit" && k !== "fotos" && k !== "art" && String(v).trim()).map(([k, v]) => `${k}: ${v}`);
       if (files.length) lines.push("", "(Fotos bitte an diese E-Mail anhängen)");
       lines.push("", "Gesendet über vxbes.de · " + new Date().toLocaleString("de-DE"));
       location.href = `mailto:${MAIL}?subject=${encodeURIComponent("VXBES · " + f.dataset.subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
