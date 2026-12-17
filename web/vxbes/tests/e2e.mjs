@@ -140,6 +140,29 @@ try {
     await ctx.close();
   });
 
+  console.log("Kontakt-Fenster");
+  for (const pfad of ["/", "/wissen/", "/standortfinder/", "/shop/"]) {
+    await test("Kontakt-Fenster auf " + pfad + ": Klick auf die Adresse sendet direkt, ohne Mailprogramm", async () => {
+      empfangen.length = 0;
+      const { page, ctx, fehler } = await seite(urlA, pfad);
+      let nav = null; page.on("framenavigated", (f) => { if (/^mailto:/.test(f.url())) nav = f.url(); });
+      await page.click('a[href="mailto:info@vxbes.de"]:not([data-kt-roh]) >> nth=0');
+      await page.waitForSelector("dialog.kt-dlg[open]", { timeout: 3000 });
+      await page.waitForTimeout(900); // Bot-Schutz verlangt eine Mindestzeit
+      await page.fill(".kt-dlg [name=name]", "Max Mustermann");
+      await page.fill(".kt-dlg [name=email]", "max@example.org");
+      await page.fill(".kt-dlg [name=nachricht]", "Testnachricht ohne Mailprogramm");
+      await page.click(".kt-send");
+      await page.waitForSelector(".kt-msg.ok", { timeout: 8000 });
+      const mail = JSON.parse(empfangen.find((e) => e.url === "/emails").body);
+      assert.match(mail.text, /Testnachricht ohne Mailprogramm/);
+      assert.equal(mail.reply_to, "max@example.org");
+      assert.equal(nav, null, "Mailprogramm wurde geöffnet");
+      assert.deepEqual(fehler.filter((x) => !/workers\.cloudflare|Failed to load resource/.test(x)), []);
+      await ctx.close();
+    });
+  }
+
   console.log("Hauptseite: Formulare");
   await test("Fläche anbieten mit Foto kommt als Mail mit Anhang an", async () => {
     empfangen.length = 0;
