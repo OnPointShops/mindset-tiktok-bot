@@ -216,7 +216,7 @@ try {
   await test("Filter Hoodies zeigt nur Hoodies", async () => {
     const { page, ctx } = await seite(urlA, "/shop/");
     await page.click(".filters .tab[data-cat=hoodies]");
-    assert.equal(await page.locator(".item").count(), 6);
+    assert.equal(await page.locator(".item").count(), 10);
     await ctx.close();
   });
 

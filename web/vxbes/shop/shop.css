@@ -319,3 +319,42 @@ button.pick:hover .pick-pic { border-color: var(--pink); }
 .wall .lead { color: #e6e6ea; }
 .claim span { color: #ff4d8f; text-shadow: 0 0 1px #000, 0 2px 18px rgba(0,0,0,.9); }
 .spray-logo { animation-duration: 1s; animation-delay: 0s; }
+
+/* ===== Neon-Einlauf im Hero (neon.js): X zündet, Krone, Schriftzug, Regen auf Backsteinwand ===== */
+.neon-bricks { position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(255,45,122,.28), transparent 55%),
+    radial-gradient(ellipse at 15% 20%, rgba(70,110,255,.22), transparent 45%),
+    linear-gradient(rgba(255,255,255,.05) 2px, transparent 2px) 0 0 / 100% 38px,
+    linear-gradient(90deg, rgba(255,255,255,.04) 2px, transparent 2px) 0 0 / 84px 76px,
+    linear-gradient(90deg, rgba(255,255,255,.04) 2px, transparent 2px) 42px 38px / 84px 76px,
+    linear-gradient(#0c0c14, #060608); }
+.neon-rain { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.neon { width: min(400px, 78vw); margin: 0 auto; cursor: pointer; }
+.neon-in { position: relative; }
+.nx { display: block; width: 100%; height: auto; overflow: visible;
+  filter: drop-shadow(0 0 5px rgba(255,79,160,.9)) drop-shadow(0 0 16px rgba(170,70,255,.75)) drop-shadow(0 0 42px rgba(255,45,122,.55)); }
+.nx-t { fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0; animation: nxFlick 1.5s var(--d) both; }
+.nx-t .nx-glow, .nx-t .nx-core { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nxDraw .95s ease-out var(--d) forwards; }
+.nx-glow { stroke-width: 9; } .nx-core { stroke-width: 3; stroke: #ffe3f2; }
+.nx-pink .nx-glow { stroke: #ff2d7a; } .nx-violet .nx-glow { stroke: #b865ff; } .nx-white .nx-glow { stroke: #ff9fd0; }
+.nx-t g, .nx-white .nx-glow { stroke-width: 13; } .nx-pink .nx-glow { stroke-width: 9; }
+g[transform] .nx-glow { stroke-width: 13; } g[transform] .nx-core { stroke-width: 5; }
+@keyframes nxDraw { to { stroke-dashoffset: 0; } }
+@keyframes nxFlick { 0% { opacity: 0; } 8% { opacity: .95; } 14% { opacity: .1; } 24% { opacity: 1; } 31% { opacity: .25; } 42% { opacity: 1; } 55% { opacity: .55; } 66%, 100% { opacity: 1; } }
+.nx-spark { fill: none; stroke: #fff; stroke-width: 3; stroke-linejoin: miter; opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #ff2d7a); animation: nxSpark .55s linear 1.25s both; }
+@keyframes nxSpark { 0% { opacity: 0; stroke-dashoffset: 1; } 15% { opacity: 1; } 45% { opacity: .15; stroke-dashoffset: 0; } 60% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: 0; } }
+.nx-all { animation: nxIdle 8s ease-in-out 5s infinite; }
+@keyframes nxIdle { 0%, 90%, 100% { opacity: 1; } 91% { opacity: .55; } 92% { opacity: 1; } 94% { opacity: .35; } 95.5% { opacity: 1; } }
+.nx-flare { position: absolute; left: 0; bottom: 14%; width: 100%; height: 14%; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, #fff, rgba(210,120,255,.9) 25%, transparent 70%) 0 50% / 26% 100% no-repeat;
+  mix-blend-mode: screen; animation: nxFlare 1s ease-in-out 2.45s both; }
+@keyframes nxFlare { 0% { opacity: 0; background-position: -10% 50%; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; background-position: 110% 50%; } }
+.nx-tag { margin: 6px 0 0; font: italic 400 clamp(15px, 2.2vw, 20px)/1.2 Georgia, "Times New Roman", serif; color: #ffd0ea; letter-spacing: .04em;
+  text-shadow: 0 0 8px rgba(255,79,160,.9), 0 0 22px rgba(190,80,255,.7); opacity: 0; animation: nxTag .9s ease-out 3.4s forwards; }
+@keyframes nxTag { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .nx-t, .nx-tag { animation: none; opacity: 1; } .nx-t .nx-glow, .nx-t .nx-core { animation: none; stroke-dashoffset: 0; }
+  .nx-spark, .nx-flare, .nx-all { animation: none; display: none; } .neon-rain { display: none; }
+}

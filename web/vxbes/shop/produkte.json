@@ -375,6 +375,175 @@
       "beispiel_material": true,
       "extern_url": "",
       "pflege": "Handwäsche bzw. feucht abwischen."
+    },
+    {
+      "id": "stonewash-hoodie",
+      "name": "Stonewash Hoodie",
+      "kategorie": "hoodies",
+      "preis": 6900,
+      "farben": [
+        {
+          "name": "Stonewash Schwarz",
+          "hex": "#3a3a3c",
+          "foto": "../img/ware/stonewash-hoodie.webp"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Hoodie im Used-Look: Stonewash-Färbung, gesticktes Krone-X klein auf der Brust. Jedes Teil sieht etwas anders aus.",
+      "material": "80 % Baumwolle, 20 % Polyester",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln.",
+      "beispiel": true,
+      "status": "vorbestellung",
+      "beispiel_material": true,
+      "extern_url": ""
+    },
+    {
+      "id": "center-crown-hoodie",
+      "name": "Center Crown Hoodie",
+      "kategorie": "hoodies",
+      "preis": 5900,
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#111113",
+          "foto": "../img/ware/center-hoodie-schwarz.webp"
+        },
+        {
+          "name": "Creme",
+          "hex": "#efe9dc",
+          "foto": "../img/ware/center-hoodie-creme.webp"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Hoodie mit gesticktem Krone-X mittig auf der Brust. In Schwarz und Creme.",
+      "material": "80 % Baumwolle, 20 % Polyester",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln.",
+      "beispiel": true,
+      "status": "vorbestellung",
+      "beispiel_material": true,
+      "extern_url": ""
+    },
+    {
+      "id": "back-print-hoodie",
+      "name": "Back Print Hoodie",
+      "kategorie": "hoodies",
+      "preis": 6500,
+      "farben": [
+        {
+          "name": "Schwarz, Rückseite",
+          "hex": "#111113",
+          "foto": "../img/ware/back-hoodie-schwarz.webp"
+        },
+        {
+          "name": "Schwarz, Vorderseite",
+          "hex": "#111113",
+          "foto": "../img/ware/hoodie-logo-links.webp"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Schwarzer Hoodie, vorne kleines gesticktes Krone-X, auf dem Rücken das große Krone-X mit Spray-Splash in Pink.",
+      "material": "80 % Baumwolle, 20 % Polyester",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln.",
+      "beispiel": true,
+      "status": "vorbestellung",
+      "beispiel_material": true,
+      "extern_url": ""
+    },
+    {
+      "id": "halfzip-hoodie",
+      "name": "Half-Zip Hoodie",
+      "kategorie": "hoodies",
+      "preis": 6900,
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#111113",
+          "foto": "../img/ware/halfzip-hoodie.webp"
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Hoodie mit kurzem Reißverschluss am Kragen, Seitentaschen und gesticktem Krone-X auf der Brust.",
+      "material": "80 % Baumwolle, 20 % Polyester",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln.",
+      "beispiel": true,
+      "status": "vorbestellung",
+      "beispiel_material": true,
+      "extern_url": ""
+    },
+    {
+      "id": "rib-beanie",
+      "name": "Rib Beanie",
+      "kategorie": "accessoires",
+      "preis": 2500,
+      "farben": [
+        {
+          "name": "Schwarz",
+          "hex": "#111113",
+          "foto": "../img/ware/rib-beanie-schwarz.webp"
+        },
+        {
+          "name": "Creme",
+          "hex": "#efe9dc",
+          "foto": "../img/ware/rib-beanie-creme.webp"
+        }
+      ],
+      "groessen": [
+        "One Size"
+      ],
+      "text": "Rippstrick-Mütze mit Umschlag und gesticktem Krone-X. In Schwarz und Creme.",
+      "material": "100 % Acryl",
+      "pflege": "Handwäsche bzw. feucht abwischen.",
+      "beispiel": true,
+      "status": "vorbestellung",
+      "beispiel_material": true,
+      "extern_url": ""
+    },
+    {
+      "id": "dad-cap",
+      "name": "Washed Dad Cap",
+      "kategorie": "accessoires",
+      "preis": 2900,
+      "farben": [
+        {
+          "name": "Washed Schwarz",
+          "hex": "#2a2a2c",
+          "foto": "../img/ware/dad-cap.webp"
+        }
+      ],
+      "groessen": [
+        "One Size"
+      ],
+      "text": "Dad Cap im Washed-Look mit 3D-gesticktem Krone-X.",
+      "material": "100 % Baumwolle",
+      "pflege": "Handwäsche bzw. feucht abwischen.",
+      "beispiel": true,
+      "status": "vorbestellung",
+      "beispiel_material": true,
+      "extern_url": ""
     }
   ],
   "_bilder": "Fotos: farben[].foto (echtes Foto je Farbe) vor produkt.foto vor SVG-Mockup (mockup + motiv; farben[].motiv überschreibt das Motiv). bild_hinweis erscheint unter dem Bild (z. B. 'Farbe digital simuliert'). Fotos in img/ware/, gebaut aus Herstellerfotos: Bildrechte beim Lieferanten bestätigen lassen."

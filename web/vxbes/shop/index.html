@@ -12,8 +12,8 @@
 <meta property="og:image" content="https://vxbes.de/img/og-shop.jpg">
 <link rel="icon" href="../favicon.png">
 <link rel="preload" href="../fonts/PermanentMarker.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=202612170923">
-<link rel="stylesheet" href="shop.css?v=202612170923">
+<link rel="stylesheet" href="../styles.css?v=202612171919">
+<link rel="stylesheet" href="shop.css?v=202612171919">
 </head>
 <body class="street">
 <div class="progress" aria-hidden="true"></div>
@@ -40,6 +40,8 @@
 
 <main>
   <section class="wall">
+    <div class="neon-bricks" aria-hidden="true"></div>
+    <canvas class="neon-rain" aria-hidden="true"></canvas>
     <div class="polas" aria-hidden="true">
       <button class="pola p1" type="button" tabindex="-1" data-open="crown-splash-hoodie"><img src="../img/ware/crown-splash-hoodie.webp" alt="" width="800" height="800"></button>
       <button class="pola p2" type="button" tabindex="-1" data-open="split-hoodie"><img src="../img/ware/split-hoodie.webp" alt="" width="800" height="800"></button>
@@ -47,7 +49,20 @@
       <button class="pola p4" type="button" tabindex="-1" data-open="white-hoodie"><img src="../img/ware/white-hoodie.webp" alt="" width="800" height="800"></button>
     </div>
     <div class="wrap">
-      <img class="spray-logo" src="../img/vxbes-graffiti-logo.webp" alt="VXBES – More than Vibes." width="1200" height="600" fetchpriority="high">
+<div class="neon" role="img" aria-label="VXBES – More than Vibes.">
+        <div class="neon-in">
+          <svg class="nx" viewBox="0 0 400 570" aria-hidden="true" focusable="false">
+            <g class="nx-all">
+              <g class="nx-t nx-pink" style="--d:1.1s"><polygon class="nx-glow" points="110,150 160,150 200,215 240,150 290,150 228,270 290,390 240,390 200,325 160,390 110,390 172,270" pathLength="1"/><polygon class="nx-core" points="110,150 160,150 200,215 240,150 290,150 228,270 290,390 240,390 200,325 160,390 110,390 172,270" pathLength="1"/></g>
+              <polyline class="nx-spark" points="125,388 160,334 148,324 196,262 184,252 236,190 226,182 276,148" pathLength="1"/>
+              <g class="nx-t nx-violet" style="--d:1.9s"><path class="nx-glow" d="M122 108 L108 48 L152 80 L176 30 L200 74 L224 30 L248 80 L292 48 L278 108 Z M122 124 H278" pathLength="1"/><path class="nx-core" d="M122 108 L108 48 L152 80 L176 30 L200 74 L224 30 L248 80 L292 48 L278 108 Z M122 124 H278" pathLength="1"/></g>
+              <g transform="translate(20 468) scale(.62)"><g class="nx-t nx-white" style="--d:2.5s"><path class="nx-glow" d="M14 20 L58 100 L102 20" pathLength="1"/><path class="nx-core" d="M14 20 L58 100 L102 20" pathLength="1"/></g><g class="nx-t nx-pink" style="--d:2.65s"><path class="nx-glow" d="M126 20 L206 100 M206 20 L126 100" pathLength="1"/><path class="nx-core" d="M126 20 L206 100 M206 20 L126 100" pathLength="1"/></g><g class="nx-t nx-white" style="--d:2.8s"><path class="nx-glow" d="M238 100 V20 H302 a20 20 0 0 1 0 40 H238 M302 60 h4 a20 20 0 0 1 0 40 H238" pathLength="1"/><path class="nx-core" d="M238 100 V20 H302 a20 20 0 0 1 0 40 H238 M302 60 h4 a20 20 0 0 1 0 40 H238" pathLength="1"/></g><g class="nx-t nx-white" style="--d:2.95s"><path class="nx-glow" d="M424 20 H366 a20 20 0 0 0 -20 20 V80 a20 20 0 0 0 20 20 H424 M352 60 H412" pathLength="1"/><path class="nx-core" d="M424 20 H366 a20 20 0 0 0 -20 20 V80 a20 20 0 0 0 20 20 H424 M352 60 H412" pathLength="1"/></g><g class="nx-t nx-white" style="--d:3.1s"><path class="nx-glow" d="M564 20 H478 a20 20 0 0 0 0 40 H544 a20 20 0 0 1 0 40 H458" pathLength="1"/><path class="nx-core" d="M564 20 H478 a20 20 0 0 0 0 40 H544 a20 20 0 0 1 0 40 H458" pathLength="1"/></g></g>
+            </g>
+          </svg>
+          <span class="nx-flare" aria-hidden="true"></span>
+          <p class="nx-tag" aria-hidden="true">More Than Vibes</p>
+        </div>
+      </div>
       <p class="marker claim">Crown it. <span>X</span> it. Wear it.</p>
       <p class="lead">Streetwear aus Trier. Krone, X, Sprühfarbe. Limitierte Drops statt Massenware.</p>
       <div class="wall-cta"><a class="btn btn-pink can-btn magnetic" href="#drop">Zum Drop ↓</a><a class="btn btn-ghost can-btn" href="#voting"><span data-i="heart"></span> Abstimmen</a></div>
@@ -226,7 +241,8 @@
   </div>
 </footer>
 
-<script src="../main.js?v=202612170923" defer></script>
-<script src="shop.js?v=202612170923" defer></script>
+<script src="../main.js?v=202612171919" defer></script>
+<script src="neon.js" defer></script>
+<script src="shop.js?v=202612171919" defer></script>
 </body>
 </html>
