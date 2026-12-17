@@ -74,6 +74,6 @@
   const ok = document.getElementById("sfOk");
   document.getElementById("sfSave").addEventListener("click", () => {
     const art = app.querySelector(".sf-tile.on");
-    ok.textContent = "Gespeichert (Beispiel): " + (art ? art.textContent : "Standort") + ", Musterstraße 12. Hier wurde nichts gesendet.";
+    ok.textContent = "Gespeichert (Beispiel): " + (art ? art.textContent : "Standort") + ", Bahnhofstraße 12. Hier wurde nichts gesendet.";
   });
 })();
