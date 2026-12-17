@@ -17,9 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.png">
 <link rel="preload" href="../fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=202612170923">
+<link rel="stylesheet" href="../styles.css?v=202612171829">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Standortfinder by VXBES", "url": "https://vxbes.de/standortfinder/", "publisher": {"@type": "Organization", "name": "VXBES", "url": "https://vxbes.de/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Brauche ich eine App?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Standortfinder läuft im Handy-Browser. Du legst ihn wie eine App auf den Startbildschirm."}}, {"@type": "Question", "name": "Wo funktioniert es?", "acceptedAnswer": {"@type": "Answer", "text": "Adresse, Karte, Umfeld und Score sollen deutschlandweit funktionieren. Die Liegenschaftskarte gibt es zum Start für Rheinland-Pfalz, weitere Bundesländer sollen folgen."}}, {"@type": "Question", "name": "Finde ich damit sicher den Eigentümer?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Standortfinder zeigt nur öffentlich auffindbare Hinweise, zum Beispiel Firmen an der Adresse. Wer Eigentümer ist, steht im Grundbuch. Einsicht gibt das Grundbuchamt nur, wenn man ein berechtigtes Interesse nachweist."}}, {"@type": "Question", "name": "Wie genau ist der Standort?", "acceptedAnswer": {"@type": "Answer", "text": "GPS ist direkt an Hauswänden oft 5 bis 20 Meter ungenau. Darum zeigt die Liegenschaftskarte die Hausnummern rundherum, und du kannst die Adresse korrigieren."}}, {"@type": "Question", "name": "Was passiert mit meinen Fotos?", "acceptedAnswer": {"@type": "Answer", "text": "Die Steckbriefe kommen per Mail in dein Postfach, und wir verkaufen keine Daten. Wie Fotos und Standortdaten im fertigen Werkzeug verarbeitet werden, steht vor dem Start in einer eigenen Datenschutzerklärung."}}, {"@type": "Question", "name": "Wann geht es los?", "acceptedAnswer": {"@type": "Answer", "text": "Wir starten mit einer kleinen Testgruppe aus der Warteliste. Wer früher eingetragen ist, ist früher dabei."}}]}]}</script>
-<link rel="stylesheet" href="standortfinder.css?v=202612170923">
+<link rel="stylesheet" href="standortfinder.css?v=202612171829">
 </head>
 <body class="sf">
 <div class="progress" aria-hidden="true"></div>
@@ -123,6 +123,44 @@
         <li class="reveal"><b>2</b><h3>Kurz ergänzen</h3><p>Optional: Montageart, Sichtbarkeit, Passanten. Je ein Tipp.</p></li>
         <li class="reveal"><b>3</b><h3>Mail bekommen</h3><p>Sekunden später liegt der fertige Standort-Steckbrief in deinem Postfach.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <!-- App-Vorschau: klickbare Attrappe, nur Beispieldaten -->
+  <section class="sf-sec" id="app-vorschau">
+    <div class="wrap sf-demo">
+      <div class="reveal">
+        <span class="eyebrow">Die App in Aktion</span>
+        <h2>Probier’s gleich hier aus.</h2>
+        <p class="lead">So sieht die Erfassung in der Testversion aus. Tipp auf eine Kachel, wähle ein paar Angaben und speichere den Beispielstandort. Hier wird nichts gesendet.</p>
+        <ul class="check">
+          <li>Standort per GPS oder Adresse bestimmen</li>
+          <li>Fotos direkt am Standort aufnehmen</li>
+          <li>Montageart, Sichtbarkeit und Passanten mit einem Tipp</li>
+          <li>Bericht per Mail an dich und dein Team</li>
+        </ul>
+        <p class="sf-small">Screenshot-Nachbau der Testversion mit erfundenen Beispieldaten. Umfang und Aussehen der fertigen App können abweichen.</p>
+        <div class="sf-ctas"><a class="btn btn-pink" href="#warteliste">Auf die Warteliste</a></div>
+      </div>
+      <div class="sf-app reveal" id="sfApp" aria-label="Beispiel: Standort erfassen in der Testversion">
+        <div class="sf-app-bar"><b>Standort erfassen</b><span class="sf-test">Testversion</span></div>
+        <p class="sf-app-sub">Was suchst du?</p>
+        <div class="sf-tiles"><button type="button" class="sf-tile on" aria-pressed="true"><span class="sf-tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1 4h5v5H8zm0 8h8"/></svg></span>Automaten</button><button type="button" class="sf-tile" aria-pressed="false"><span class="sf-tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v11H4zM9 19h6M12 15v4"/></svg></span>Werbefläche</button><button type="button" class="sf-tile" aria-pressed="false"><span class="sf-tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M5 9v11h14V9M10 20v-5h4v5"/></svg></span>Ladengeschäft</button><button type="button" class="sf-tile" aria-pressed="false"><span class="sf-tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v15M5 20h12M15 9h2a2 2 0 0 1 2 2v4a1 1 0 0 0 2 0V8l-2-2"/></svg></span>Ladesäule</button><button type="button" class="sf-tile" aria-pressed="false"><span class="sf-tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM5 12h14M12 4v16"/></svg></span>Paketstation</button><button type="button" class="sf-tile" aria-pressed="false"><span class="sf-tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17v-4l2-5h10l2 5v4M5 13h14M7 17v2M17 17v2"/></svg></span>Waschstraße</button><button type="button" class="sf-tile" aria-pressed="false"><span class="sf-tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7 18a1.5 1.5 0 1 0 0 .1M17 18a1.5 1.5 0 1 0 0 .1"/></svg></span>Foodtruck</button><button type="button" class="sf-tile" aria-pressed="false"><span class="sf-tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v10H6zM9 8h6M8 18h8v2H8z"/></svg></span>Geldautomat</button></div>
+        <div class="sf-modes"><button type="button" class="on">Vor Ort</button><button type="button">Galerie</button><button type="button">Adresse prüfen</button></div>
+        <label class="sf-app-chk"><input type="checkbox" checked> Anfahrt für Befüllung möglich</label>
+        <p class="sf-app-lab">Montageart</p>
+        <div class="sf-chips" data-one><button type="button">Wandfläche</button><button type="button" class="on">Bodenbefestigung</button></div>
+        <p class="sf-app-lab">Sichtbarkeit</p>
+        <div class="sf-chips" data-one><button type="button">gering</button><button type="button" class="on">mittel</button><button type="button">hoch</button></div>
+        <p class="sf-app-lab">Passanten</p>
+        <div class="sf-chips" data-one><button type="button">gering</button><button type="button" class="on">mittel</button><button type="button">hoch</button></div>
+        <p class="sf-app-lab">Adresse</p>
+        <div class="sf-app-in">Musterstraße 12, 54290 Trier</div>
+        <p class="sf-app-lab">Erfasst von</p>
+        <div class="sf-app-in dim">Max Mustermann</div>
+        <button type="button" class="sf-save" id="sfSave">Standort speichern</button>
+        <p class="sf-app-ok" id="sfOk" role="status" aria-live="polite"></p>
+      </div>
     </div>
   </section>
 
@@ -276,6 +314,6 @@
   </div>
 </footer>
 <a class="sf-sticky" href="#warteliste" id="sfSticky">Kostenlos auf die Warteliste →</a>
-<script src="standortfinder.js?v=202612170923"></script>
+<script src="standortfinder.js?v=202612171829"></script>
 </body>
 </html>

@@ -57,3 +57,23 @@
     btn.disabled = false; btn.textContent = "Jetzt eintragen";
   });
 })();
+
+// App-Vorschau: reine Attrappe, sendet nichts
+(() => {
+  const app = document.getElementById("sfApp"); if (!app) return;
+  app.querySelectorAll(".sf-tile").forEach((b) => b.addEventListener("click", () => {
+    app.querySelectorAll(".sf-tile").forEach((x) => { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); });
+    b.classList.add("on"); b.setAttribute("aria-pressed", "true");
+  }));
+  app.querySelectorAll(".sf-modes").forEach((g) => g.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    g.querySelectorAll("button").forEach((x) => x.classList.remove("on")); b.classList.add("on");
+  })));
+  app.querySelectorAll(".sf-chips").forEach((g) => g.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    g.querySelectorAll("button").forEach((x) => x.classList.remove("on")); b.classList.add("on");
+  })));
+  const ok = document.getElementById("sfOk");
+  document.getElementById("sfSave").addEventListener("click", () => {
+    const art = app.querySelector(".sf-tile.on");
+    ok.textContent = "Gespeichert (Beispiel): " + (art ? art.textContent : "Standort") + ", Musterstraße 12. Hier wurde nichts gesendet.";
+  });
+})();
