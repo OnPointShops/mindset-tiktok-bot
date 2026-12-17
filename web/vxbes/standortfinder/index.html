@@ -17,9 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.png">
 <link rel="preload" href="../fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=202612171829">
+<link rel="stylesheet" href="../styles.css?v=202612171845">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Standortfinder by VXBES", "url": "https://vxbes.de/standortfinder/", "publisher": {"@type": "Organization", "name": "VXBES", "url": "https://vxbes.de/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Brauche ich eine App?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Standortfinder läuft im Handy-Browser. Du legst ihn wie eine App auf den Startbildschirm."}}, {"@type": "Question", "name": "Wo funktioniert es?", "acceptedAnswer": {"@type": "Answer", "text": "Adresse, Karte, Umfeld und Score sollen deutschlandweit funktionieren. Die Liegenschaftskarte gibt es zum Start für Rheinland-Pfalz, weitere Bundesländer sollen folgen."}}, {"@type": "Question", "name": "Finde ich damit sicher den Eigentümer?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Standortfinder zeigt nur öffentlich auffindbare Hinweise, zum Beispiel Firmen an der Adresse. Wer Eigentümer ist, steht im Grundbuch. Einsicht gibt das Grundbuchamt nur, wenn man ein berechtigtes Interesse nachweist."}}, {"@type": "Question", "name": "Wie genau ist der Standort?", "acceptedAnswer": {"@type": "Answer", "text": "GPS ist direkt an Hauswänden oft 5 bis 20 Meter ungenau. Darum zeigt die Liegenschaftskarte die Hausnummern rundherum, und du kannst die Adresse korrigieren."}}, {"@type": "Question", "name": "Was passiert mit meinen Fotos?", "acceptedAnswer": {"@type": "Answer", "text": "Die Steckbriefe kommen per Mail in dein Postfach, und wir verkaufen keine Daten. Wie Fotos und Standortdaten im fertigen Werkzeug verarbeitet werden, steht vor dem Start in einer eigenen Datenschutzerklärung."}}, {"@type": "Question", "name": "Wann geht es los?", "acceptedAnswer": {"@type": "Answer", "text": "Wir starten mit einer kleinen Testgruppe aus der Warteliste. Wer früher eingetragen ist, ist früher dabei."}}]}]}</script>
-<link rel="stylesheet" href="standortfinder.css?v=202612171829">
+<link rel="stylesheet" href="standortfinder.css?v=202612171845">
 </head>
 <body class="sf">
 <div class="progress" aria-hidden="true"></div>
@@ -180,6 +180,48 @@
     </div>
   </section>
 
+  <!-- ============ BEISPIELBERICHT (komplett erfundene Daten) ============ -->
+  <section class="sf-sec sf-alt" id="beispielbericht">
+    <div class="wrap">
+      <div class="sec-head center reveal"><span class="eyebrow">Beispielbericht</span><h2>So sieht dein Steckbrief aus.</h2><p class="lead">Ein Bericht, wie er per Mail ankommt. Alle Angaben in diesem Beispiel sind erfunden.</p></div>
+      <article class="sf-rep reveal" aria-label="Beispielbericht mit erfundenen Daten">
+        <header class="sf-rep-head">
+          <div><span class="sf-rep-tag">Standortfinder by VXBES · Automatenstandort</span><h3>Musterstraße 12</h3><p>54290 Trier · Fern-Check · erfasst von Max Mustermann</p></div>
+          <div class="sf-score sf-rep-score"><div class="sf-ring" style="--s:68"><b>68</b></div><div><b>Guter Standort</b><span>von 100 · Startwert 50</span></div></div>
+        </header>
+        <div class="sf-rep-grid">
+          <section><h4>01 Bewertung im Detail</h4>
+            <ul class="sf-rep-list">
+              <li><span>Passanten</span><b>mittel · +4</b></li>
+              <li><span>Sichtbarkeit</span><b>hoch · +8</b></li>
+              <li><span>Autoverkehr</span><b>mittel · +2</b></li>
+              <li><span>Umfeld Pro</span><b>Haltestelle, Supermarkt · +9</b></li>
+              <li><span>Umfeld Contra</span><b>Schule · −5</b></li>
+            </ul>
+            <p class="sf-rep-note">Passanten, Autoverkehr und Sichtbarkeit sind Schätzungen aus Kartendaten, keine Zählung. Der Wert ist keine Ertragsprognose.</p>
+          </section>
+          <section><h4>02 Umfeld im Umkreis von 250 m</h4>
+            <p class="sf-rep-pc"><span class="pro">Pro</span> Bus-Haltestelle · 60 m (Beispielhaltestelle)</p>
+            <p class="sf-rep-pc"><span class="pro">Pro</span> Supermarkt · 120 m (Beispielmarkt)</p>
+            <p class="sf-rep-pc"><span class="pro">Pro</span> Parkplatz · 25 m</p>
+            <p class="sf-rep-pc"><span class="con">Contra</span> Schule · 180 m (Beispielschule)</p>
+            <p class="sf-rep-note">Nur zur Information, keine rechtliche Prüfung.</p>
+          </section>
+          <section><h4>03 Katasterdaten für die Anfrage beim Amt</h4>
+            <dl class="sf-rep-dl"><dt>Gemarkung</dt><dd>Beispiel (Nr. 000000)</dd><dt>Flur</dt><dd>1</dd><dt>Flurstück</dt><dd>12/3</dd><dt>Amtliche Fläche</dt><dd>300 m²</dd></dl>
+            <p class="sf-rep-note">Dazu bekommst du einen Textvorschlag für die Anfrage beim Katasteramt. Ob und was das Amt herausgibt, entscheidet das Amt.</p>
+          </section>
+          <section><h4>04 Eigentümer &amp; Verwaltung</h4>
+            <p>Keine öffentlichen Kontakte gefunden. Dann bekommst du die nächsten Wege: Aushang im Hausflur prüfen, Hausverwaltung und Impressum recherchieren, Gemeinde fragen.</p>
+            <p class="sf-rep-note">Nur Hinweise aus öffentlichen Quellen, keine Eigentümerauskunft.</p>
+          </section>
+        </div>
+        <footer class="sf-rep-foot"><span>Fern-Check: Der Standort wurde per Adresse geprüft, nicht vor Ort. Karte und Street-View-Link im Bericht.</span><span>Beispiel mit erfundenen Daten · Quellen im echten Bericht: Liegenschaftskarte des jeweiligen Landes, OpenStreetMap-Mitwirkende</span></footer>
+      </article>
+      <div class="sf-mid reveal"><a class="btn btn-pink" href="#warteliste">Auf die Warteliste</a></div>
+    </div>
+  </section>
+
   <!-- ============ EHRLICH GESAGT ============ -->
   <section class="sf-sec">
     <div class="wrap">
@@ -314,6 +356,6 @@
   </div>
 </footer>
 <a class="sf-sticky" href="#warteliste" id="sfSticky">Kostenlos auf die Warteliste →</a>
-<script src="standortfinder.js?v=202612171829"></script>
+<script src="standortfinder.js?v=202612171845"></script>
 </body>
 </html>
