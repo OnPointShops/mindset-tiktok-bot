@@ -40,7 +40,7 @@
       <label>Nachricht<textarea name="nachricht" required maxlength="${MAX_ZEICHEN}"></textarea></label>
       <div class="kt-row"><button class="kt-send" type="submit">Absenden</button></div>
       <div class="kt-msg" role="status" aria-live="polite"></div>
-      <p class="kt-small">Wir nutzen deine Angaben nur, um zu antworten. Mehr dazu in der <a href="/datenschutz.html">Datenschutzerklärung</a>. Lieber per Mailprogramm? <a href="mailto:${MAIL}" data-kt-roh>${MAIL}</a></p>
+      <p class="kt-small">Alle Felder sind Pflicht. Wir nutzen deine Angaben nur, um zu antworten. Versand über Resend (USA), Details in der <a href="/datenschutz.html">Datenschutzerklärung</a>. Lieber per Mailprogramm? <a href="mailto:${MAIL}" data-kt-roh>${MAIL}</a></p>
     </form>`;
     document.body.appendChild(dlg);
     const f = dlg.querySelector("form"), msg = dlg.querySelector(".kt-msg"), btn = dlg.querySelector(".kt-send");
