@@ -642,3 +642,18 @@ input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 14px
 .rel a:hover { border-color: var(--pink, #ff2e93); }
 .quelle { font-size: 13px; color: var(--muted, #999); margin-top: 14px; }
 .sub-sec .rel { margin-bottom: 8px; }
+
+/* Hero-Effekte (hero-fx.js): Lichtkegel, Equalizer, Druckwelle */
+.hero { --mx: 50%; --my: 38%; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(255,45,122,.20), transparent 62%); transition: background-position .2s; }
+.eq { display: flex; justify-content: center; align-items: flex-end; gap: 4px; height: 34px; margin: -22px auto 26px; opacity: 0; animation: fadeUp .7s var(--ease) .5s forwards; }
+.eq i { width: 4px; height: 100%; border-radius: 3px; background: linear-gradient(to top, var(--pink), var(--pink-2)); transform-origin: bottom; transform: scaleY(.15);
+  animation: eqBar 1.15s ease-in-out var(--d) infinite alternate; box-shadow: 0 0 10px var(--pink-glow); }
+@keyframes eqBar { from { transform: scaleY(.12); } to { transform: scaleY(var(--h, 1)); } }
+.hero-mark { position: relative; cursor: pointer; }
+.hero-mark .shock { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; border: 2px solid var(--pink); pointer-events: none; animation: sfShock .8s ease-out forwards; }
+@keyframes sfShock { from { transform: scale(1); opacity: .9; } to { transform: scale(18); opacity: 0; } }
+.hero-mark.vibe svg { animation: sfVibe .5s ease-in-out; }
+@keyframes sfVibe { 0%, 100% { transform: none; } 15% { transform: translate(-3px, 1px) rotate(-.6deg); } 35% { transform: translate(3px, -1px) rotate(.6deg); } 55% { transform: translate(-2px, 0); } 75% { transform: translate(2px, 1px); } }
+@media (prefers-reduced-motion: reduce) { .eq i { animation: none; transform: scaleY(var(--h, .6)); } .hero::before { display: none; } }
