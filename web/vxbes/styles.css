@@ -634,3 +634,11 @@ input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 14px
 .sub-more { margin-top: 30px; }
 .sub-links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 @media (max-width: 800px) { .sub-grid { grid-template-columns: minmax(0, 1fr); } .facts li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+/* Wissen: Kurzantwort, Verwandtes, Quellen */
+.kurz { background: rgba(255,255,255,.05); border-left: 3px solid var(--pink, #ff2e93); border-radius: 10px; padding: 16px 18px; margin: 18px 0 8px; font-size: 1.06em; line-height: 1.55; }
+.rel { list-style: none; padding: 0; display: grid; gap: 10px; margin: 14px 0 0; }
+.rel a { display: block; padding: 12px 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; color: #eee; text-decoration: none; }
+.rel a:hover { border-color: var(--pink, #ff2e93); }
+.quelle { font-size: 13px; color: var(--muted, #999); margin-top: 14px; }
+.sub-sec .rel { margin-bottom: 8px; }

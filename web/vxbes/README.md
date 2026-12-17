@@ -115,3 +115,7 @@ Handys noch die alte Gestaltung mit dem neuen Inhalt:
 - Unterseiten mit eigenem Suchbegriff: `standorte/gusterath/`, `standorte/trier-tarforst/`, `flaeche-anbieten/`, `standortfinder/`. Jede hat Titel, Beschreibung, Canonical und strukturierte Daten (LocalBusiness, FAQ, Brotkrumen).
 - `sitemap.xml` enthält nur Seiten, die Google finden soll. Impressum und Datenschutz sind `noindex`, der Shop bleibt bis zur Anwaltsfreigabe gesperrt (robots.txt und `noindex`).
 - Keine Produktbegriffe im Text (§ 19 TabakerzG). Die Automatenfotos zeigen auf Kais Entscheidung die Originalbeklebung; ob das zulässig ist, klärt der Anwalt.
+
+### Wissen-Seiten (`/wissen/`)
+
+40 Ratgeberseiten zu Fragen, die Flächengeber und Kunden bei Google eingeben, plus Übersicht. Ohne Produktbegriffe (§ 19 TabakerzG). Rechtlich vorgeprüft; offen bleiben: Versicherungsnachweis, Prämienbedingungen, Ladenöffnungs- und Sonntagsfrage, Werbewirkung der Standort-Seiten (Anwalt). Sitemap in der Google Search Console einreichen.
