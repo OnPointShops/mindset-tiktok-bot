@@ -1,4 +1,4 @@
-/* Standortfinder by VXBES – Landingpage: Einblenden beim Scrollen und das Wartelisten-Formular.
+/* Standortbringer by VXBES – Landingpage: Einblenden beim Scrollen und das Wartelisten-Formular.
    Erfolg wird nur gemeldet, wenn der Server ihn bestätigt hat. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);

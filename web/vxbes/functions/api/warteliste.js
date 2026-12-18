@@ -1,4 +1,4 @@
-/* /api/warteliste – Warteliste für „Standortfinder by VXBES“ (Seite /standortfinder/).
+/* /api/warteliste – Warteliste für „Standortbringer by VXBES“ (Seite /standortfinder/).
 
    Wozu: Die Seite verkauft noch nichts. Sie misst, ob andere das Tool wollen und was sie zahlen würden.
    Darum fragen wir neben der Mail nur drei Dinge ab (Art der Standorte, Menge pro Monat, passender Tarif)
@@ -36,7 +36,7 @@ const ANZAHL = ["1–10", "11–50", "über 50"];
 const TARIF = ["Starter", "Profi", "Team", "keiner"];
 // Der Einwilligungstext steht hier und auf der Seite gleich. Ändert er sich, die Version hochzählen.
 const EINWILLIGUNG_VERSION = "2026-12-15";
-const EINWILLIGUNG = "Ja, schickt mir Infos zum Start des Standortfinders und zum Gratis-Angebot per E-Mail (höchstens 1 Mail pro Monat). Abmeldung jederzeit per Link in jeder Mail.";
+const EINWILLIGUNG = "Ja, schickt mir Infos zum Start des Standortbringers und zum Gratis-Angebot per E-Mail (höchstens 1 Mail pro Monat). Abmeldung jederzeit per Link in jeder Mail.";
 const FUSS = "VXBES · Janek Lübeck · Palmatiusstraße 5 · 54292 Trier · info@vxbes.de";
 
 async function mail(env, an, betreff, html, text) {
@@ -75,12 +75,12 @@ export async function onRequestPost({ request, env }) {
   const jetzt = new Date().toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" });
   // Bestätigungs-Mail ohne jede Werbung, sonst wäre sie selbst Werbung ohne Einwilligung
   const ok = await mail(env, email, "Bitte bestätige deinen Platz auf der Warteliste",
-    `<p>Hallo,</p><p>du (oder jemand mit deiner Adresse) hast dich am ${esc(jetzt)} Uhr auf vxbes.de für die Warteliste von „Standortfinder by VXBES“ eingetragen.</p>
+    `<p>Hallo,</p><p>du (oder jemand mit deiner Adresse) hast dich am ${esc(jetzt)} Uhr auf vxbes.de für die Warteliste von „Standortbringer by VXBES“ eingetragen.</p>
      <p>Bitte bestätige das mit einem Klick:</p>
      <p><a href="${link}" style="background:#ff2d7a;color:#000;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700">Eintrag bestätigen</a></p>
      <p>Der Link gilt 48 Stunden. Erst danach stehst du auf der Liste. Falls du dich nicht eingetragen hast, ignoriere diese Mail: Wir schicken dir keine weiteren Mails, und deine Angaben verfallen.</p>
      <p style="color:#777;font-size:12px">${esc(FUSS)} · <a href="${origin}/impressum.html">Impressum</a> · <a href="${origin}/datenschutz.html#warteliste">Datenschutz</a></p>`,
-    `Hallo,\n\ndu (oder jemand mit deiner Adresse) hast dich am ${jetzt} Uhr auf vxbes.de für die Warteliste von „Standortfinder by VXBES“ eingetragen.\n\nBitte bestätige das mit einem Klick:\n${link}\n\nDer Link gilt 48 Stunden. Erst danach stehst du auf der Liste. Falls du dich nicht eingetragen hast, ignoriere diese Mail: Wir schicken dir keine weiteren Mails, und deine Angaben verfallen.\n\n${FUSS}\nImpressum: ${origin}/impressum.html · Datenschutz: ${origin}/datenschutz.html#warteliste`);
+    `Hallo,\n\ndu (oder jemand mit deiner Adresse) hast dich am ${jetzt} Uhr auf vxbes.de für die Warteliste von „Standortbringer by VXBES“ eingetragen.\n\nBitte bestätige das mit einem Klick:\n${link}\n\nDer Link gilt 48 Stunden. Erst danach stehst du auf der Liste. Falls du dich nicht eingetragen hast, ignoriere diese Mail: Wir schicken dir keine weiteren Mails, und deine Angaben verfallen.\n\n${FUSS}\nImpressum: ${origin}/impressum.html · Datenschutz: ${origin}/datenschutz.html#warteliste`);
   if (!ok) { await env.DATEN.delete("w:w:" + t); return json(502, { fehler: "Die Bestätigungs-Mail konnte nicht verschickt werden. Bitte später erneut versuchen." }); }
   return json(200, { ok: true });
 }
@@ -107,8 +107,8 @@ export async function onRequestGet({ request, env }) {
     await env.DATEN.delete("w:w:" + bt.slice(0, 64));
     if (env.MAIL_TO && env.RESEND_API_KEY) {
       const an = String(env.MAIL_TO).split(",")[0].trim();
-      const info = `Neuer Eintrag Warteliste Standortfinder: ${w.email} · Standorte: ${w.art.join(", ") || "-"} · pro Monat: ${w.anzahl || "-"} · Tarif: ${w.tarif || "-"}${w.problem ? ` · Problem: ${w.problem}` : ""}`;
-      await mail(env, an, "Standortfinder · Neuer Wartelisten-Eintrag", `<p>${esc(info)}</p>`, info).catch(() => {});
+      const info = `Neuer Eintrag Warteliste Standortbringer: ${w.email} · Standorte: ${w.art.join(", ") || "-"} · pro Monat: ${w.anzahl || "-"} · Tarif: ${w.tarif || "-"}${w.problem ? ` · Problem: ${w.problem}` : ""}`;
+      await mail(env, an, "Standortbringer · Neuer Wartelisten-Eintrag", `<p>${esc(info)}</p>`, info).catch(() => {});
     }
     return weiter(origin, "bestaetigt");
   }

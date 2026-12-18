@@ -17,7 +17,7 @@ Reines HTML, CSS und JavaScript: kein Build-Schritt, kein Framework, keine laufe
 | `functions/api/anfrage.js` | Schickt Formulare und Vorbestellungen per Mail (Resend), Fotos als Anhang |
 | `functions/api/vote.js` | Community-Voting (Herzen + Rangliste im Shop). Braucht KV-Bindung `DATEN`; ohne sie verschwindet das Voting, es werden nie erfundene Zahlen gezeigt |
 | `functions/api/gewinnspiel.js` | Gewinnspiel + Newsletter mit Double-Opt-in. Speichert in `DATEN`, Bestätigungsmail über Resend. Liste als Tabelle: `vxbes.de/api/gewinnspiel?export=<GEWINNSPIEL_EXPORT_KEY>` |
-| `standortfinder/` | Landingpage „Standortfinder by VXBES“ (Warteliste für das Standort-Werkzeug). Reiter „Standortfinder“ auf der Startseite. |
+| `standortfinder/` | Landingpage „Standortbringer by VXBES“ (Warteliste für das Standort-Werkzeug). Reiter „Standortbringer“ auf der Startseite. |
 | `functions/api/warteliste.js` | Warteliste mit Double-Opt-in, gleiche Einstellungen wie das Gewinnspiel. Liste als Tabelle: `vxbes.de/api/warteliste?export=<GEWINNSPIEL_EXPORT_KEY>` |
 | `shop/gewinnspiel.html` | Teilnahmebedingungen (Entwurf). Termine und Anzahl kommen aus `produkte.json` → `einstellungen.gewinnspiel` |
 | `functions/api/checkout.js` | Startet Stripe-Zahlung; Preise kommen immer vom Server, nie aus dem Browser |

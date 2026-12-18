@@ -601,7 +601,7 @@ input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 14px
 .hero-pills .live-pill { margin-bottom: 0; }
 .age-pill { opacity: 0; animation: fadeUp .7s var(--ease) .3s forwards; }
 
-/* Standortfinder: Reiter und Hinweis auf der Startseite (eigene Seite unter /standortfinder/) */
+/* Standortbringer: Reiter und Hinweis auf der Startseite (eigene Seite unter /standortfinder/) */
 .nav-links .sf-link { color: #fff; }
 .new-tag { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: var(--pink); color: #000; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; vertical-align: 2px; }
 .sf-teaser-sec { padding: 0 0 clamp(50px, 7vw, 80px); background: var(--bg-2); }

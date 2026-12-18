@@ -350,8 +350,8 @@ try {
     await ctx.close();
   });
 
-  console.log("Standortfinder: Warteliste");
-  await test("Startseite verlinkt den Standortfinder", async () => {
+  console.log("Standortbringer: Warteliste");
+  await test("Startseite verlinkt den Standortbringer", async () => {
     const { page, ctx } = await seite(urlA, "/");
     assert.ok(await page.$("#menu a[href='standortfinder/']"));
     await ctx.close();
