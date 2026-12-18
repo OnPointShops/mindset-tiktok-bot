@@ -19,7 +19,7 @@
 <link rel="preload" href="../fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css?v=202612171854">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Standortfinder by VXBES", "url": "https://vxbes.de/standortfinder/", "publisher": {"@type": "Organization", "name": "VXBES", "url": "https://vxbes.de/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Brauche ich eine App?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Standortfinder läuft im Handy-Browser. Du legst ihn wie eine App auf den Startbildschirm."}}, {"@type": "Question", "name": "Wo funktioniert es?", "acceptedAnswer": {"@type": "Answer", "text": "Adresse, Karte, Umfeld und Score sollen deutschlandweit funktionieren. Die Liegenschaftskarte gibt es zum Start für Rheinland-Pfalz, weitere Bundesländer sollen folgen."}}, {"@type": "Question", "name": "Finde ich damit sicher den Eigentümer?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Standortfinder zeigt nur öffentlich auffindbare Hinweise, zum Beispiel Firmen an der Adresse. Wer Eigentümer ist, steht im Grundbuch. Einsicht gibt das Grundbuchamt nur, wenn man ein berechtigtes Interesse nachweist."}}, {"@type": "Question", "name": "Wie genau ist der Standort?", "acceptedAnswer": {"@type": "Answer", "text": "GPS ist direkt an Hauswänden oft 5 bis 20 Meter ungenau. Darum zeigt die Liegenschaftskarte die Hausnummern rundherum, und du kannst die Adresse korrigieren."}}, {"@type": "Question", "name": "Was passiert mit meinen Fotos?", "acceptedAnswer": {"@type": "Answer", "text": "Die Steckbriefe kommen per Mail in dein Postfach, und wir verkaufen keine Daten. Wie Fotos und Standortdaten im fertigen Werkzeug verarbeitet werden, steht vor dem Start in einer eigenen Datenschutzerklärung."}}, {"@type": "Question", "name": "Wann geht es los?", "acceptedAnswer": {"@type": "Answer", "text": "Wir starten mit einer kleinen Testgruppe aus der Warteliste. Wer früher eingetragen ist, ist früher dabei."}}]}]}</script>
-<link rel="stylesheet" href="standortfinder.css?v=202612171854">
+<link rel="stylesheet" href="standortfinder.css?v=202612180535">
 </head>
 <body class="sf">
 <div class="progress" aria-hidden="true"></div>
@@ -181,6 +181,27 @@
   </section>
 
   <!-- ============ BEISPIELBERICHT (komplett erfundene Daten) ============ -->
+  <!-- Ansichten der Testversion: Namen und Adresse ersetzt, nur Beispieldaten -->
+  <section class="sf-sec sf-alt" id="app-ansichten">
+    <div class="wrap">
+      <div class="reveal sf-head-c">
+        <span class="eyebrow">So sieht sie aus</span>
+        <h2>Vier Ansichten. Ein Weg zum Steckbrief.</h2>
+        <p class="lead">Aus der Testversion: Rubrik wählen, Standort erfassen, ein paar Angaben antippen, Bewertung bekommen. Alles mit Beispieldaten.</p>
+      </div>
+      <ol class="sf-shots reveal">
+        <li><figure><img src="img/app-rubriken.webp" width="560" height="990" loading="lazy" alt="Startansicht der App: Auswahl der Rubrik, zum Beispiel Automaten, Werbefläche, Ladesäule oder Paketstation"><figcaption><b>1 · Rubrik wählen</b><span>Acht Rubriken, vom Automaten bis zur Paketstation.</span></figcaption></figure></li>
+        <li><figure><img src="img/app-erfassen.webp" width="560" height="812" loading="lazy" alt="Ansicht Standort erfassen mit den Wegen Vor Ort, Galerie und Adresse prüfen"><figcaption><b>2 · Standort erfassen</b><span>Vor Ort mit GPS, aus einem Foto oder per Adresse.</span></figcaption></figure></li>
+        <li><figure><img src="img/app-vor-ort.webp" width="560" height="960" loading="lazy" alt="Erfassung vor Ort: Foto aufnehmen, Adresse Bahnhofstraße 12 in Beispielstadt, Angaben zu Montageart, Sichtbarkeit und Passanten"><figcaption><b>3 · Angaben vor Ort</b><span>Anfahrt, Montageart, Sichtbarkeit, Passanten mit einem Tipp.</span></figcaption></figure></li>
+      </ol>
+      <figure class="sf-shot-wide reveal">
+        <img src="img/app-bewertung.webp" width="900" height="411" loading="lazy" alt="Bewertung mit Punkten je Faktor: Anfahrt, Montage, Passanten, Sichtbarkeit, Autoverkehr und Umfeld">
+        <figcaption><b>4 · Bewertung mit Zahlen</b><span>Jeder Faktor zeigt, was er zum Ergebnis beiträgt, und woher die Angabe kommt: vor Ort erfasst oder automatisch ermittelt.</span></figcaption>
+      </figure>
+      <p class="hint sf-shots-note">Testversion mit Beispieldaten (Max Mustermann, Bahnhofstraße 12, Beispielstadt). Die Ansichten können sich bis zum Start noch ändern.</p>
+    </div>
+  </section>
+
   <section class="sf-sec sf-alt" id="beispielbericht">
     <div class="wrap">
       <div class="sec-head center reveal"><span class="eyebrow">Beispielbericht</span><h2>So sieht dein Steckbrief aus.</h2><p class="lead">Ein Bericht, wie er per Mail ankommt. Alle Angaben in diesem Beispiel sind erfunden.</p></div>
