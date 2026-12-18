@@ -413,7 +413,29 @@
           "name": "Schwarz",
           "hex": "#111113",
           "foto": "../img/ware/center-hoodie-schwarz.webp"
-        },
+        }
+      ],
+      "groessen": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "text": "Hoodie mit gesticktem Krone-X mittig auf der Brust.",
+      "material": "80 % Baumwolle, 20 % Polyester",
+      "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln.",
+      "beispiel": true,
+      "status": "vorbestellung",
+      "beispiel_material": true,
+      "extern_url": ""
+    },
+    {
+      "id": "center-crown-hoodie-creme",
+      "name": "Center Crown Hoodie Creme",
+      "kategorie": "hoodies",
+      "preis": 5900,
+      "farben": [
         {
           "name": "Creme",
           "hex": "#efe9dc",
@@ -427,7 +449,7 @@
         "XL",
         "XXL"
       ],
-      "text": "Hoodie mit gesticktem Krone-X mittig auf der Brust. In Schwarz und Creme.",
+      "text": "Hoodie in Creme mit gesticktem Krone-X mittig auf der Brust.",
       "material": "80 % Baumwolle, 20 % Polyester",
       "pflege": "Auf links waschen, 30 °C, nicht in den Trockner, Motiv nicht bügeln.",
       "beispiel": true,
@@ -504,7 +526,25 @@
           "name": "Schwarz",
           "hex": "#111113",
           "foto": "../img/ware/rib-beanie-schwarz.webp"
-        },
+        }
+      ],
+      "groessen": [
+        "One Size"
+      ],
+      "text": "Rippstrick-Mütze mit Umschlag und gesticktem Krone-X.",
+      "material": "100 % Acryl",
+      "pflege": "Handwäsche bzw. feucht abwischen.",
+      "beispiel": true,
+      "status": "vorbestellung",
+      "beispiel_material": true,
+      "extern_url": ""
+    },
+    {
+      "id": "rib-beanie-creme",
+      "name": "Rib Beanie Creme",
+      "kategorie": "accessoires",
+      "preis": 2500,
+      "farben": [
         {
           "name": "Creme",
           "hex": "#efe9dc",
@@ -514,7 +554,7 @@
       "groessen": [
         "One Size"
       ],
-      "text": "Rippstrick-Mütze mit Umschlag und gesticktem Krone-X. In Schwarz und Creme.",
+      "text": "Rippstrick-Mütze in Creme mit Umschlag und gesticktem Krone-X.",
       "material": "100 % Acryl",
       "pflege": "Handwäsche bzw. feucht abwischen.",
       "beispiel": true,
