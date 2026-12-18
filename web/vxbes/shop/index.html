@@ -12,8 +12,8 @@
 <meta property="og:image" content="https://vxbes.de/img/og-shop.jpg">
 <link rel="icon" href="../favicon.png">
 <link rel="preload" href="../fonts/PermanentMarker.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=202612180536">
-<link rel="stylesheet" href="shop.css?v=202612180536">
+<link rel="stylesheet" href="../styles.css?v=202612181011">
+<link rel="stylesheet" href="shop.css?v=202612181011">
 </head>
 <body class="street">
 <div class="progress" aria-hidden="true"></div>
@@ -77,6 +77,36 @@
       <span>VXBES ✕</span><span>JETZT VORBESTELLEN ✕</span><span>VXBES ✕</span><span>JETZT VORBESTELLEN ✕</span><span>VXBES ✕</span><span>JETZT VORBESTELLEN ✕</span><span>VXBES ✕</span><span>JETZT VORBESTELLEN ✕</span>
     </div></div>
   </div>
+
+  <!-- Drop-Teaser: Slider mit Kampagnenbild und Produktgruppen. Läuft von allein, stoppt bei Berührung, Pfeile, Punkte und Wischen. -->
+  <section class="teaser" id="teaser" aria-roledescription="Karussell" aria-label="Drop 01 Highlights">
+    <div class="wrap">
+      <div class="ts-track" id="tsTrack" tabindex="0">
+        <article class="ts-slide ts-hero" aria-roledescription="Folie" aria-label="1 von 4">
+          <img src="../img/kampagne-drop.webp" width="1344" height="756" alt="VXBES Drop 01, coming soon: vier Personen in Hoodies und Mützen mit Krone-X vor einer Graffiti-Wand">
+          <a class="btn btn-pink ts-cta" href="#drop">Zum Drop ↓</a>
+        </article>
+        <article class="ts-slide ts-duo" aria-roledescription="Folie" aria-label="2 von 4">
+          <div class="ts-copy"><span class="eyebrow">Creme × Pink</span><h3 class="marker">Hell. Frech. <span class="pink">Krone.</span></h3><p>Der Hoodie und die Mütze in Creme, das Krone-X in Pink gestickt.</p></div>
+          <div class="ts-pics"><button class="ts-p" type="button" data-open="center-crown-hoodie-creme"><img src="../img/ware/center-hoodie-creme.webp" alt="Center Crown Hoodie in Creme" loading="lazy" width="800" height="800"></button><button class="ts-p" type="button" data-open="rib-beanie-creme"><img src="../img/ware/rib-beanie-creme.webp" alt="Rib Beanie in Creme" loading="lazy" width="800" height="800"></button></div>
+        </article>
+        <article class="ts-slide ts-duo" aria-roledescription="Folie" aria-label="3 von 4">
+          <div class="ts-copy"><span class="eyebrow">Schwarz &amp; laut</span><h3 class="marker">Vorne leise. <span class="pink">Hinten Ansage.</span></h3><p>Drei Hoodies, die von der Straße kommen. Tippen öffnet das Teil.</p></div>
+          <div class="ts-pics ts-three"><button class="ts-p" type="button" data-open="center-crown-hoodie"><img src="../img/ware/center-hoodie-schwarz.webp" alt="Center Crown Hoodie in Schwarz" loading="lazy" width="800" height="800"></button><button class="ts-p" type="button" data-open="back-print-hoodie"><img src="../img/ware/back-hoodie-schwarz.webp" alt="Back Print Hoodie Rückseite" loading="lazy" width="800" height="800"></button><button class="ts-p" type="button" data-open="stonewash-hoodie"><img src="../img/ware/stonewash-hoodie.webp" alt="Stonewash Hoodie" loading="lazy" width="800" height="800"></button></div>
+        </article>
+        <article class="ts-slide ts-duo" aria-roledescription="Folie" aria-label="4 von 4">
+          <div class="ts-copy"><span class="eyebrow">Kopfsache</span><h3 class="marker">Mützen &amp; <span class="pink">Caps.</span></h3><p>Beanie, Dad Cap und Baseball Cap. Das Krone-X passt auf jeden Kopf.</p></div>
+          <div class="ts-pics ts-three"><button class="ts-p" type="button" data-open="rib-beanie"><img src="../img/ware/rib-beanie-schwarz.webp" alt="Rib Beanie in Schwarz" loading="lazy" width="800" height="800"></button><button class="ts-p" type="button" data-open="dad-cap"><img src="../img/ware/dad-cap.webp" alt="Washed Dad Cap" loading="lazy" width="800" height="800"></button><button class="ts-p" type="button" data-open="baseball-cap"><img src="../img/ware/baseball-cap.webp" alt="Crown Baseball Cap" loading="lazy" width="800" height="800"></button></div>
+        </article>
+      </div>
+      <div class="ts-bar">
+        <button class="ts-arrow" type="button" id="tsPrev" aria-label="Vorherige Folie">‹</button>
+        <div class="ts-dots" id="tsDots" role="tablist" aria-label="Folie wählen"></div>
+        <button class="ts-pause" type="button" id="tsPause" aria-label="Automatisches Weiterschalten anhalten">❚❚</button>
+        <button class="ts-arrow" type="button" id="tsNext" aria-label="Nächste Folie">›</button>
+      </div>
+    </div>
+  </section>
 
   <section class="hub" id="mitmachen" aria-label="Mitmachen">
     <div class="wrap hub-grid">
@@ -241,8 +271,9 @@
   </div>
 </footer>
 
-<script src="../main.js?v=202612180536" defer></script>
+<script src="../main.js?v=202612181011" defer></script>
 <script src="neon.js" defer></script>
-<script src="shop.js?v=202612180536" defer></script>
+<script src="teaser.js" defer></script>
+<script src="shop.js?v=202612181011" defer></script>
 </body>
 </html>

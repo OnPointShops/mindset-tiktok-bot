@@ -657,3 +657,9 @@ input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 14px
 .hero-mark.vibe svg { animation: sfVibe .5s ease-in-out; }
 @keyframes sfVibe { 0%, 100% { transform: none; } 15% { transform: translate(-3px, 1px) rotate(-.6deg); } 35% { transform: translate(3px, -1px) rotate(.6deg); } 55% { transform: translate(-2px, 0); } 75% { transform: translate(2px, 1px); } }
 @media (prefers-reduced-motion: reduce) { .eq i { animation: none; transform: scaleY(var(--h, .6)); } .hero::before { display: none; } }
+
+/* Kampagnenbild im Streetwear-Teaser der Startseite */
+.drop-banner { display: block; margin: 26px 0 30px; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,45,122,.35); box-shadow: 0 22px 60px rgba(0,0,0,.55), 0 0 44px rgba(255,45,122,.14); transition: transform .35s ease, box-shadow .35s ease; }
+.drop-banner img { display: block; width: 100%; height: auto; }
+.drop-banner:hover { transform: translateY(-5px); box-shadow: 0 30px 70px rgba(0,0,0,.6), 0 0 60px rgba(255,45,122,.3); }
+@media (prefers-reduced-motion: reduce) { .drop-banner { transition: none; } }
